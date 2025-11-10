@@ -101,18 +101,18 @@ The following read-only endpoints from the HAPI FHIR test server are used for de
 
 ## 👥 Team Members
 
-| Name | Names |
-|------|------|
-| ID: 25713 | NDJOGOU MPIRA O. David| 
-| ID: 25583 | Baraka Johnson Bright | 
-| ID: 26082 |  ISHIMWE GWIZA Ruth  | 
-| ID: 25231 | Nishimwe Kid Davinah  | 
-| ID:  |       | 
-| ID:  |       | 
-| ID:  |       | 
-| ID:  |       | 
-| ID:  |       | 
-| ID:  |       | 
+| Name      | Names                  |
+|-----------|------------------------|
+| ID: 25713 | NDJOGOU MPIRA O. David | 
+| ID: 25583 | Baraka Johnson Bright  | 
+| ID: 26082 | ISHIMWE GWIZA Ruth     | 
+| ID: 25231 | Nishimwe Kid Davinah   | 
+| ID: 24881 | Cyubahiro Eddy Prince  | 
+| ID:       |                        | 
+| ID:       |                        | 
+| ID:       |                        | 
+| ID:       |                        | 
+| ID:       |                        | 
 
 ---
 
