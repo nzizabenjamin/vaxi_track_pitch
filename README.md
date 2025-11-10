@@ -188,7 +188,7 @@ Bottom navigation bar with tabs: Home | Vaccines | Appointments | Profile
 
 ---
 
-### 👥 **SECTION 10 — Team & Collaboration ([Member 10])**
+### 👥 **SECTION 10 — Team & Collaboration (Nishimwe Kid Davinah (25231))
 
 #### 👨‍💻 Team Members
 
