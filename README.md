@@ -108,7 +108,7 @@ The following read-only endpoints from the HAPI FHIR test server are used for de
 | ID: 26082 |  ISHIMWE GWIZA Ruth  | 
 | ID:  |       | 
 | ID:  |       | 
-| ID:  |       | 
+| ID:  |  26078| Maniragaba theoneste|
 | ID:  |       | 
 | ID:  |       | 
 | ID:  |       | 
@@ -116,12 +116,20 @@ The following read-only endpoints from the HAPI FHIR test server are used for de
 
 ---
 
+ ## Social Impact
+- Reduce missed immunization appointments  
+- Improve record accuracy for CHWs  
+- Empower parents through reminders  
+- Support Rwanda’s Smart Health initiative
 ## 🧾 Future Enhancements
 
 - 🪪 Integration with OAuth2.0 and Push Notifications.
 - 🩺 Integration with wearable devices for vital tracking (heart rate, blood pressure).  
 - 🌍 Multi-language support (English, Kinyarwanda, French).  
-- 🧬 AI-based medication adherence predictions.  
-- 🩹 Integration with national eHealth systems for real-time updates.
+- 🧬 Predictive AI for missed-dose risk detection   
+- 🩹 Integration with national eHealth systems for real-time updates.  
+- Smart analytics for vaccination coverage  
+
+
 
 ---
