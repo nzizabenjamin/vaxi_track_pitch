@@ -22,9 +22,9 @@
 5. **Offline-first mobile app:** Local cache of relevant FHIR bundles with conflict resolution once connectivity returns.
 
 #### Project structure
-- `Docs/` — SRS package (use-case diagram, class diagram, DFD, UI sketches).  
-- `README.md` — Concept note + contribution overview.  
-- `docs-assets/` *(future)* — Exports of polished diagrams once validated with the team.
+- `app/` — Android Studio module (Jetpack Compose UI, navigation, sample data, theming).  
+- `Docs/` — SRS package, diagrams, and high-fidelity SVG screen mockups.  
+- `README.md` — Concept note, collaboration workflow, and build instructions.
 
 #### Collaboration workflow
 1. Each contributor works from a branch named after their student ID (e.g., `git checkout -b 24881`).  
@@ -36,4 +36,31 @@
 - Finalize SRS assets and validate them with stakeholders.  
 - Stub mobile and backend services that connect to a sandbox FHIR server (e.g., HAPI, Google Cloud Healthcare).  
 - Prepare deployment scripts for the upcoming GitLab release milestone.
+
+---
+
+## Android Studio deliverable
+
+### Tech stack
+- **Jetpack Compose + Material 3** for declarative UI, adaptive color, and animation-ready scaffolds.  
+- **Navigation Compose** to orchestrate the five core experiences (Roster, Child Detail, Schedule, Reminders, Dashboard).  
+- **Coil (SVG support)** to render the custom vector illustrations bundled under `res/drawable`.  
+- **Kotlin DSL models** (`DemoRepository`) that mimic FHIR `Patient`, `Immunization`, `CarePlan`, and `Communication` resources for quick demos.
+
+### How to open & run
+1. `git clone` the repository and open the root folder in **Android Studio Iguana+**.  
+2. Sync Gradle (wrapper already pins **AGP 8.3.1 / Kotlin 1.9.22 / Gradle 8.6**).  
+3. Select a device or emulator running **API 24+** and press **Run**.  
+4. Optional: execute `./gradlew assembleDebug` from the terminal for CI builds.
+
+### Screen tour
+| Screen | Description | Preview |
+| --- | --- | --- |
+| Roster / Home | Gradient hero with quick actions + prioritized child cards that surface vaccine name, due date, and status badges. | ![Home](Docs/screens/home.svg) |
+| Child Detail | Rich profile panel showing caregiver contact, next vaccine, and CTA to open the full schedule. | ![Child detail](Docs/screens/child_detail.svg) |
+| Schedule | Timeline of upcoming appointments including facility, mode (outreach vs facility), and precise times. | ![Schedule](Docs/screens/schedule.svg) |
+| Reminder Queue | Audit-friendly list of SMS/Push/WhatsApp notifications with status chips that map back to FHIR `Communication`. | ![Reminders](Docs/screens/reminders.svg) |
+| Coverage Dashboard | Summaries for due/overdue/completed cohorts plus a roster for supervisors to drill down. | ![Dashboard](Docs/screens/dashboard.svg) |
+
+Each Compose screen mirrors these mockups through reusable cards (`ChildRosterCard`, `AppointmentCard`, `ReminderCard`) so designers can tweak colors/typography from a single source of truth (`ui/theme`). The vector illustrations ensure the prototype feels polished even before real imagery or screenshots are available.
 
