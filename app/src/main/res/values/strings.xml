@@ -1,5 +1,35 @@
 <resources>
     <string name="app_name">Immunization Planner</string>
     <string name="back">Back</string>
+    <string name="nav_home">Roster</string>
+    <string name="nav_child_detail">Child</string>
+    <string name="nav_schedule">Schedule</string>
+    <string name="nav_reminders">Reminders</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="hero_title">Village 12 Outreach</string>
+    <string name="hero_subtitle">12 children due this week • 4 overdue</string>
+    <string name="hero_cta">Review schedule</string>
+    <string name="section_children">Priority children</string>
+    <string name="section_upcoming">Upcoming appointments</string>
+    <string name="section_reminders">Reminder queue</string>
+    <string name="section_dashboard">Coverage summary</string>
+    <string name="section_schedule">Full schedule</string>
+    <string name="label_caregiver">Caregiver</string>
+    <string name="label_village">Village</string>
+    <string name="label_status_due">Due</string>
+    <string name="label_status_overdue">Overdue</string>
+    <string name="label_status_completed">Completed</string>
+    <string name="label_channel_sms">SMS</string>
+    <string name="label_channel_push">Push</string>
+    <string name="label_channel_whatsapp">WhatsApp</string>
+    <string name="label_dashboard_due">Due today</string>
+    <string name="label_dashboard_overdue">Overdue</string>
+    <string name="label_dashboard_completed">Completed</string>
+    <string name="label_dashboard_sessions">Outreach sessions</string>
+    <string name="label_schedule_mode_outreach">Outreach</string>
+    <string name="label_schedule_mode_facility">Facility</string>
+    <string name="label_dashboard_caption">Synced with National FHIR Sandbox</string>
+    <string name="dashboard_status_copy">Data refreshed 4 mins ago • 3 new reminders queued</string>
 </resources>
+
 

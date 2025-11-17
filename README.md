@@ -1,4 +1,4 @@
-## final-project-group-ae
+## Immunization Planner & Tracker
 
 ### Concept Note
 
@@ -6,61 +6,71 @@
 **Problem statement:** Community health workers (CHWs) and caregivers often rely on paper registers or disconnected apps to decide which child needs which vaccine and when. Missed doses translate to low coverage, delayed disease protection, and high operational costs.  
 **Proposed solution:** A collaborative mobile-first system that ingests and shares immunization data through HL7® FHIR® services so that CHWs, parents, and district supervisors always have synchronized schedules, reminders, and coverage analytics.
 
-#### How FHIR enables the solution
-- **Patient & RelatedPerson resources** keep longitudinal child and caregiver profiles that can be pulled or updated from the national health information exchange.
-- **Immunization resources** capture administered doses, lot numbers, and adverse events, allowing automated validation of catch-up plans.
-- **CarePlan + PlanDefinition** model individualized vaccine schedules derived from WHO EPI timelines, enabling configurable clinical decision support.
-- **Appointment** resources coordinate upcoming sessions (outreach vs. facility visits) and allow rescheduling through standard APIs.
-- **Communication** resources deliver multilingual reminders/alerts that remain auditable inside the shared record.
-- **Subscription / Task** patterns (future scope) will notify CHWs whenever a child becomes overdue or a vaccine batch is recalled.
+### How FHIR APIs power this project
+To adopt FHIR effectively we will reference the official HL7 specifications and the HAPI/GCP sandbox endpoints. Key resources and the capabilities they unlock for the app include:
 
-#### Key features
+| FHIR Resource | How we will use it |
+| --- | --- |
+| `Patient` & `RelatedPerson` | Maintain longitudinal child and caregiver profiles, including demographics, birth data, and caregiver contacts fetched via RESTful `Patient/{id}` calls. |
+| `Immunization` | Log administered doses, capture vaccine codes (CVX/SNOMED), lot numbers, and adverse events, enabling validation of catch-up plans through `Immunization?patient={id}` queries. |
+| `CarePlan` + `PlanDefinition` | Represent personalized vaccine roadmaps generated from WHO EPI rules; `PlanDefinition/$apply` helps derive next actions for a specific child. |
+| `Appointment` | Coordinate outreach vs. facility sessions, supporting scheduling/rescheduling with `Appointment` create/update operations. |
+| `Communication` | Deliver auditable reminders (SMS, push, WhatsApp) mapped to FHIR so notifications remain part of the medical record. |
+| `Subscription` / `Task` (future) | Trigger CHW alerts whenever a child becomes overdue or a vaccine batch requires recall, leveraging event-driven FHIR APIs. |
+
+Any integration with production FHIR servers must keep credentials outside the repo (environment variables or secret managers) and follow the SMART-on-FHIR guidelines for authentication.
+
+### Key product features
 1. **Coverage dashboard:** Prioritized roster of children with status badges (due, overdue, completed, defaulter).  
-2. **Smart scheduling:** Auto-generates visit plans per village using FHIR PlanDefinition rules and local outreach calendars.  
+2. **Smart scheduling:** Auto-generated visit plans per village using FHIR PlanDefinition rules and local outreach calendars.  
 3. **Reminder engine:** Push, SMS, or USSD reminders mapped to FHIR Communication resources to ensure closed-loop accountability.  
 4. **Incident logging:** Capture contraindications or missed doses directly against the Immunization record for quality audits.  
 5. **Offline-first mobile app:** Local cache of relevant FHIR bundles with conflict resolution once connectivity returns.
 
-#### Project structure
-- `app/` — Android Studio module (Jetpack Compose UI, navigation, sample data, theming).  
-- `Docs/` — SRS package, diagrams, and high-fidelity SVG screen mockups.  
-- `README.md` — Concept note, collaboration workflow, and build instructions.
+### Collaboration workflow
+1. **Branch naming:** every contributor works from a branch named after their student ID. Current assignments:  
+   - `26082-ruth.gwiza`  
+   - `26240-nzizabenjamin`  
+   - `24881-cyubahiroeddyprince`  
+   - `25583-barakajohnsonbright`  
+   - `25713-tonkubadecon`  
+   - `26078-maniratheoneste728`  
+   - `25231-kiddavinah`  
+   - `26506-munezeroeugene`  
+   - `26084-sergedukuziyaremye`  
+   - `25948-ineza74`
+2. Raise pull requests into `main` for peer review before merging.
+3. Store diagrams, requirements, and any design artifacts under `Docs/` (see SRS guidance below).
+4. Environment secrets, API keys, and PHI never belong in Git—use `.env`, OS keychains, or CI secret stores.
 
-#### Collaboration workflow
-1. Each contributor works from a branch named after their student ID (e.g., `git checkout -b 24881`).  
-2. Changes are merged into `main` via pull requests to ensure reviews and traceability.  
-3. Diagram sources (Mermaid, Figma links, etc.) stay in `Docs/SRS.md`; exported images can be added later if needed.  
-4. Any integration with external FHIR servers must store secrets via environment variables (never in Git).
+### Immediate deliverables (due Monday morning)
+These belong in `Docs/SRS.md` (with source files exported under `Docs/` as needed):
+- **Use Case Diagram**
+- **Class Diagram**
+- **Data Flow Diagram (DFD)**
+- **UI Prototypes / Sketches**
 
-#### Next steps
-- Finalize SRS assets and validate them with stakeholders.  
-- Stub mobile and backend services that connect to a sandbox FHIR server (e.g., HAPI, Google Cloud Healthcare).  
-- Prepare deployment scripts for the upcoming GitLab release milestone.
+Ensure each artifact clearly references the FHIR touchpoints (e.g., include `Patient`/`Immunization` entities in the class diagram, show API interactions in the DFD, etc.).
 
----
+### Repository structure
+- `app/` — Android module (Java, XML layouts, navigation, theming, demo data).
+- `Docs/` — Software Requirements Specification, diagrams, UI assets, planning notes.
+- `README.md` — Concept overview, FHIR integration guide, collaboration rules.
 
-## Android Studio deliverable
-
-### Tech stack
-- **Jetpack Compose + Material 3** for declarative UI, adaptive color, and animation-ready scaffolds.  
-- **Navigation Compose** to orchestrate the five core experiences (Roster, Child Detail, Schedule, Reminders, Dashboard).  
-- **Coil (SVG support)** to render the custom vector illustrations bundled under `res/drawable`.  
-- **Kotlin DSL models** (`DemoRepository`) that mimic FHIR `Patient`, `Immunization`, `CarePlan`, and `Communication` resources for quick demos.
-
-### How to open & run
-1. `git clone` the repository and open the root folder in **Android Studio Iguana+**.  
-2. Sync Gradle (wrapper already pins **AGP 8.3.1 / Kotlin 1.9.22 / Gradle 8.6**).  
-3. Select a device or emulator running **API 24+** and press **Run**.  
-4. Optional: execute `./gradlew assembleDebug` from the terminal for CI builds.
+### Android build summary
+- **Tech stack:** Android View system + Material Components; Jetpack Navigation via `FragmentManager`; Coil for SVG rendering.  
+- **Tooling:** AGP 8.3.1, Kotlin stdlib for tooling only (app code in Java), Gradle 8.6, JDK 17.  
+- **Build:** `./gradlew assembleDebug` (ensure `JAVA_HOME` points to JDK 17).  
+- **Device requirement:** API level 24+.
 
 ### Screen tour
 | Screen | Description | Preview |
 | --- | --- | --- |
-| Roster / Home | Gradient hero with quick actions + prioritized child cards that surface vaccine name, due date, and status badges. | ![Home](Docs/screens/home.svg) |
-| Child Detail | Rich profile panel showing caregiver contact, next vaccine, and CTA to open the full schedule. | ![Child detail](Docs/screens/child_detail.svg) |
-| Schedule | Timeline of upcoming appointments including facility, mode (outreach vs facility), and precise times. | ![Schedule](Docs/screens/schedule.svg) |
-| Reminder Queue | Audit-friendly list of SMS/Push/WhatsApp notifications with status chips that map back to FHIR `Communication`. | ![Reminders](Docs/screens/reminders.svg) |
-| Coverage Dashboard | Summaries for due/overdue/completed cohorts plus a roster for supervisors to drill down. | ![Dashboard](Docs/screens/dashboard.svg) |
+| Roster / Home | Priority child list with vaccine due dates and caregiver context plus quick-access CTA. | ![Home](Docs/screens/home.svg) |
+| Child Detail | Rich profile panel showing caregiver contact, next vaccine, and schedule timeline. | ![Child detail](Docs/screens/child_detail.svg) |
+| Schedule | Upcoming appointments (facility vs outreach) with dates, times, and modes. | ![Schedule](Docs/screens/schedule.svg) |
+| Reminder Queue | SMS/Push/WhatsApp reminders mapped to FHIR `Communication` resources. | ![Reminders](Docs/screens/reminders.svg) |
+| Coverage Dashboard | Aggregated counts for due/overdue/completed plus outreach sessions. | ![Dashboard](Docs/screens/dashboard.svg) |
 
-Each Compose screen mirrors these mockups through reusable cards (`ChildRosterCard`, `AppointmentCard`, `ReminderCard`) so designers can tweak colors/typography from a single source of truth (`ui/theme`). The vector illustrations ensure the prototype feels polished even before real imagery or screenshots are available.
+Illustrations live under `res/drawable`, so designers can iterate without touching Java code.
 

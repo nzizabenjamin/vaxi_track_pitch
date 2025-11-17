@@ -1,14 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="md_theme_light_primary">#2563EB</color>
-    <color name="md_theme_light_secondary">#7C3AED</color>
-    <color name="md_theme_light_tertiary">#F97316</color>
-    <color name="md_theme_light_background">#FFFDF9</color>
-    <color name="md_theme_light_surface">#FFFFFF</color>
-    <color name="md_theme_light_onPrimary">#FFFFFF</color>
-    <color name="md_theme_light_onSecondary">#FFFFFF</color>
-    <color name="md_theme_light_onTertiary">#FFFFFF</color>
-    <color name="md_theme_light_onBackground">#1E1B16</color>
-    <color name="md_theme_light_onSurface">#1E1B16</color>
+    <color name="colorPrimary">#2563EB</color>
+    <color name="colorPrimaryVariant">#173F9D</color>
+    <color name="colorSecondary">#7C3AED</color>
+    <color name="colorSecondaryVariant">#4C1D95</color>
+    <color name="colorBackground">#FFFDF9</color>
+    <color name="colorSurface">#FFFFFF</color>
+    <color name="colorOnPrimary">#FFFFFF</color>
+    <color name="colorOnSecondary">#FFFFFF</color>
+    <color name="colorOnBackground">#1E1B16</color>
+    <color name="colorOnSurface">#1E1B16</color>
+    <color name="colorAccent">#F97316</color>
+    <color name="colorSuccess">#16A34A</color>
+    <color name="colorWarning">#F59E0B</color>
+    <color name="colorError">#DC2626</color>
 </resources>
+
 
