@@ -107,7 +107,7 @@ The following read-only endpoints from the HAPI FHIR test server are used for de
 | ID: 25583 | Baraka Johnson Bright | 
 | ID: 26082 |  ISHIMWE GWIZA Ruth  | 
 | ID: 25231 | Nishimwe Kid Davinah  | 
-| ID:  |       | 
+| ID: 26509 | Munezero Eugene       |
 | ID:  |       | 
 | ID:  |       | 
 | ID:  |       | 
