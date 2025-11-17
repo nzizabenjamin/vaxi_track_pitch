@@ -1,0 +1,296 @@
+-- Merging decision tree log ---
+manifest
+ADDED from C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:2:1-24:12
+INJECTED from C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:2:1-24:12
+INJECTED from C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:2:1-24:12
+INJECTED from C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:2:1-24:12
+MERGED from [androidx.databinding:viewbinding:8.3.1] C:\Users\cyuba\.gradle\caches\transforms-4\78320a825edab976e55d850d1e48dc80\transformed\viewbinding-8.3.1\AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.android.material:material:1.12.0] C:\Users\cyuba\.gradle\caches\transforms-4\2308d1ca05a331304fc72a38de20bbea\transformed\material-1.12.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.constraintlayout:constraintlayout:2.1.4] C:\Users\cyuba\.gradle\caches\transforms-4\032080a5cdcf9fa58e7b7a0b220c44f4\transformed\constraintlayout-2.1.4\AndroidManifest.xml:2:1-11:12
+MERGED from [androidx.appcompat:appcompat-resources:1.6.1] C:\Users\cyuba\.gradle\caches\transforms-4\cfcc718a18255f6c3ead630842ef4a77\transformed\appcompat-resources-1.6.1\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.appcompat:appcompat:1.6.1] C:\Users\cyuba\.gradle\caches\transforms-4\2d30783c6d1c4802e46b3591536c11e3\transformed\appcompat-1.6.1\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.viewpager2:viewpager2:1.1.0-beta02] C:\Users\cyuba\.gradle\caches\transforms-4\ebe3a276b92ea2e5158e7bb17f086923\transformed\viewpager2-1.1.0-beta02\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.recyclerview:recyclerview:1.3.2] C:\Users\cyuba\.gradle\caches\transforms-4\97e6c80dc9e81328f785c57c5cae7880\transformed\recyclerview-1.3.2\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.emoji2:emoji2-views-helper:1.2.0] C:\Users\cyuba\.gradle\caches\transforms-4\eef70df69aa13a67f65e97b86a3fc74b\transformed\emoji2-views-helper-1.2.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.emoji2:emoji2:1.2.0] C:\Users\cyuba\.gradle\caches\transforms-4\5301bf276be2c59926be53b90b721cb6\transformed\emoji2-1.2.0\AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.fragment:fragment:1.3.6] C:\Users\cyuba\.gradle\caches\transforms-4\cd095c7b20f4ac37d985c142f5f306c3\transformed\fragment-1.3.6\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.activity:activity:1.8.0] C:\Users\cyuba\.gradle\caches\transforms-4\e0c58f965b765f2f37d885dfd1a688a9\transformed\activity-1.8.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.drawerlayout:drawerlayout:1.1.1] C:\Users\cyuba\.gradle\caches\transforms-4\7ef01584c9b0f4219471585fbadbbb92\transformed\drawerlayout-1.1.1\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.1.0] C:\Users\cyuba\.gradle\caches\transforms-4\7250b798b2087b0f49a2f368a0216c05\transformed\coordinatorlayout-1.1.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.transition:transition:1.5.0] C:\Users\cyuba\.gradle\caches\transforms-4\71ac4d6e89b2fee818ad98aa2621e8c5\transformed\transition-1.5.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.dynamicanimation:dynamicanimation:1.0.0] C:\Users\cyuba\.gradle\caches\transforms-4\e87b3fb293b247ac64d3ed1870eec569\transformed\dynamicanimation-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] C:\Users\cyuba\.gradle\caches\transforms-4\8f547ff8ef90b9acec8e977902cdb72a\transformed\vectordrawable-animated-1.1.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] C:\Users\cyuba\.gradle\caches\transforms-4\86f548b2edce4500129d8636516165f8\transformed\vectordrawable-1.1.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.viewpager:viewpager:1.0.0] C:\Users\cyuba\.gradle\caches\transforms-4\b7076e4800b71dde23c8caef90f91b4f\transformed\viewpager-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.legacy:legacy-support-core-utils:1.0.0] C:\Users\cyuba\.gradle\caches\transforms-4\d21df5bb588a51c2fd6918d5d21a34f3\transformed\legacy-support-core-utils-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.loader:loader:1.0.0] C:\Users\cyuba\.gradle\caches\transforms-4\78cb934d4b89cd928eff0fa0419cd26f\transformed\loader-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.customview:customview:1.1.0] C:\Users\cyuba\.gradle\caches\transforms-4\ce8cfe7c4c83ad54bf18901f2da45d70\transformed\customview-1.1.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.core:core:1.13.1] C:\Users\cyuba\.gradle\caches\transforms-4\5a2c032f5455018d64120c338eb3e7a9\transformed\core-1.13.1\AndroidManifest.xml:17:1-30:12
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] C:\Users\cyuba\.gradle\caches\transforms-4\15d2f4238f07f8e9d10492e3be94a176\transformed\customview-poolingcontainer-1.0.0\AndroidManifest.xml:17:1-23:12
+MERGED from [androidx.savedstate:savedstate:1.2.1] C:\Users\cyuba\.gradle\caches\transforms-4\71e9977eae7e579374c3bda444a66818\transformed\savedstate-1.2.1\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.6.2] C:\Users\cyuba\.gradle\caches\transforms-4\04c6d824a1d976052fb7e8c24c1e57ec\transformed\lifecycle-livedata-2.6.2\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.6.2] C:\Users\cyuba\.gradle\caches\transforms-4\455c41b18f72f7ca2a78a295dffa7f64\transformed\lifecycle-viewmodel-2.6.2\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\cyuba\.gradle\caches\transforms-4\2981da6c2b25c6e59d320af895a02642\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.6.2] C:\Users\cyuba\.gradle\caches\transforms-4\1de229dd7e12a4c1e5a6dc616b22f556\transformed\lifecycle-livedata-core-2.6.2\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.6.2] C:\Users\cyuba\.gradle\caches\transforms-4\d13ba5a2ab91037d3dd0a2d3b2ae2007\transformed\lifecycle-runtime-2.6.2\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.6.2] C:\Users\cyuba\.gradle\caches\transforms-4\0c454e29a8500c1a36964bfe87707713\transformed\lifecycle-viewmodel-savedstate-2.6.2\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.core:core-ktx:1.13.1] C:\Users\cyuba\.gradle\caches\transforms-4\98da6fd1907a2042097011a88096c1cb\transformed\core-ktx-1.13.1\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.cardview:cardview:1.0.0] C:\Users\cyuba\.gradle\caches\transforms-4\0f012ca3e77c610d1d2d6d04aca3df1d\transformed\cardview-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] C:\Users\cyuba\.gradle\caches\transforms-4\6229e2a29afd86fb9de8cd1db630af5b\transformed\cursoradapter-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\cyuba\.gradle\caches\transforms-4\6b6b378d11a64da7522eb7e12d94d17c\transformed\interpolator-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\cyuba\.gradle\caches\transforms-4\9628e065e0563b8dd5221ee9b58b2fa8\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:17:1-27:12
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:17:1-55:12
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\cyuba\.gradle\caches\transforms-4\6635e104185eef72c1124d464078a1ad\transformed\startup-runtime-1.1.1\AndroidManifest.xml:17:1-33:12
+MERGED from [androidx.tracing:tracing:1.0.0] C:\Users\cyuba\.gradle\caches\transforms-4\e856e4249fa134b974f83ab30f8edafd\transformed\tracing-1.0.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\cyuba\.gradle\caches\transforms-4\02b275b7dd43dfaf6aa1413108b1e093\transformed\core-runtime-2.2.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.documentfile:documentfile:1.0.0] C:\Users\cyuba\.gradle\caches\transforms-4\bceffc522653e691cb8c1aadb1f7fde2\transformed\documentfile-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] C:\Users\cyuba\.gradle\caches\transforms-4\2a574e7bcfb1dccf8dad28eb7ab98934\transformed\localbroadcastmanager-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.print:print:1.0.0] C:\Users\cyuba\.gradle\caches\transforms-4\32fe147dcf06a231d487add3a088a3e8\transformed\print-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.annotation:annotation-experimental:1.4.0] C:\Users\cyuba\.gradle\caches\transforms-4\e9a1adc909e89b8de6704c5fadfc78ca\transformed\annotation-experimental-1.4.0\AndroidManifest.xml:2:1-7:12
+	package
+		INJECTED from C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml
+	android:versionName
+		INJECTED from C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml
+	android:versionCode
+		INJECTED from C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml
+	xmlns:android
+		ADDED from C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:2:11-69
+application
+ADDED from C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:4:5-22:19
+INJECTED from C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:4:5-22:19
+MERGED from [com.google.android.material:material:1.12.0] C:\Users\cyuba\.gradle\caches\transforms-4\2308d1ca05a331304fc72a38de20bbea\transformed\material-1.12.0\AndroidManifest.xml:22:5-20
+MERGED from [com.google.android.material:material:1.12.0] C:\Users\cyuba\.gradle\caches\transforms-4\2308d1ca05a331304fc72a38de20bbea\transformed\material-1.12.0\AndroidManifest.xml:22:5-20
+MERGED from [androidx.constraintlayout:constraintlayout:2.1.4] C:\Users\cyuba\.gradle\caches\transforms-4\032080a5cdcf9fa58e7b7a0b220c44f4\transformed\constraintlayout-2.1.4\AndroidManifest.xml:9:5-20
+MERGED from [androidx.constraintlayout:constraintlayout:2.1.4] C:\Users\cyuba\.gradle\caches\transforms-4\032080a5cdcf9fa58e7b7a0b220c44f4\transformed\constraintlayout-2.1.4\AndroidManifest.xml:9:5-20
+MERGED from [androidx.emoji2:emoji2:1.2.0] C:\Users\cyuba\.gradle\caches\transforms-4\5301bf276be2c59926be53b90b721cb6\transformed\emoji2-1.2.0\AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.emoji2:emoji2:1.2.0] C:\Users\cyuba\.gradle\caches\transforms-4\5301bf276be2c59926be53b90b721cb6\transformed\emoji2-1.2.0\AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.core:core:1.13.1] C:\Users\cyuba\.gradle\caches\transforms-4\5a2c032f5455018d64120c338eb3e7a9\transformed\core-1.13.1\AndroidManifest.xml:28:5-89
+MERGED from [androidx.core:core:1.13.1] C:\Users\cyuba\.gradle\caches\transforms-4\5a2c032f5455018d64120c338eb3e7a9\transformed\core-1.13.1\AndroidManifest.xml:28:5-89
+MERGED from [androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\cyuba\.gradle\caches\transforms-4\2981da6c2b25c6e59d320af895a02642\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\cyuba\.gradle\caches\transforms-4\2981da6c2b25c6e59d320af895a02642\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\cyuba\.gradle\caches\transforms-4\9628e065e0563b8dd5221ee9b58b2fa8\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\cyuba\.gradle\caches\transforms-4\9628e065e0563b8dd5221ee9b58b2fa8\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\cyuba\.gradle\caches\transforms-4\6635e104185eef72c1124d464078a1ad\transformed\startup-runtime-1.1.1\AndroidManifest.xml:25:5-31:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\cyuba\.gradle\caches\transforms-4\6635e104185eef72c1124d464078a1ad\transformed\startup-runtime-1.1.1\AndroidManifest.xml:25:5-31:19
+	android:extractNativeLibs
+		INJECTED from C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml
+	android:appComponentFactory
+		ADDED from [androidx.core:core:1.13.1] C:\Users\cyuba\.gradle\caches\transforms-4\5a2c032f5455018d64120c338eb3e7a9\transformed\core-1.13.1\AndroidManifest.xml:28:18-86
+	android:supportsRtl
+		ADDED from C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:9:9-35
+	android:label
+		ADDED from C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:7:9-41
+	android:roundIcon
+		ADDED from C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:8:9-54
+	android:icon
+		ADDED from C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:6:9-43
+	android:allowBackup
+		ADDED from C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:5:9-35
+	android:theme
+		ADDED from C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:10:9-57
+activity#com.finalprojectgroupae.immunization.MainActivity
+ADDED from C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:11:9-21:20
+	android:label
+		ADDED from C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:14:13-45
+	android:exported
+		ADDED from C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:13:13-36
+	android:theme
+		ADDED from C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:15:13-61
+	android:name
+		ADDED from C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:12:13-41
+intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
+ADDED from C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:16:13-20:29
+action#android.intent.action.MAIN
+ADDED from C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:17:17-69
+	android:name
+		ADDED from C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:17:25-66
+category#android.intent.category.LAUNCHER
+ADDED from C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:19:17-77
+	android:name
+		ADDED from C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:19:27-74
+uses-sdk
+INJECTED from C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml
+INJECTED from C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml
+MERGED from [androidx.databinding:viewbinding:8.3.1] C:\Users\cyuba\.gradle\caches\transforms-4\78320a825edab976e55d850d1e48dc80\transformed\viewbinding-8.3.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.databinding:viewbinding:8.3.1] C:\Users\cyuba\.gradle\caches\transforms-4\78320a825edab976e55d850d1e48dc80\transformed\viewbinding-8.3.1\AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.material:material:1.12.0] C:\Users\cyuba\.gradle\caches\transforms-4\2308d1ca05a331304fc72a38de20bbea\transformed\material-1.12.0\AndroidManifest.xml:20:5-44
+MERGED from [com.google.android.material:material:1.12.0] C:\Users\cyuba\.gradle\caches\transforms-4\2308d1ca05a331304fc72a38de20bbea\transformed\material-1.12.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.constraintlayout:constraintlayout:2.1.4] C:\Users\cyuba\.gradle\caches\transforms-4\032080a5cdcf9fa58e7b7a0b220c44f4\transformed\constraintlayout-2.1.4\AndroidManifest.xml:5:5-7:41
+MERGED from [androidx.constraintlayout:constraintlayout:2.1.4] C:\Users\cyuba\.gradle\caches\transforms-4\032080a5cdcf9fa58e7b7a0b220c44f4\transformed\constraintlayout-2.1.4\AndroidManifest.xml:5:5-7:41
+MERGED from [androidx.appcompat:appcompat-resources:1.6.1] C:\Users\cyuba\.gradle\caches\transforms-4\cfcc718a18255f6c3ead630842ef4a77\transformed\appcompat-resources-1.6.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.appcompat:appcompat-resources:1.6.1] C:\Users\cyuba\.gradle\caches\transforms-4\cfcc718a18255f6c3ead630842ef4a77\transformed\appcompat-resources-1.6.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.appcompat:appcompat:1.6.1] C:\Users\cyuba\.gradle\caches\transforms-4\2d30783c6d1c4802e46b3591536c11e3\transformed\appcompat-1.6.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.appcompat:appcompat:1.6.1] C:\Users\cyuba\.gradle\caches\transforms-4\2d30783c6d1c4802e46b3591536c11e3\transformed\appcompat-1.6.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.viewpager2:viewpager2:1.1.0-beta02] C:\Users\cyuba\.gradle\caches\transforms-4\ebe3a276b92ea2e5158e7bb17f086923\transformed\viewpager2-1.1.0-beta02\AndroidManifest.xml:5:5-44
+MERGED from [androidx.viewpager2:viewpager2:1.1.0-beta02] C:\Users\cyuba\.gradle\caches\transforms-4\ebe3a276b92ea2e5158e7bb17f086923\transformed\viewpager2-1.1.0-beta02\AndroidManifest.xml:5:5-44
+MERGED from [androidx.recyclerview:recyclerview:1.3.2] C:\Users\cyuba\.gradle\caches\transforms-4\97e6c80dc9e81328f785c57c5cae7880\transformed\recyclerview-1.3.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.recyclerview:recyclerview:1.3.2] C:\Users\cyuba\.gradle\caches\transforms-4\97e6c80dc9e81328f785c57c5cae7880\transformed\recyclerview-1.3.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.emoji2:emoji2-views-helper:1.2.0] C:\Users\cyuba\.gradle\caches\transforms-4\eef70df69aa13a67f65e97b86a3fc74b\transformed\emoji2-views-helper-1.2.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.emoji2:emoji2-views-helper:1.2.0] C:\Users\cyuba\.gradle\caches\transforms-4\eef70df69aa13a67f65e97b86a3fc74b\transformed\emoji2-views-helper-1.2.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.emoji2:emoji2:1.2.0] C:\Users\cyuba\.gradle\caches\transforms-4\5301bf276be2c59926be53b90b721cb6\transformed\emoji2-1.2.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.emoji2:emoji2:1.2.0] C:\Users\cyuba\.gradle\caches\transforms-4\5301bf276be2c59926be53b90b721cb6\transformed\emoji2-1.2.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.fragment:fragment:1.3.6] C:\Users\cyuba\.gradle\caches\transforms-4\cd095c7b20f4ac37d985c142f5f306c3\transformed\fragment-1.3.6\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.fragment:fragment:1.3.6] C:\Users\cyuba\.gradle\caches\transforms-4\cd095c7b20f4ac37d985c142f5f306c3\transformed\fragment-1.3.6\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.activity:activity:1.8.0] C:\Users\cyuba\.gradle\caches\transforms-4\e0c58f965b765f2f37d885dfd1a688a9\transformed\activity-1.8.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.activity:activity:1.8.0] C:\Users\cyuba\.gradle\caches\transforms-4\e0c58f965b765f2f37d885dfd1a688a9\transformed\activity-1.8.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.drawerlayout:drawerlayout:1.1.1] C:\Users\cyuba\.gradle\caches\transforms-4\7ef01584c9b0f4219471585fbadbbb92\transformed\drawerlayout-1.1.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.drawerlayout:drawerlayout:1.1.1] C:\Users\cyuba\.gradle\caches\transforms-4\7ef01584c9b0f4219471585fbadbbb92\transformed\drawerlayout-1.1.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.1.0] C:\Users\cyuba\.gradle\caches\transforms-4\7250b798b2087b0f49a2f368a0216c05\transformed\coordinatorlayout-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.1.0] C:\Users\cyuba\.gradle\caches\transforms-4\7250b798b2087b0f49a2f368a0216c05\transformed\coordinatorlayout-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.transition:transition:1.5.0] C:\Users\cyuba\.gradle\caches\transforms-4\71ac4d6e89b2fee818ad98aa2621e8c5\transformed\transition-1.5.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.transition:transition:1.5.0] C:\Users\cyuba\.gradle\caches\transforms-4\71ac4d6e89b2fee818ad98aa2621e8c5\transformed\transition-1.5.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.dynamicanimation:dynamicanimation:1.0.0] C:\Users\cyuba\.gradle\caches\transforms-4\e87b3fb293b247ac64d3ed1870eec569\transformed\dynamicanimation-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.dynamicanimation:dynamicanimation:1.0.0] C:\Users\cyuba\.gradle\caches\transforms-4\e87b3fb293b247ac64d3ed1870eec569\transformed\dynamicanimation-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] C:\Users\cyuba\.gradle\caches\transforms-4\8f547ff8ef90b9acec8e977902cdb72a\transformed\vectordrawable-animated-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] C:\Users\cyuba\.gradle\caches\transforms-4\8f547ff8ef90b9acec8e977902cdb72a\transformed\vectordrawable-animated-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] C:\Users\cyuba\.gradle\caches\transforms-4\86f548b2edce4500129d8636516165f8\transformed\vectordrawable-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] C:\Users\cyuba\.gradle\caches\transforms-4\86f548b2edce4500129d8636516165f8\transformed\vectordrawable-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.viewpager:viewpager:1.0.0] C:\Users\cyuba\.gradle\caches\transforms-4\b7076e4800b71dde23c8caef90f91b4f\transformed\viewpager-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.viewpager:viewpager:1.0.0] C:\Users\cyuba\.gradle\caches\transforms-4\b7076e4800b71dde23c8caef90f91b4f\transformed\viewpager-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.legacy:legacy-support-core-utils:1.0.0] C:\Users\cyuba\.gradle\caches\transforms-4\d21df5bb588a51c2fd6918d5d21a34f3\transformed\legacy-support-core-utils-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.legacy:legacy-support-core-utils:1.0.0] C:\Users\cyuba\.gradle\caches\transforms-4\d21df5bb588a51c2fd6918d5d21a34f3\transformed\legacy-support-core-utils-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.loader:loader:1.0.0] C:\Users\cyuba\.gradle\caches\transforms-4\78cb934d4b89cd928eff0fa0419cd26f\transformed\loader-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.loader:loader:1.0.0] C:\Users\cyuba\.gradle\caches\transforms-4\78cb934d4b89cd928eff0fa0419cd26f\transformed\loader-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.customview:customview:1.1.0] C:\Users\cyuba\.gradle\caches\transforms-4\ce8cfe7c4c83ad54bf18901f2da45d70\transformed\customview-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.customview:customview:1.1.0] C:\Users\cyuba\.gradle\caches\transforms-4\ce8cfe7c4c83ad54bf18901f2da45d70\transformed\customview-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.core:core:1.13.1] C:\Users\cyuba\.gradle\caches\transforms-4\5a2c032f5455018d64120c338eb3e7a9\transformed\core-1.13.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.core:core:1.13.1] C:\Users\cyuba\.gradle\caches\transforms-4\5a2c032f5455018d64120c338eb3e7a9\transformed\core-1.13.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] C:\Users\cyuba\.gradle\caches\transforms-4\15d2f4238f07f8e9d10492e3be94a176\transformed\customview-poolingcontainer-1.0.0\AndroidManifest.xml:20:5-21:38
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] C:\Users\cyuba\.gradle\caches\transforms-4\15d2f4238f07f8e9d10492e3be94a176\transformed\customview-poolingcontainer-1.0.0\AndroidManifest.xml:20:5-21:38
+MERGED from [androidx.savedstate:savedstate:1.2.1] C:\Users\cyuba\.gradle\caches\transforms-4\71e9977eae7e579374c3bda444a66818\transformed\savedstate-1.2.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate:1.2.1] C:\Users\cyuba\.gradle\caches\transforms-4\71e9977eae7e579374c3bda444a66818\transformed\savedstate-1.2.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.6.2] C:\Users\cyuba\.gradle\caches\transforms-4\04c6d824a1d976052fb7e8c24c1e57ec\transformed\lifecycle-livedata-2.6.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.6.2] C:\Users\cyuba\.gradle\caches\transforms-4\04c6d824a1d976052fb7e8c24c1e57ec\transformed\lifecycle-livedata-2.6.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.6.2] C:\Users\cyuba\.gradle\caches\transforms-4\455c41b18f72f7ca2a78a295dffa7f64\transformed\lifecycle-viewmodel-2.6.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.6.2] C:\Users\cyuba\.gradle\caches\transforms-4\455c41b18f72f7ca2a78a295dffa7f64\transformed\lifecycle-viewmodel-2.6.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\cyuba\.gradle\caches\transforms-4\2981da6c2b25c6e59d320af895a02642\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\cyuba\.gradle\caches\transforms-4\2981da6c2b25c6e59d320af895a02642\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.6.2] C:\Users\cyuba\.gradle\caches\transforms-4\1de229dd7e12a4c1e5a6dc616b22f556\transformed\lifecycle-livedata-core-2.6.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.6.2] C:\Users\cyuba\.gradle\caches\transforms-4\1de229dd7e12a4c1e5a6dc616b22f556\transformed\lifecycle-livedata-core-2.6.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.6.2] C:\Users\cyuba\.gradle\caches\transforms-4\d13ba5a2ab91037d3dd0a2d3b2ae2007\transformed\lifecycle-runtime-2.6.2\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.6.2] C:\Users\cyuba\.gradle\caches\transforms-4\d13ba5a2ab91037d3dd0a2d3b2ae2007\transformed\lifecycle-runtime-2.6.2\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.6.2] C:\Users\cyuba\.gradle\caches\transforms-4\0c454e29a8500c1a36964bfe87707713\transformed\lifecycle-viewmodel-savedstate-2.6.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.6.2] C:\Users\cyuba\.gradle\caches\transforms-4\0c454e29a8500c1a36964bfe87707713\transformed\lifecycle-viewmodel-savedstate-2.6.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.core:core-ktx:1.13.1] C:\Users\cyuba\.gradle\caches\transforms-4\98da6fd1907a2042097011a88096c1cb\transformed\core-ktx-1.13.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-ktx:1.13.1] C:\Users\cyuba\.gradle\caches\transforms-4\98da6fd1907a2042097011a88096c1cb\transformed\core-ktx-1.13.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.cardview:cardview:1.0.0] C:\Users\cyuba\.gradle\caches\transforms-4\0f012ca3e77c610d1d2d6d04aca3df1d\transformed\cardview-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.cardview:cardview:1.0.0] C:\Users\cyuba\.gradle\caches\transforms-4\0f012ca3e77c610d1d2d6d04aca3df1d\transformed\cardview-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] C:\Users\cyuba\.gradle\caches\transforms-4\6229e2a29afd86fb9de8cd1db630af5b\transformed\cursoradapter-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] C:\Users\cyuba\.gradle\caches\transforms-4\6229e2a29afd86fb9de8cd1db630af5b\transformed\cursoradapter-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\cyuba\.gradle\caches\transforms-4\6b6b378d11a64da7522eb7e12d94d17c\transformed\interpolator-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\cyuba\.gradle\caches\transforms-4\6b6b378d11a64da7522eb7e12d94d17c\transformed\interpolator-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\cyuba\.gradle\caches\transforms-4\9628e065e0563b8dd5221ee9b58b2fa8\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\cyuba\.gradle\caches\transforms-4\9628e065e0563b8dd5221ee9b58b2fa8\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\cyuba\.gradle\caches\transforms-4\6635e104185eef72c1124d464078a1ad\transformed\startup-runtime-1.1.1\AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\cyuba\.gradle\caches\transforms-4\6635e104185eef72c1124d464078a1ad\transformed\startup-runtime-1.1.1\AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.tracing:tracing:1.0.0] C:\Users\cyuba\.gradle\caches\transforms-4\e856e4249fa134b974f83ab30f8edafd\transformed\tracing-1.0.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.tracing:tracing:1.0.0] C:\Users\cyuba\.gradle\caches\transforms-4\e856e4249fa134b974f83ab30f8edafd\transformed\tracing-1.0.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\cyuba\.gradle\caches\transforms-4\02b275b7dd43dfaf6aa1413108b1e093\transformed\core-runtime-2.2.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\cyuba\.gradle\caches\transforms-4\02b275b7dd43dfaf6aa1413108b1e093\transformed\core-runtime-2.2.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.documentfile:documentfile:1.0.0] C:\Users\cyuba\.gradle\caches\transforms-4\bceffc522653e691cb8c1aadb1f7fde2\transformed\documentfile-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.documentfile:documentfile:1.0.0] C:\Users\cyuba\.gradle\caches\transforms-4\bceffc522653e691cb8c1aadb1f7fde2\transformed\documentfile-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] C:\Users\cyuba\.gradle\caches\transforms-4\2a574e7bcfb1dccf8dad28eb7ab98934\transformed\localbroadcastmanager-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] C:\Users\cyuba\.gradle\caches\transforms-4\2a574e7bcfb1dccf8dad28eb7ab98934\transformed\localbroadcastmanager-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.print:print:1.0.0] C:\Users\cyuba\.gradle\caches\transforms-4\32fe147dcf06a231d487add3a088a3e8\transformed\print-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.print:print:1.0.0] C:\Users\cyuba\.gradle\caches\transforms-4\32fe147dcf06a231d487add3a088a3e8\transformed\print-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.4.0] C:\Users\cyuba\.gradle\caches\transforms-4\e9a1adc909e89b8de6704c5fadfc78ca\transformed\annotation-experimental-1.4.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.4.0] C:\Users\cyuba\.gradle\caches\transforms-4\e9a1adc909e89b8de6704c5fadfc78ca\transformed\annotation-experimental-1.4.0\AndroidManifest.xml:5:5-44
+	android:targetSdkVersion
+		INJECTED from C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml
+provider#androidx.startup.InitializationProvider
+ADDED from [androidx.emoji2:emoji2:1.2.0] C:\Users\cyuba\.gradle\caches\transforms-4\5301bf276be2c59926be53b90b721cb6\transformed\emoji2-1.2.0\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\cyuba\.gradle\caches\transforms-4\2981da6c2b25c6e59d320af895a02642\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\cyuba\.gradle\caches\transforms-4\2981da6c2b25c6e59d320af895a02642\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\cyuba\.gradle\caches\transforms-4\6635e104185eef72c1124d464078a1ad\transformed\startup-runtime-1.1.1\AndroidManifest.xml:26:9-30:34
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\cyuba\.gradle\caches\transforms-4\6635e104185eef72c1124d464078a1ad\transformed\startup-runtime-1.1.1\AndroidManifest.xml:26:9-30:34
+	tools:node
+		ADDED from [androidx.emoji2:emoji2:1.2.0] C:\Users\cyuba\.gradle\caches\transforms-4\5301bf276be2c59926be53b90b721cb6\transformed\emoji2-1.2.0\AndroidManifest.xml:28:13-31
+	android:authorities
+		ADDED from [androidx.emoji2:emoji2:1.2.0] C:\Users\cyuba\.gradle\caches\transforms-4\5301bf276be2c59926be53b90b721cb6\transformed\emoji2-1.2.0\AndroidManifest.xml:26:13-68
+	android:exported
+		ADDED from [androidx.emoji2:emoji2:1.2.0] C:\Users\cyuba\.gradle\caches\transforms-4\5301bf276be2c59926be53b90b721cb6\transformed\emoji2-1.2.0\AndroidManifest.xml:27:13-37
+	android:name
+		ADDED from [androidx.emoji2:emoji2:1.2.0] C:\Users\cyuba\.gradle\caches\transforms-4\5301bf276be2c59926be53b90b721cb6\transformed\emoji2-1.2.0\AndroidManifest.xml:25:13-67
+meta-data#androidx.emoji2.text.EmojiCompatInitializer
+ADDED from [androidx.emoji2:emoji2:1.2.0] C:\Users\cyuba\.gradle\caches\transforms-4\5301bf276be2c59926be53b90b721cb6\transformed\emoji2-1.2.0\AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.emoji2:emoji2:1.2.0] C:\Users\cyuba\.gradle\caches\transforms-4\5301bf276be2c59926be53b90b721cb6\transformed\emoji2-1.2.0\AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.emoji2:emoji2:1.2.0] C:\Users\cyuba\.gradle\caches\transforms-4\5301bf276be2c59926be53b90b721cb6\transformed\emoji2-1.2.0\AndroidManifest.xml:30:17-75
+permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.13.1] C:\Users\cyuba\.gradle\caches\transforms-4\5a2c032f5455018d64120c338eb3e7a9\transformed\core-1.13.1\AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.13.1] C:\Users\cyuba\.gradle\caches\transforms-4\5a2c032f5455018d64120c338eb3e7a9\transformed\core-1.13.1\AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.13.1] C:\Users\cyuba\.gradle\caches\transforms-4\5a2c032f5455018d64120c338eb3e7a9\transformed\core-1.13.1\AndroidManifest.xml:23:9-81
+permission#com.finalprojectgroupae.immunization.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.13.1] C:\Users\cyuba\.gradle\caches\transforms-4\5a2c032f5455018d64120c338eb3e7a9\transformed\core-1.13.1\AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.13.1] C:\Users\cyuba\.gradle\caches\transforms-4\5a2c032f5455018d64120c338eb3e7a9\transformed\core-1.13.1\AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.13.1] C:\Users\cyuba\.gradle\caches\transforms-4\5a2c032f5455018d64120c338eb3e7a9\transformed\core-1.13.1\AndroidManifest.xml:23:9-81
+uses-permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.13.1] C:\Users\cyuba\.gradle\caches\transforms-4\5a2c032f5455018d64120c338eb3e7a9\transformed\core-1.13.1\AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.13.1] C:\Users\cyuba\.gradle\caches\transforms-4\5a2c032f5455018d64120c338eb3e7a9\transformed\core-1.13.1\AndroidManifest.xml:26:22-94
+uses-permission#com.finalprojectgroupae.immunization.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.13.1] C:\Users\cyuba\.gradle\caches\transforms-4\5a2c032f5455018d64120c338eb3e7a9\transformed\core-1.13.1\AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.13.1] C:\Users\cyuba\.gradle\caches\transforms-4\5a2c032f5455018d64120c338eb3e7a9\transformed\core-1.13.1\AndroidManifest.xml:26:22-94
+meta-data#androidx.lifecycle.ProcessLifecycleInitializer
+ADDED from [androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\cyuba\.gradle\caches\transforms-4\2981da6c2b25c6e59d320af895a02642\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\cyuba\.gradle\caches\transforms-4\2981da6c2b25c6e59d320af895a02642\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\cyuba\.gradle\caches\transforms-4\2981da6c2b25c6e59d320af895a02642\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:30:17-78
+meta-data#androidx.profileinstaller.ProfileInstallerInitializer
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:30:17-85
+receiver#androidx.profileinstaller.ProfileInstallReceiver
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:34:9-52:20
+	android:enabled
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:37:13-35
+	android:exported
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:38:13-36
+	android:permission
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:39:13-57
+	android:directBootAware
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:36:13-44
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:35:13-76
+intent-filter#action:name:androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:40:13-42:29
+action#androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:17-91
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:25-88
+intent-filter#action:name:androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:43:13-45:29
+action#androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:17-85
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:25-82
+intent-filter#action:name:androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:46:13-48:29
+action#androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:17-88
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:25-85
+intent-filter#action:name:androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:49:13-51:29
+action#androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:17-95
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:25-92

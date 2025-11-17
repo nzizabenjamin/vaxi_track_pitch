@@ -1,0 +1,110 @@
+[
+    {
+        "merged": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-debug-32:\\layout_item_appointment.xml.flat",
+        "source": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-main-34:\\layout\\item_appointment.xml"
+    },
+    {
+        "merged": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-debug-32:\\layout_fragment_child_detail.xml.flat",
+        "source": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-main-34:\\layout\\fragment_child_detail.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-32:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-34:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-debug-32:\\layout_fragment_dashboard.xml.flat",
+        "source": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-main-34:\\layout\\fragment_dashboard.xml"
+    },
+    {
+        "merged": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-debug-32:\\layout_fragment_reminders.xml.flat",
+        "source": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-main-34:\\layout\\fragment_reminders.xml"
+    },
+    {
+        "merged": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-debug-32:\\mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-main-34:\\mipmap-anydpi-v26\\ic_launcher_round.xml"
+    },
+    {
+        "merged": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-debug-32:\\drawable_illustration_child_detail.xml.flat",
+        "source": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-main-34:\\drawable\\illustration_child_detail.xml"
+    },
+    {
+        "merged": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-debug-32:\\drawable_ic_nav_reminder.xml.flat",
+        "source": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-main-34:\\drawable\\ic_nav_reminder.xml"
+    },
+    {
+        "merged": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-debug-32:\\layout_item_child_card.xml.flat",
+        "source": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-main-34:\\layout\\item_child_card.xml"
+    },
+    {
+        "merged": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-debug-32:\\drawable_status_chip_background.xml.flat",
+        "source": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-main-34:\\drawable\\status_chip_background.xml"
+    },
+    {
+        "merged": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-debug-32:\\layout_simple_timeline_row.xml.flat",
+        "source": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-main-34:\\layout\\simple_timeline_row.xml"
+    },
+    {
+        "merged": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-debug-32:\\drawable_timeline_row_background.xml.flat",
+        "source": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-main-34:\\drawable\\timeline_row_background.xml"
+    },
+    {
+        "merged": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-debug-32:\\drawable_ic_nav_home.xml.flat",
+        "source": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-main-34:\\drawable\\ic_nav_home.xml"
+    },
+    {
+        "merged": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-debug-32:\\drawable_ic_back.xml.flat",
+        "source": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-main-34:\\drawable\\ic_back.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-32:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-34:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-debug-32:\\layout_item_reminder.xml.flat",
+        "source": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-main-34:\\layout\\item_reminder.xml"
+    },
+    {
+        "merged": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-debug-32:\\layout_fragment_schedule.xml.flat",
+        "source": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-main-34:\\layout\\fragment_schedule.xml"
+    },
+    {
+        "merged": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-debug-32:\\layout_activity_main.xml.flat",
+        "source": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-main-34:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-debug-32:\\drawable_illustration_home.xml.flat",
+        "source": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-main-34:\\drawable\\illustration_home.xml"
+    },
+    {
+        "merged": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-debug-32:\\mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-main-34:\\mipmap-anydpi-v26\\ic_launcher.xml"
+    },
+    {
+        "merged": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-debug-32:\\drawable_ic_nav_dashboard.xml.flat",
+        "source": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-main-34:\\drawable\\ic_nav_dashboard.xml"
+    },
+    {
+        "merged": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-debug-32:\\drawable_illustration_dashboard.xml.flat",
+        "source": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-main-34:\\drawable\\illustration_dashboard.xml"
+    },
+    {
+        "merged": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-debug-32:\\layout_fragment_home.xml.flat",
+        "source": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-main-34:\\layout\\fragment_home.xml"
+    },
+    {
+        "merged": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-debug-32:\\menu_menu_bottom_nav.xml.flat",
+        "source": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-main-34:\\menu\\menu_bottom_nav.xml"
+    },
+    {
+        "merged": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-debug-32:\\drawable_ic_nav_schedule.xml.flat",
+        "source": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-main-34:\\drawable\\ic_nav_schedule.xml"
+    },
+    {
+        "merged": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-debug-32:\\drawable_ic_nav_child.xml.flat",
+        "source": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-main-34:\\drawable\\ic_nav_child.xml"
+    },
+    {
+        "merged": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-debug-32:\\layout_item_dashboard_stat.xml.flat",
+        "source": "C:\\Users\\cyuba\\.gradle\\daemon\\8.6\\com.finalprojectgroupae.immunization.app-main-34:\\layout\\item_dashboard_stat.xml"
+    }
+]

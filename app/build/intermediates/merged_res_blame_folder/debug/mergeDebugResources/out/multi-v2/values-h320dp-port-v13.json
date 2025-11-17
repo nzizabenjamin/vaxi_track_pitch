@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.finalprojectgroupae.immunization.app-mergeDebugResources-30:/values-h320dp-port-v13/values-h320dp-port-v13.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\cyuba\\.gradle\\caches\\transforms-4\\2308d1ca05a331304fc72a38de20bbea\\transformed\\material-1.12.0\\res\\values-h320dp-port-v13\\values-h320dp-port-v13.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "63",
+                        "endOffsets": "114"
+                    }
+                }
+            ]
+        }
+    ]
+}
