@@ -188,7 +188,7 @@ Bottom navigation bar with tabs: Home | Vaccines | Appointments | Profile
 
 ---
 
-### 👥 **SECTION 10 — Team & Collaboration (Nishimwe Kid Davinah (25231))
+### 👥 **SECTION 10 — Team & Collaboration (Nishimwe Kid Davinah,ID:25231))
 
 #### 👨‍💻 Team Members
 
@@ -197,13 +197,13 @@ Bottom navigation bar with tabs: Home | Vaccines | Appointments | Profile
 | Ruth Ishimwe Gwiza     | 26082 | 
 | Baraka Johnson Bright  | 25583 | 
 | Ndjogou Mpira O. David | 25713 | 
-| Munezero Eugene        | 26509  | 
+| Munezero Eugene        | 26509 | 
 | Habamenshi Ineza Darryl|25848  |
 | Nziza Benjamin         | 26240 | 
 | Nishimwe Kid Davinah   | 25231 | 
 | Dukuziyaremye Serge    | 26084 | 
-| Maniragaba Theoneste   | 26078  | 
-| Cyubahiro Eddy Prince  | 24881  | 
+| Maniragaba Theoneste   | 26078 | 
+| Cyubahiro Eddy Prince  | 24881 | 
 
 #### 🤝 Collaboration Workflow
 
