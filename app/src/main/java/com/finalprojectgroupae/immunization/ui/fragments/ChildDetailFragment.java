@@ -11,11 +11,20 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.finalprojectgroupae.immunization.R;
-import com.finalprojectgroupae.immunization.data.DemoDataProvider;
-import com.finalprojectgroupae.immunization.data.model.Child;
+import com.finalprojectgroupae.immunization.app.VaxiTrackApplication;
+import com.finalprojectgroupae.immunization.data.manager.VaxiTrackManager;
+import com.finalprojectgroupae.immunization.data.model.CarePlan;
+import com.finalprojectgroupae.immunization.data.model.Patient;
+import com.finalprojectgroupae.immunization.data.model.ScheduledDose;
+import com.finalprojectgroupae.immunization.data.model.VaccineDefinition;
+import com.finalprojectgroupae.immunization.data.model.VaccineDose;
+import com.finalprojectgroupae.immunization.data.model.enums.DoseStatus;
 import com.finalprojectgroupae.immunization.databinding.FragmentChildDetailBinding;
 
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 
 public class ChildDetailFragment extends Fragment {
 
