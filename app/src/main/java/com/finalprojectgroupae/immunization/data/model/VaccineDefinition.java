@@ -33,8 +33,14 @@ public class VaccineDefinition {
     public static VaccineDefinition createVaccine(String vaccineDefId, String vaccineName,
                                                   String vaccineCode, String description,
                                                   String manufacturer) {
-        return new VaccineDefinition(vaccineDefId, vaccineName, vaccineCode, description,
-                                    manufacturer, true);
+        VaccineDefinition vaccine = new VaccineDefinition();
+        vaccine.setVaccineDefId(vaccineDefId);
+        vaccine.setVaccineName(vaccineName);
+        vaccine.setVaccineCode(vaccineCode);
+        vaccine.setDescription(description);
+        vaccine.setManufacturer(manufacturer);
+        vaccine.setActive(true);
+        return vaccine;
     }
 
     /**
