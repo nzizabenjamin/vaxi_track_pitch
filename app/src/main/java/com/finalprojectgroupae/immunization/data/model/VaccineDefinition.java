@@ -1,5 +1,7 @@
 package com.finalprojectgroupae.immunization.data.model;
 
+import java.util.Date;
+
 /**
  * Master list of all vaccines (e.g., BCG, Penta, MMR)
  * Represents the definition/template for a vaccine
@@ -16,7 +18,7 @@ public class VaccineDefinition {
     }
 
     public VaccineDefinition(String vaccineDefId, String vaccineName, String vaccineCode,
-                           String description, String manufacturer, boolean isActive) {
+                            String description, String manufacturer, boolean isActive) {
         this.vaccineDefId = vaccineDefId;
         this.vaccineName = vaccineName;
         this.vaccineCode = vaccineCode;
@@ -32,7 +34,7 @@ public class VaccineDefinition {
                                                   String vaccineCode, String description,
                                                   String manufacturer) {
         return new VaccineDefinition(vaccineDefId, vaccineName, vaccineCode, description,
-                manufacturer, true);
+                                    manufacturer, true);
     }
 
     /**
@@ -46,8 +48,9 @@ public class VaccineDefinition {
      * Gets vaccine information as a formatted string
      */
     public String getVaccineInfo() {
-        return String.format("Vaccine: %s (%s)\nCode: %s\nManufacturer: %s\nDescription: %s",
-                vaccineName, vaccineCode, vaccineCode, manufacturer, description);
+        return String.format("Vaccine: %s (Code: %s)\nDescription: %s\nManufacturer: %s\nStatus: %s",
+                vaccineName, vaccineCode, description, manufacturer,
+                isActive ? "Active" : "Inactive");
     }
 
     // Getters and Setters

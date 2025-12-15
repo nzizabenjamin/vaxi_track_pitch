@@ -11,11 +11,11 @@ import java.util.List;
  */
 public class VaccineDose {
     private String doseId;
-    private String vaccineDefId;  // Reference to VaccineDefinition
+    private String vaccineDefId;
     private int doseNumber;
-    private int ageInMonths;      // Age when dose should be given
+    private int ageInMonths;
     private int minIntervalDays;  // Minimum days after previous dose
-    private List<Integer> reminderDaysBefore;  // Days before due date to send reminders
+    private List<Integer> reminderDaysBefore;  // e.g., [7, 3, 1] days before
     private boolean isRequired;
 
     public VaccineDose() {
@@ -23,7 +23,7 @@ public class VaccineDose {
     }
 
     public VaccineDose(String doseId, String vaccineDefId, int doseNumber, int ageInMonths,
-                     int minIntervalDays, List<Integer> reminderDaysBefore, boolean isRequired) {
+                      int minIntervalDays, List<Integer> reminderDaysBefore, boolean isRequired) {
         this.doseId = doseId;
         this.vaccineDefId = vaccineDefId;
         this.doseNumber = doseNumber;
@@ -39,12 +39,14 @@ public class VaccineDose {
     public static VaccineDose defineDose(String doseId, String vaccineDefId, int doseNumber,
                                          int ageInMonths, int minIntervalDays,
                                          List<Integer> reminderDaysBefore, boolean isRequired) {
-        return new VaccineDose(doseId, vaccineDefId, doseNumber, ageInMonths, minIntervalDays,
-                reminderDaysBefore, isRequired);
+        return new VaccineDose(doseId, vaccineDefId, doseNumber, ageInMonths,
+                              minIntervalDays, reminderDaysBefore, isRequired);
     }
 
     /**
      * Calculates the due date based on birth date
+     * @param birthDate The patient's birth date
+     * @return The calculated due date for this dose
      */
     public Date calculateDueDate(Date birthDate) {
         Calendar cal = Calendar.getInstance();
@@ -54,19 +56,22 @@ public class VaccineDose {
     }
 
     /**
-     * Gets reminder dates based on due date
+     * Gets list of reminder dates before the due date
+     * @param dueDate The due date for the dose
+     * @return List of reminder dates
      */
     public List<Date> getReminderDates(Date dueDate) {
         List<Date> reminderDates = new ArrayList<>();
         Calendar cal = Calendar.getInstance();
         cal.setTime(dueDate);
-        
+
         for (Integer daysBefore : reminderDaysBefore) {
-            Calendar reminderCal = (Calendar) cal.clone();
+            Calendar reminderCal = Calendar.getInstance();
+            reminderCal.setTime(dueDate);
             reminderCal.add(Calendar.DAY_OF_MONTH, -daysBefore);
             reminderDates.add(reminderCal.getTime());
         }
-        
+
         return reminderDates;
     }
 
