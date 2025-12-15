@@ -16,7 +16,8 @@ public class VaxiTrackApplication extends Application {
     public void onCreate() {
         super.onCreate();
         // Initialize VaxiTrackManager once when the application starts
-        vaxiTrackManager = new VaxiTrackManager();
+        // Pass the application context to initialize the repository
+        vaxiTrackManager = new VaxiTrackManager(this);
     }
 
     /**
@@ -27,4 +28,5 @@ public class VaxiTrackApplication extends Application {
         return vaxiTrackManager;
     }
 }
+
 
