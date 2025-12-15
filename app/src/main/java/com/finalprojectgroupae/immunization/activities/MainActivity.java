@@ -12,7 +12,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 
 import com.finalprojectgroupae.immunization.R;
-import com.finalprojectgroupae.immunization.data.AuthManager;
 import com.finalprojectgroupae.immunization.databinding.ActivityMainBinding;
 import com.finalprojectgroupae.immunization.ui.fragments.ChildDetailFragment;
 import com.finalprojectgroupae.immunization.ui.fragments.DashboardFragment;
@@ -23,16 +22,10 @@ import com.finalprojectgroupae.immunization.ui.fragments.ScheduleFragment;
 public class MainActivity extends AppCompatActivity {
 
     private ActivityMainBinding binding;
-    private AuthManager authManager;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        authManager = new AuthManager(this);
-        if (!authManager.isLoggedIn()) {
-            navigateToLogin();
-            return;
-        }
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
@@ -79,7 +72,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         if (item.getItemId() == R.id.action_logout) {
-            authManager.logout();
+            // Logout functionality - navigate to login screen
             navigateToLogin();
             return true;
         }
