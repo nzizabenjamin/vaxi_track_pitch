@@ -22,6 +22,7 @@ public class ChildDetailFragment extends Fragment {
     public static final String TAG = "ChildDetailFragment";
 
     private FragmentChildDetailBinding binding;
+    private VaxiTrackManager vaxiTrackManager;
 
     @Nullable
     @Override
@@ -33,30 +34,89 @@ public class ChildDetailFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        bindFeaturedChild();
-        populateTimeline();
+        vaxiTrackManager = ((VaxiTrackApplication) requireActivity().getApplication()).getVaxiTrackManager();
+        bindPatientDetails();
+        populateImmunizationTimeline();
     }
 
-    private void bindFeaturedChild() {
-        Child featuredChild = DemoDataProvider.getFeaturedChild();
-        if (featuredChild == null) {
+    private void bindPatientDetails() {
+        // For demo, assume we have a patient ID. In a real app, this would come from arguments.
+        String patientId = "P001"; // Example patient ID
+        Patient patient = vaxiTrackManager.getRepository().getPatient(patientId); // Get patient from repository
+
+        if (patient == null) {
+            // Handle case where patient is not found
+            binding.textChildName.setText("Patient Not Found");
             return;
         }
-        binding.textChildName.setText(featuredChild.getName());
-        binding.textCaregiver.setText(getString(R.string.label_caregiver) + ": " + featuredChild.getCaregiver());
-        binding.textVillage.setText(getString(R.string.label_village) + ": " + featuredChild.getVillage());
-        binding.textNextVaccine.setText("Next vaccine • " + featuredChild.getDueVaccine());
-        binding.textNextDue.setText("Due date • " + featuredChild.getDueDate());
+
+        binding.textChildName.setText(patient.getFullName());
+        binding.textCaregiver.setText(getString(R.string.label_caregiver) + ": " + patient.getGuardianId());
+        binding.textVillage.setText("Age: " + patient.getAgeInMonths() + " months"); // Display age in months
+        
+        // Find next due vaccine
+        List<ScheduledDose> pendingDoses = vaxiTrackManager.getPendingDoses(patientId);
+        if (!pendingDoses.isEmpty()) {
+            ScheduledDose nextDose = pendingDoses.get(0); // Assuming the first one is the next due
+            VaccineDose vaccineDose = vaxiTrackManager.getRepository().getVaccineDose(nextDose.getDoseId());
+            if (vaccineDose != null) {
+                VaccineDefinition vaccineDef = vaxiTrackManager.getRepository().getVaccineDefinition(vaccineDose.getVaccineDefId());
+                if (vaccineDef != null) {
+                    binding.textNextVaccine.setText("Next vaccine • " + vaccineDef.getVaccineName() + " - Dose " + vaccineDose.getDoseNumber());
+                }
+            } else {
+                binding.textNextVaccine.setText("Next vaccine • Unknown");
+            }
+            SimpleDateFormat sdf = new SimpleDateFormat("MMM dd, yyyy", Locale.getDefault());
+            binding.textNextDue.setText("Due date • " + sdf.format(nextDose.getScheduledDate()));
+        } else {
+            binding.textNextVaccine.setText("No upcoming vaccines");
+            binding.textNextDue.setText("");
+        }
     }
 
-    private void populateTimeline() {
-        List<String> timeline = DemoDataProvider.getChildTimeline();
+    private void populateImmunizationTimeline() {
+        // For demo, assume a patient ID
+        String patientId = "P001"; // Example patient ID
+        CarePlan carePlan = vaxiTrackManager.getCarePlan(patientId);
+
         binding.containerTimeline.removeAllViews();
-        for (String entry : timeline) {
-            TextView textView = (TextView) LayoutInflater.from(requireContext())
-                    .inflate(R.layout.simple_timeline_row, binding.containerTimeline, false);
-            textView.setText(entry);
-            binding.containerTimeline.addView(textView);
+        if (carePlan != null && carePlan.getScheduledDoses() != null) {
+            SimpleDateFormat sdf = new SimpleDateFormat("MMM dd, yyyy", Locale.getDefault());
+            for (ScheduledDose dose : carePlan.getScheduledDoses()) {
+                VaccineDose vaccineDose = vaxiTrackManager.getRepository().getVaccineDose(dose.getDoseId());
+                String vaccineName = "Unknown Vaccine";
+                if (vaccineDose != null) {
+                    VaccineDefinition vaccineDef = vaxiTrackManager.getRepository().getVaccineDefinition(vaccineDose.getVaccineDefId());
+                    if (vaccineDef != null) {
+                        vaccineName = vaccineDef.getVaccineName() + " - Dose " + vaccineDose.getDoseNumber();
+                    }
+                }
+
+                String statusText = dose.getStatus().toString();
+                if (dose.getScheduledDate() != null) {
+                    statusText += " (" + sdf.format(dose.getScheduledDate()) + ")";
+                }
+
+                TextView textView = (TextView) LayoutInflater.from(requireContext())
+                        .inflate(R.layout.simple_timeline_row, binding.containerTimeline, false);
+                textView.setText(String.format("%s • %s", vaccineName, statusText));
+                
+                // Set text color based on status (for visualization)
+                int colorResId;
+                if (dose.getStatus() == DoseStatus.COMPLETED) {
+                    colorResId = R.color.green_700;
+                } else if (dose.getStatus() == DoseStatus.OVERDUE) {
+                    colorResId = R.color.amber_700;
+                } else if (dose.getStatus() == DoseStatus.DUE) {
+                    colorResId = R.color.red_700;
+                } else {
+                    colorResId = R.color.black;
+                }
+                textView.setTextColor(getResources().getColor(colorResId, null));
+
+                binding.containerTimeline.addView(textView);
+            }
         }
     }
 
