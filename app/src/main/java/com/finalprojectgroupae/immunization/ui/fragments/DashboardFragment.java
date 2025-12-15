@@ -22,8 +22,6 @@ import com.finalprojectgroupae.immunization.databinding.FragmentDashboardBinding
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
 
 public class DashboardFragment extends Fragment {
 
@@ -54,17 +52,21 @@ public class DashboardFragment extends Fragment {
 
         List<ScheduledDose> scheduledDoses = vaxiTrackManager.getScheduledDoses(patientId);
 
-        long dueCount = 0;
-        long overdueCount = 0;
-        long completedCount = 0;
+        int dueCount = 0;
+        int overdueCount = 0;
+        int completedCount = 0;
 
         if (scheduledDoses != null) {
-            Map<DoseStatus, Long> counts = scheduledDoses.stream()
-                .collect(Collectors.groupingBy(ScheduledDose::getStatus, Collectors.counting()));
-
-            dueCount = counts.getOrDefault(DoseStatus.DUE, 0L);
-            overdueCount = counts.getOrDefault(DoseStatus.OVERDUE, 0L);
-            completedCount = counts.getOrDefault(DoseStatus.COMPLETED, 0L);
+            for (ScheduledDose dose : scheduledDoses) {
+                DoseStatus status = dose.getStatus();
+                if (status == DoseStatus.DUE) {
+                    dueCount++;
+                } else if (status == DoseStatus.OVERDUE) {
+                    overdueCount++;
+                } else if (status == DoseStatus.COMPLETED) {
+                    completedCount++;
+                }
+            }
         }
 
         List<DashboardStat> stats = new ArrayList<>();
