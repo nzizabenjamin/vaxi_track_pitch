@@ -1,5 +1,8 @@
 package com.finalprojectgroupae.immunization.data.manager;
 
+import android.content.Context;
+
+import com.finalprojectgroupae.immunization.data.database.VaxiTrackRepository;
 import com.finalprojectgroupae.immunization.data.model.CarePlan;
 import com.finalprojectgroupae.immunization.data.model.Immunization;
 import com.finalprojectgroupae.immunization.data.model.Notification;
@@ -13,6 +16,7 @@ import com.finalprojectgroupae.immunization.data.service.ImmunizationService;
 import com.finalprojectgroupae.immunization.data.service.NotificationService;
 import com.finalprojectgroupae.immunization.data.util.VaccineDataInitializer;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -25,24 +29,45 @@ import java.util.List;
  * 4. Notifications auto-scheduled using reminderDaysBefore
  */
 public class VaxiTrackManager {
-    private CarePlanService carePlanService;
-    private NotificationService notificationService;
-    private ImmunizationService immunizationService;
-    private AppointmentService appointmentService;
-    private FHIRService fhirService;
-    private List<VaccineDose> vaccineDoses;
+    private final VaxiTrackRepository repository;
+    private final CarePlanService carePlanService;
+    private final NotificationService notificationService;
+    private final ImmunizationService immunizationService;
+    private final AppointmentService appointmentService;
+    private final FHIRService fhirService;
+    private List<VaccineDose> vaccineDoses; // Renamed for clarity - these are templates
 
-    public VaxiTrackManager() {
-        // Initialize services
-        this.fhirService = new FHIRService();
+    public VaxiTrackManager(Context context) {
+        // Initialize repository and services
+        this.repository = new VaxiTrackRepository(context);
+        this.fhirService = new FHIRService(); // FHIR service is separate for now
         this.carePlanService = new CarePlanService();
         this.notificationService = new NotificationService();
         this.immunizationService = new ImmunizationService(fhirService);
         this.appointmentService = new AppointmentService(fhirService);
 
-        // Initialize vaccine dose templates
-        this.vaccineDoses = VaccineDataInitializer.initializeVaccineDoses();
-        this.carePlanService.setVaccineDoseTemplates(vaccineDoses);
+        // Initialize vaccine dose templates from data initializer and save to repo if not already there
+        this.vaccineDoses = repository.getAllVaccineDoses();
+        if (this.vaccineDoses.isEmpty()) {
+            this.vaccineDoses = VaccineDataInitializer.initializeVaccineDoses();
+            for (VaccineDose dose : this.vaccineDoses) {
+                repository.addVaccineDose(dose);
+            }
+        }
+        this.carePlanService.setVaccineDoseTemplates(this.vaccineDoses);
+
+        // Ensure Vaccine Definitions are in the repository
+        List<VaccineDefinition> vaccineDefinitions = repository.getAllVaccineDefinitions();
+        if (vaccineDefinitions.isEmpty()) {
+            List<VaccineDefinition> initialDefinitions = VaccineDataInitializer.initializeVaccineDefinitions();
+            for (VaccineDefinition def : initialDefinitions) {
+                repository.addVaccineDefinition(def);
+            }
+        }
+
+        // Pass repository to services for local persistence
+        // For now, services are using FHIRService directly, but ideally should use repository for local operations
+        // This will be a future enhancement if offline functionality becomes more robust
     }
 
     /**
@@ -57,18 +82,25 @@ public class VaxiTrackManager {
             return null;
         }
 
+        // Save patient to local repository
+        repository.addPatient(patient);
+
         // Generate care plan with scheduled doses
         CarePlan carePlan = carePlanService.generateCarePlan(patient, vaccineDoses);
-
-        // Schedule notifications for all scheduled doses
         if (carePlan != null) {
+            repository.addCarePlan(carePlan);
+            for (ScheduledDose dose : carePlan.getScheduledDoses()) {
+                repository.addScheduledDose(dose);
+            }
             scheduleNotificationsForCarePlan(carePlan, patient);
         }
 
         // Sync to FHIR server
         if (fhirService != null) {
             fhirService.createOrUpdatePatient(patient);
-            fhirService.createOrUpdateCarePlan(carePlan);
+            if (carePlan != null) {
+                fhirService.createOrUpdateCarePlan(carePlan);
+            }
         }
 
         return carePlan;
@@ -90,8 +122,9 @@ public class VaxiTrackManager {
                     scheduledDose, vaccineDose, patient
                 );
 
-                // Log notifications to FHIR
+                // Save notifications to local repository and log to FHIR
                 for (Notification notification : notifications) {
+                    repository.addNotification(notification);
                     fhirService.logCommunication(
                         patient.getGuardianId(),
                         notification.getMessage(),
@@ -113,6 +146,16 @@ public class VaxiTrackManager {
             patientId, scheduledDoseId, vaccineCode, lotNumber, administeredBy
         );
 
+        // Update scheduled dose status in repository
+        ScheduledDose scheduledDose = repository.getScheduledDose(scheduledDoseId);
+        if (scheduledDose != null) {
+            scheduledDose.markCompleted();
+            repository.addScheduledDose(scheduledDose); // Update existing one
+        }
+
+        // Save immunization to local repository
+        repository.addImmunization(immunization);
+
         return immunization;
     }
 
@@ -120,12 +163,14 @@ public class VaxiTrackManager {
      * Gets care plan for a patient
      */
     public CarePlan getCarePlan(String patientId) {
-        // Try to fetch from FHIR first
+        // Try to fetch from local repository first
+        CarePlan carePlan = repository.getCarePlanByPatientId(patientId);
+        if (carePlan != null) {
+            return carePlan;
+        }
+        // Fallback to FHIR if not found locally (or for initial sync)
         if (fhirService != null) {
-            CarePlan carePlan = fhirService.fetchCarePlan(patientId);
-            if (carePlan != null) {
-                return carePlan;
-            }
+            return fhirService.fetchCarePlan(patientId);
         }
         return null;
     }
@@ -138,7 +183,7 @@ public class VaxiTrackManager {
         if (carePlan != null) {
             return carePlan.getScheduledDoses();
         }
-        return null;
+        return new ArrayList<>(); // Return empty list instead of null
     }
 
     /**
@@ -149,19 +194,28 @@ public class VaxiTrackManager {
         if (carePlan != null) {
             return carePlan.getPendingDoses();
         }
-        return null;
+        return new ArrayList<>(); // Return empty list instead of null
+    }
+
+    /**
+     * Gets all patients from the repository
+     */
+    public List<Patient> getAllPatients() {
+        return repository.getAllPatients();
     }
 
     /**
      * Finds a vaccine dose by ID
      */
     private VaccineDose findVaccineDose(String doseId) {
+        // First, check in the in-memory list (initialized from repository)
         for (VaccineDose dose : vaccineDoses) {
             if (dose.getDoseId().equals(doseId)) {
                 return dose;
             }
         }
-        return null;
+        // If not found, try fetching from the repository directly
+        return repository.getVaccineDose(doseId);
     }
 
     /**
@@ -174,7 +228,11 @@ public class VaxiTrackManager {
         }
     }
 
-    // Getters for services (for advanced usage)
+    // Getters for services and repository (for advanced usage or direct UI interaction)
+    public VaxiTrackRepository getRepository() {
+        return repository;
+    }
+
     public CarePlanService getCarePlanService() {
         return carePlanService;
     }
@@ -195,4 +253,5 @@ public class VaxiTrackManager {
         return fhirService;
     }
 }
+
 
