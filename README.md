@@ -203,7 +203,7 @@ json
 | Cyubahiro Eddy Prince  | 24881 |
 | Theoneste              | 26078 | 
 | Kid Davinah            | 25231 | 
-| Munezero Eugene        | 26506 | 
+| Munezero Eugene        | 26509 | 
 | Serge Dukuziyaremye    | 26084 | 
 | Ineza                  | 25948 | 
 
