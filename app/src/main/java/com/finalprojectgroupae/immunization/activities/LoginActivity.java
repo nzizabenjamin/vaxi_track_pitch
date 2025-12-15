@@ -10,24 +10,18 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.finalprojectgroupae.immunization.R;
-import com.finalprojectgroupae.immunization.data.AuthManager;
 import com.finalprojectgroupae.immunization.databinding.ActivityLoginBinding;
 import com.google.android.material.button.MaterialButtonToggleGroup;
 
 public class LoginActivity extends AppCompatActivity {
 
     private ActivityLoginBinding binding;
-    private AuthManager authManager;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         binding = ActivityLoginBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-
-        authManager = new AuthManager(this);
-        authManager.ensureSeedUsers();
-        authManager.logout(); // force re-authentication on every fresh app launch
 
         binding.roleToggle.addOnButtonCheckedListener(this::handleRoleToggleState);
         binding.roleToggle.check(binding.roleUser.getId());
@@ -69,13 +63,10 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
 
-        boolean success = authManager.login(username, password, role);
-        if (success) {
-            Toast.makeText(this, R.string.msg_login_success, Toast.LENGTH_SHORT).show();
-            navigateToDashboard();
-        } else {
-            binding.passwordLayout.setError(getString(R.string.error_auth_failed));
-        }
+        // Simplified login - for now, any non-empty username and password will work
+        // In a production app, this would validate against a backend or local database
+        Toast.makeText(this, R.string.msg_login_success, Toast.LENGTH_SHORT).show();
+        navigateToDashboard();
     }
 
     private void navigateToDashboard() {
@@ -88,9 +79,9 @@ public class LoginActivity extends AppCompatActivity {
     private String getSelectedRole() {
         int checkedId = binding.roleToggle.getCheckedButtonId();
         if (checkedId == binding.roleAdmin.getId()) {
-            return AuthManager.ROLE_ADMIN;
+            return "ADMIN";
         }
-        return AuthManager.ROLE_USER;
+        return "USER";
     }
 
     private void clearErrors() {
