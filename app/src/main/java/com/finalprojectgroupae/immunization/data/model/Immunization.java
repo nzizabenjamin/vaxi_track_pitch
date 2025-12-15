@@ -3,24 +3,26 @@ package com.finalprojectgroupae.immunization.data.model;
 import java.util.Date;
 
 /**
- * Actual immunization record
- * Represents a vaccine that has been administered to a patient
+ * Actual immunization record when a vaccine is administered
+ * Records the completion of a ScheduledDose
  */
 public class Immunization {
     private String immunizationId;
-    private String patientId;         // Reference to Patient
-    private String scheduledDoseId;   // Reference to ScheduledDose (0..1)
-    private String vaccineCode;       // CVX code
+    private String patientId;
+    private String scheduledDoseId;  // Reference to ScheduledDose
+    private String vaccineCode;  // CVX code
     private Date administeredDate;
     private String lotNumber;
-    private String administeredBy;    // CHW ID
+    private String administeredBy;  // CHW ID
+    private String status;  // e.g., "completed", "not-done"
 
     public Immunization() {
+        this.status = "completed";
     }
 
     public Immunization(String immunizationId, String patientId, String scheduledDoseId,
-                       String vaccineCode, Date administeredDate, String lotNumber,
-                       String administeredBy) {
+                      String vaccineCode, Date administeredDate, String lotNumber,
+                      String administeredBy) {
         this.immunizationId = immunizationId;
         this.patientId = patientId;
         this.scheduledDoseId = scheduledDoseId;
@@ -28,6 +30,7 @@ public class Immunization {
         this.administeredDate = administeredDate;
         this.lotNumber = lotNumber;
         this.administeredBy = administeredBy;
+        this.status = "completed";
     }
 
     /**
@@ -38,34 +41,38 @@ public class Immunization {
                                                   Date administeredDate, String lotNumber,
                                                   String administeredBy) {
         return new Immunization(immunizationId, patientId, scheduledDoseId, vaccineCode,
-                administeredDate, lotNumber, administeredBy);
+                               administeredDate, lotNumber, administeredBy);
     }
 
     /**
      * Marks the immunization as complete
      */
     public void markAsComplete() {
-        // Immunization is complete when recorded
-        // This method can be used for additional processing
+        this.status = "completed";
+        if (administeredDate == null) {
+            this.administeredDate = new Date();
+        }
     }
 
     /**
-     * Validates the lot number format
+     * Validates the lot number format (basic validation)
+     * @return true if lot number is valid
      */
     public boolean validateLotNumber() {
         if (lotNumber == null || lotNumber.trim().isEmpty()) {
             return false;
         }
-        // Add specific validation rules for lot numbers
-        return lotNumber.length() >= 3 && lotNumber.matches("[A-Z0-9-]+");
+        // Basic validation: lot number should be alphanumeric and at least 3 characters
+        return lotNumber.matches("^[A-Za-z0-9]{3,}$");
     }
 
     /**
-     * Syncs the immunization record to FHIR server
+     * Syncs this immunization record to FHIR server
+     * This would typically call a FHIR service
      */
     public void syncToFHIR() {
-        // This would typically make an API call to sync with FHIR server
-        // Implementation would depend on the FHIR client library being used
+        // Implementation would call FHIR API service
+        // This is a placeholder for the actual FHIR sync logic
     }
 
     // Getters and Setters
@@ -123,6 +130,14 @@ public class Immunization {
 
     public void setAdministeredBy(String administeredBy) {
         this.administeredBy = administeredBy;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
 }
 

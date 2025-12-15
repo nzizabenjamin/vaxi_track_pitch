@@ -4,14 +4,15 @@ import java.util.Calendar;
 import java.util.Date;
 
 /**
- * Patient/Child record with demographic information
+ * Patient model representing a child in the immunization system
+ * Enhanced version of the Child model with additional functionality
  */
 public class Patient {
     private String patientId;
     private String firstName;
     private String lastName;
     private Date dateOfBirth;
-    private String guardianId;  // Reference to guardian/parent
+    private String guardianId;
 
     public Patient() {
     }
@@ -28,7 +29,7 @@ public class Patient {
      * Registers a new patient
      */
     public static Patient registerPatient(String patientId, String firstName, String lastName,
-                                         Date dateOfBirth, String guardianId) {
+                                          Date dateOfBirth, String guardianId) {
         return new Patient(patientId, firstName, lastName, dateOfBirth, guardianId);
     }
 
@@ -43,25 +44,26 @@ public class Patient {
     }
 
     /**
-     * Calculates and returns the patient's age in months
+     * Gets the patient's age in months
+     * @return Age in months
      */
     public int getAgeInMonths() {
         if (dateOfBirth == null) {
             return 0;
         }
-        
+
         Calendar birthCal = Calendar.getInstance();
         birthCal.setTime(dateOfBirth);
-        Calendar now = Calendar.getInstance();
-        
-        int years = now.get(Calendar.YEAR) - birthCal.get(Calendar.YEAR);
-        int months = now.get(Calendar.MONTH) - birthCal.get(Calendar.MONTH);
-        
-        return years * 12 + months;
+        Calendar nowCal = Calendar.getInstance();
+
+        int years = nowCal.get(Calendar.YEAR) - birthCal.get(Calendar.YEAR);
+        int months = nowCal.get(Calendar.MONTH) - birthCal.get(Calendar.MONTH);
+
+        return (years * 12) + months;
     }
 
     /**
-     * Gets the full name of the patient
+     * Gets full name of the patient
      */
     public String getFullName() {
         return firstName + " " + lastName;

@@ -1,19 +1,22 @@
 package com.finalprojectgroupae.immunization.data.model;
 
+import com.finalprojectgroupae.immunization.data.model.enums.NotificationStatus;
+import com.finalprojectgroupae.immunization.data.model.enums.NotificationType;
+
 import java.util.Date;
 
 /**
  * Auto-generated reminders for guardians
- * Represents a notification that can be sent via various channels
+ * Enhanced version of Reminder with more functionality
  */
 public class Notification {
     private String notificationId;
     private String scheduledDoseId;  // Reference to ScheduledDose
-    private String recipientId;       // Guardian ID
-    private NotificationType type;    // SMS, PUSH, EMAIL, etc.
+    private String recipientId;  // Guardian ID
+    private NotificationType type;
     private String message;
-    private Date scheduledDate;      // When notification should be sent
-    private Date sentDate;            // When notification was actually sent
+    private Date scheduledDate;  // When notification should be sent
+    private Date sentDate;  // When notification was actually sent
     private NotificationStatus status;
 
     public Notification() {
@@ -21,7 +24,7 @@ public class Notification {
     }
 
     public Notification(String notificationId, String scheduledDoseId, String recipientId,
-                       NotificationType type, String message, Date scheduledDate) {
+                      NotificationType type, String message, Date scheduledDate) {
         this.notificationId = notificationId;
         this.scheduledDoseId = scheduledDoseId;
         this.recipientId = recipientId;
@@ -42,10 +45,11 @@ public class Notification {
 
     /**
      * Sends the notification
+     * This would typically integrate with SMS, Email, Push, or WhatsApp services
      */
     public void sendNotification() {
-        // This would typically interact with a notification service
-        // (SMS gateway, push notification service, email service, etc.)
+        // Implementation would call appropriate notification service based on type
+        // This is a placeholder for actual notification sending logic
         this.sentDate = new Date();
         this.status = NotificationStatus.SENT;
     }
@@ -53,13 +57,23 @@ public class Notification {
     /**
      * Updates the notification status
      */
-    public void updateStatus(NotificationStatus status) {
-        this.status = status;
-        if (status == NotificationStatus.SENT || status == NotificationStatus.DELIVERED) {
-            if (this.sentDate == null) {
-                this.sentDate = new Date();
-            }
+    public void updateStatus(NotificationStatus newStatus) {
+        this.status = newStatus;
+        if (newStatus == NotificationStatus.SENT && sentDate == null) {
+            this.sentDate = new Date();
         }
+    }
+
+    /**
+     * Checks if notification is due to be sent
+     * @return true if scheduled date has arrived or passed
+     */
+    public boolean isDue() {
+        if (scheduledDate == null) {
+            return false;
+        }
+        Date now = new Date();
+        return scheduledDate.before(now) || scheduledDate.equals(now);
     }
 
     // Getters and Setters

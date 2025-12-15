@@ -5,13 +5,13 @@ import java.util.Date;
 import java.util.List;
 
 /**
- * Personalized care plan for a patient
- * Contains all scheduled doses for a patient
+ * Patient-specific care plan that contains scheduled doses
+ * Generated when a patient is registered
  */
 public class CarePlan {
     private String carePlanId;
-    private String patientId;  // Reference to Patient
-    private String status;    // e.g., "ACTIVE", "COMPLETED", "CANCELLED"
+    private String patientId;
+    private String status;  // e.g., "ACTIVE", "COMPLETED", "CANCELLED"
     private Date createdDate;
     private Date updatedDate;
     private List<ScheduledDose> scheduledDoses;
@@ -35,23 +35,22 @@ public class CarePlan {
      * Generates a new care plan for a patient
      */
     public static CarePlan generateCarePlan(String carePlanId, String patientId) {
-        CarePlan plan = new CarePlan();
-        plan.setCarePlanId(carePlanId);
-        plan.setPatientId(patientId);
-        plan.setStatus("ACTIVE");
-        return plan;
+        CarePlan carePlan = new CarePlan();
+        carePlan.setCarePlanId(carePlanId);
+        carePlan.setPatientId(patientId);
+        carePlan.setStatus("ACTIVE");
+        return carePlan;
     }
 
     /**
      * Updates the care plan
      */
-    public void updateCarePlan(String status) {
-        this.status = status;
+    public void updateCarePlan() {
         this.updatedDate = new Date();
     }
 
     /**
-     * Gets all scheduled doses in this care plan
+     * Gets all scheduled doses for this care plan
      */
     public List<ScheduledDose> getScheduledDoses() {
         return scheduledDoses;
@@ -65,7 +64,7 @@ public class CarePlan {
             scheduledDoses = new ArrayList<>();
         }
         scheduledDoses.add(scheduledDose);
-        this.updatedDate = new Date();
+        updateCarePlan();
     }
 
     /**
@@ -74,6 +73,22 @@ public class CarePlan {
     public void markCompleted() {
         this.status = "COMPLETED";
         this.updatedDate = new Date();
+    }
+
+    /**
+     * Gets pending scheduled doses
+     */
+    public List<ScheduledDose> getPendingDoses() {
+        List<ScheduledDose> pending = new ArrayList<>();
+        if (scheduledDoses != null) {
+            for (ScheduledDose dose : scheduledDoses) {
+                if (dose.getStatus() != com.finalprojectgroupae.immunization.data.model.enums.DoseStatus.COMPLETED &&
+                    dose.getStatus() != com.finalprojectgroupae.immunization.data.model.enums.DoseStatus.CANCELLED) {
+                    pending.add(dose);
+                }
+            }
+        }
+        return pending;
     }
 
     // Getters and Setters

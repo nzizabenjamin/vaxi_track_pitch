@@ -1,5 +1,7 @@
 package com.finalprojectgroupae.immunization.data.model;
 
+import com.finalprojectgroupae.immunization.data.model.enums.DoseStatus;
+
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -7,13 +9,13 @@ import java.util.List;
 
 /**
  * Patient-specific scheduled vaccine based on birth date
- * Represents a single dose that has been scheduled for a patient
+ * Created from VaccineDose template for a specific patient
  */
 public class ScheduledDose {
     private String scheduledDoseId;
-    private String carePlanId;  // Reference to CarePlan
-    private String doseId;      // Reference to VaccineDose template
-    private String patientId;    // Reference to Patient
+    private String carePlanId;
+    private String doseId;  // Reference to VaccineDose
+    private String patientId;
     private Date scheduledDate;
     private DoseStatus status;
     private List<Date> remindersSent;
@@ -25,7 +27,7 @@ public class ScheduledDose {
     }
 
     public ScheduledDose(String scheduledDoseId, String carePlanId, String doseId, String patientId,
-                        Date scheduledDate, DoseStatus status) {
+                       Date scheduledDate, DoseStatus status) {
         this.scheduledDoseId = scheduledDoseId;
         this.carePlanId = carePlanId;
         this.doseId = doseId;
@@ -36,18 +38,23 @@ public class ScheduledDose {
     }
 
     /**
-     * Schedules reminders for this dose
+     * Schedules reminders for this dose based on reminderDaysBefore from VaccineDose
      */
-    public void scheduleReminders(List<Date> reminderDates) {
-        // This would typically interact with a notification service
-        // For now, we just store the reminder dates
-        if (reminderDates != null) {
-            this.remindersSent.addAll(reminderDates);
+    public void scheduleReminders(List<Integer> reminderDaysBefore) {
+        if (reminderDaysBefore == null || scheduledDate == null) {
+            return;
+        }
+
+        Calendar cal = Calendar.getInstance();
+        for (Integer daysBefore : reminderDaysBefore) {
+            cal.setTime(scheduledDate);
+            cal.add(Calendar.DAY_OF_MONTH, -daysBefore);
+            // Reminders will be scheduled by NotificationService
         }
     }
 
     /**
-     * Marks this dose as completed
+     * Marks this scheduled dose as completed
      */
     public void markCompleted() {
         this.status = DoseStatus.COMPLETED;
@@ -56,26 +63,54 @@ public class ScheduledDose {
 
     /**
      * Checks if the dose is overdue
+     * @return true if scheduled date has passed and status is not COMPLETED
      */
     public boolean isOverdue() {
-        if (status == DoseStatus.COMPLETED || status == DoseStatus.CANCELLED) {
+        if (scheduledDate == null || status == DoseStatus.COMPLETED || status == DoseStatus.CANCELLED) {
             return false;
         }
-        
+
         Date now = new Date();
-        return scheduledDate != null && scheduledDate.before(now);
+        return scheduledDate.before(now) && (status == DoseStatus.SCHEDULED || status == DoseStatus.DUE);
     }
 
     /**
-     * Gets the next reminder date
+     * Gets the next reminder date based on reminder days before
+     * @param reminderDaysBefore List of days before scheduled date for reminders
+     * @return Next reminder date or null if all reminders have passed
      */
-    public Date getNextReminderDate() {
-        if (remindersSent == null || remindersSent.isEmpty()) {
-            return scheduledDate;
+    public Date getNextReminderDate(List<Integer> reminderDaysBefore) {
+        if (reminderDaysBefore == null || scheduledDate == null) {
+            return null;
         }
-        
-        // Return the most recent reminder date
-        return remindersSent.get(remindersSent.size() - 1);
+
+        Date now = new Date();
+        Calendar cal = Calendar.getInstance();
+
+        for (Integer daysBefore : reminderDaysBefore) {
+            cal.setTime(scheduledDate);
+            cal.add(Calendar.DAY_OF_MONTH, -daysBefore);
+            Date reminderDate = cal.getTime();
+
+            if (reminderDate.after(now) || reminderDate.equals(now)) {
+                // Check if this reminder has already been sent
+                boolean alreadySent = false;
+                for (Date sentDate : remindersSent) {
+                    Calendar sentCal = Calendar.getInstance();
+                    sentCal.setTime(sentDate);
+                    if (sentCal.get(Calendar.YEAR) == cal.get(Calendar.YEAR) &&
+                        sentCal.get(Calendar.DAY_OF_YEAR) == cal.get(Calendar.DAY_OF_YEAR)) {
+                        alreadySent = true;
+                        break;
+                    }
+                }
+                if (!alreadySent) {
+                    return reminderDate;
+                }
+            }
+        }
+
+        return null;
     }
 
     /**
@@ -85,24 +120,28 @@ public class ScheduledDose {
         if (status == DoseStatus.COMPLETED || status == DoseStatus.CANCELLED) {
             return;
         }
-        
+
         Date now = new Date();
-        if (scheduledDate == null) {
-            return;
+        if (scheduledDate != null) {
+            if (scheduledDate.before(now)) {
+                this.status = DoseStatus.OVERDUE;
+            } else if (scheduledDate.equals(now) || 
+                      (scheduledDate.getTime() - now.getTime()) <= 86400000) { // Within 24 hours
+                this.status = DoseStatus.DUE;
+            } else {
+                this.status = DoseStatus.SCHEDULED;
+            }
         }
-        
-        Calendar cal = Calendar.getInstance();
-        cal.setTime(scheduledDate);
-        cal.add(Calendar.DAY_OF_MONTH, -1);
-        Date dayBefore = cal.getTime();
-        
-        if (now.after(scheduledDate)) {
-            this.status = DoseStatus.OVERDUE;
-        } else if (now.after(dayBefore) && now.before(scheduledDate)) {
-            this.status = DoseStatus.DUE;
-        } else {
-            this.status = DoseStatus.SCHEDULED;
+    }
+
+    /**
+     * Records that a reminder was sent
+     */
+    public void recordReminderSent(Date reminderDate) {
+        if (remindersSent == null) {
+            remindersSent = new ArrayList<>();
         }
+        remindersSent.add(reminderDate);
     }
 
     // Getters and Setters
