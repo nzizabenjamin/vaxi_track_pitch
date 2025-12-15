@@ -165,5 +165,12 @@
     <color name="colorWarning">@color/md_theme_secondary</color>
     <color name="colorError">@color/md_theme_error</color>
     <color name="colorSuccess">#2E8F5B</color>
-<color name="button_hover_green">#1B8A5A</color>
+    <color name="button_hover_green">#1B8A5A</color>
+    
+    <!-- Status colors for dashboard and detail views -->
+    <color name="red_700">#C62828</color>
+    <color name="amber_700">#F57C00</color>
+    <color name="green_700">#388E3C</color>
+    <color name="blue_700">#1976D2</color>
+    <color name="black">#000000</color>
 </resources>

@@ -8,6 +8,7 @@ import com.finalprojectgroupae.immunization.data.model.Immunization;
 import com.finalprojectgroupae.immunization.data.model.Notification;
 import com.finalprojectgroupae.immunization.data.model.Patient;
 import com.finalprojectgroupae.immunization.data.model.ScheduledDose;
+import com.finalprojectgroupae.immunization.data.model.VaccineDefinition;
 import com.finalprojectgroupae.immunization.data.model.VaccineDose;
 import com.finalprojectgroupae.immunization.data.service.AppointmentService;
 import com.finalprojectgroupae.immunization.data.service.CarePlanService;

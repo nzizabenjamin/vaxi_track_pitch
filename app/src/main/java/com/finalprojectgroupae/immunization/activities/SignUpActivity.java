@@ -85,9 +85,10 @@ public class SignUpActivity extends AppCompatActivity {
         Patient newPatient = new Patient(patientId, name, "", dateOfBirth, guardianId); // Assuming lastName is empty for now
 
         // Register patient using VaxiTrackManager
-        // For now, we're just checking if a patient exists with the username (acting as patientId)
-        // In a real scenario, this would involve proper authentication and patient creation
-        if (vaxiTrackManager.getCarePlanService().getCarePlan(patientId) == null) { // Check if patient with this ID already exists
+        // Check if patient already exists in repository
+        Patient existingPatient = vaxiTrackManager.getRepository().getPatient(patientId);
+        if (existingPatient == null) {
+            // Patient doesn't exist, register new patient
             vaxiTrackManager.registerPatient(newPatient);
             Toast.makeText(this, R.string.msg_signup_success, Toast.LENGTH_SHORT).show();
             finish();
