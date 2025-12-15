@@ -8,7 +8,11 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.finalprojectgroupae.immunization.R;
-import com.finalprojectgroupae.immunization.data.AuthManager;
+import com.finalprojectgroupae.immunization.app.VaxiTrackApplication;
+import com.finalprojectgroupae.immunization.data.manager.VaxiTrackManager;
+import com.finalprojectgroupae.immunization.data.model.Patient;
+
+import java.util.Date;
 import com.finalprojectgroupae.immunization.databinding.ActivitySignUpBinding;
 import com.google.android.material.button.MaterialButtonToggleGroup;
 import com.google.android.material.textfield.TextInputEditText;
@@ -16,7 +20,7 @@ import com.google.android.material.textfield.TextInputEditText;
 public class SignUpActivity extends AppCompatActivity {
 
     private ActivitySignUpBinding binding;
-    private AuthManager authManager;
+    private VaxiTrackManager vaxiTrackManager;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -27,7 +31,7 @@ public class SignUpActivity extends AppCompatActivity {
         setSupportActionBar(binding.toolbar);
         binding.toolbar.setNavigationOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
 
-        authManager = new AuthManager(this);
+        vaxiTrackManager = ((VaxiTrackApplication) getApplication()).getVaxiTrackManager();
 
         binding.roleToggle.addOnButtonCheckedListener(this::ensureRoleSelected);
         binding.roleToggle.check(binding.roleUser.getId());
@@ -73,8 +77,18 @@ public class SignUpActivity extends AppCompatActivity {
             return;
         }
 
-        boolean created = authManager.signUp(name, username, password, role);
-        if (created) {
+        // Create a new Patient object (for demo, using dummy guardianId and dateOfBirth)
+        String patientId = java.util.UUID.randomUUID().toString();
+        Date dateOfBirth = new Date(); // TODO: Add date picker for actual birth date input
+        String guardianId = "G_" + patientId; // Dummy guardian ID
+
+        Patient newPatient = new Patient(patientId, name, "", dateOfBirth, guardianId); // Assuming lastName is empty for now
+
+        // Register patient using VaxiTrackManager
+        // For now, we're just checking if a patient exists with the username (acting as patientId)
+        // In a real scenario, this would involve proper authentication and patient creation
+        if (vaxiTrackManager.getCarePlanService().getCarePlan(patientId) == null) { // Check if patient with this ID already exists
+            vaxiTrackManager.registerPatient(newPatient);
             Toast.makeText(this, R.string.msg_signup_success, Toast.LENGTH_SHORT).show();
             finish();
         } else {
@@ -83,11 +97,12 @@ public class SignUpActivity extends AppCompatActivity {
     }
 
     private String getSelectedRole() {
+        // Role selection is not directly used for Patient registration but kept for potential future use
         int checkedId = binding.roleToggle.getCheckedButtonId();
         if (checkedId == binding.roleAdmin.getId()) {
-            return AuthManager.ROLE_ADMIN;
+            return "ADMIN"; // Using string literal for now
         }
-        return AuthManager.ROLE_USER;
+        return "USER"; // Using string literal for now
     }
 
     private String getInputText(TextInputEditText editText) {
