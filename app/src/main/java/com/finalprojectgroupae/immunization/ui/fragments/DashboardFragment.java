@@ -12,18 +12,25 @@ import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
 import com.finalprojectgroupae.immunization.activities.MainActivity;
+import com.finalprojectgroupae.immunization.app.VaxiTrackApplication;
 import com.finalprojectgroupae.immunization.R;
-import com.finalprojectgroupae.immunization.data.DemoDataProvider;
+import com.finalprojectgroupae.immunization.data.manager.VaxiTrackManager;
 import com.finalprojectgroupae.immunization.data.model.DashboardStat;
+import com.finalprojectgroupae.immunization.data.model.ScheduledDose;
+import com.finalprojectgroupae.immunization.data.model.enums.DoseStatus;
 import com.finalprojectgroupae.immunization.databinding.FragmentDashboardBinding;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 public class DashboardFragment extends Fragment {
 
     public static final String TAG = "DashboardFragment";
 
     private FragmentDashboardBinding binding;
+    private VaxiTrackManager vaxiTrackManager;
 
     @Nullable
     @Override
@@ -35,13 +42,37 @@ public class DashboardFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        vaxiTrackManager = ((VaxiTrackApplication) requireActivity().getApplication()).getVaxiTrackManager();
         setupActions();
         binding.filterToggle.check(binding.btnFilterOutreach.getId());
         bindStats();
     }
 
     private void bindStats() {
-        List<DashboardStat> stats = DemoDataProvider.getDashboardStats();
+        // For demo, let's assume we have a patient ID
+        String patientId = "P001"; // This should be dynamic based on selected patient
+
+        List<ScheduledDose> scheduledDoses = vaxiTrackManager.getScheduledDoses(patientId);
+
+        long dueCount = 0;
+        long overdueCount = 0;
+        long completedCount = 0;
+
+        if (scheduledDoses != null) {
+            Map<DoseStatus, Long> counts = scheduledDoses.stream()
+                .collect(Collectors.groupingBy(ScheduledDose::getStatus, Collectors.counting()));
+
+            dueCount = counts.getOrDefault(DoseStatus.DUE, 0L);
+            overdueCount = counts.getOrDefault(DoseStatus.OVERDUE, 0L);
+            completedCount = counts.getOrDefault(DoseStatus.COMPLETED, 0L);
+        }
+
+        List<DashboardStat> stats = new ArrayList<>();
+        stats.add(new DashboardStat("Due Doses", String.valueOf(dueCount), "Upcoming", R.color.red_700));
+        stats.add(new DashboardStat("Overdue Doses", String.valueOf(overdueCount), "Action Required", R.color.amber_700));
+        stats.add(new DashboardStat("Completed Doses", String.valueOf(completedCount), "Well Immunized", R.color.green_700));
+        stats.add(new DashboardStat("Total Patients", "0", "Registered", R.color.blue_700)); // TODO: Get actual patient count
+
         if (stats.isEmpty()) {
             return;
         }
