@@ -11,11 +11,14 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.finalprojectgroupae.immunization.activities.MainActivity;
+import com.finalprojectgroupae.immunization.app.VaxiTrackApplication;
 import com.finalprojectgroupae.immunization.R;
-import com.finalprojectgroupae.immunization.data.DemoDataProvider;
-import com.finalprojectgroupae.immunization.data.model.Child;
+import com.finalprojectgroupae.immunization.data.manager.VaxiTrackManager;
+import com.finalprojectgroupae.immunization.data.model.Patient;
 import com.finalprojectgroupae.immunization.databinding.FragmentHomeBinding;
 import com.finalprojectgroupae.immunization.ui.adapters.ChildRosterAdapter;
+
+import java.util.List;
 
 public class HomeFragment extends Fragment {
 
@@ -23,6 +26,7 @@ public class HomeFragment extends Fragment {
 
     private FragmentHomeBinding binding;
     private ChildRosterAdapter rosterAdapter;
+    private VaxiTrackManager vaxiTrackManager;
 
     @Nullable
     @Override
@@ -34,6 +38,7 @@ public class HomeFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        vaxiTrackManager = ((VaxiTrackApplication) requireActivity().getApplication()).getVaxiTrackManager();
         setupRecyclerView();
         populateHeroCard();
         setupListeners();
@@ -43,14 +48,21 @@ public class HomeFragment extends Fragment {
         rosterAdapter = new ChildRosterAdapter();
         binding.recyclerChildren.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.recyclerChildren.setAdapter(rosterAdapter);
-        rosterAdapter.submitList(DemoDataProvider.getPriorityChildren());
+        // In a real app, this would fetch from VaxiTrackManager
+        // For now, let's create some dummy patients
+        List<Patient> patients = new java.util.ArrayList<>();
+        patients.add(new Patient("P001", "Alice", "Smith", new java.util.Date(), "G001"));
+        patients.add(new Patient("P002", "Bob", "Johnson", new java.util.Date(), "G002"));
+        rosterAdapter.submitList(patients);
     }
 
     private void populateHeroCard() {
-        Child featured = DemoDataProvider.getFeaturedChild();
-        if (featured != null) {
-            binding.heroTitle.setText(featured.getVillage() + " outreach");
-            binding.heroSubtitle.setText(featured.getName() + " • " + featured.getDueVaccine());
+        // In a real app, this would fetch a featured patient/scheduled dose from VaxiTrackManager
+        // For now, let's use a dummy patient
+        Patient featuredPatient = new Patient("P001", "Alice", "Smith", new java.util.Date(), "G001");
+        if (featuredPatient != null) {
+            binding.heroTitle.setText("Immunization Progress");
+            binding.heroSubtitle.setText(featuredPatient.getFullName() + " • Age: " + featuredPatient.getAgeInMonths() + " months");
         }
     }
 
