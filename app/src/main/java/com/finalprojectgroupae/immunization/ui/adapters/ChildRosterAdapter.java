@@ -10,7 +10,7 @@ import androidx.core.content.ContextCompat;
 import androidx.core.view.ViewCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.finalprojectgroupae.immunization.data.model.Child;
+import com.finalprojectgroupae.immunization.data.model.Patient;
 import com.finalprojectgroupae.immunization.databinding.ItemChildCardBinding;
 
 import java.util.ArrayList;
@@ -18,12 +18,12 @@ import java.util.List;
 
 public class ChildRosterAdapter extends RecyclerView.Adapter<ChildRosterAdapter.ChildViewHolder> {
 
-    private final List<Child> items = new ArrayList<>();
+    private final List<Patient> items = new ArrayList<>();
 
-    public void submitList(List<Child> children) {
+    public void submitList(List<Patient> patients) {
         items.clear();
-        if (children != null) {
-            items.addAll(children);
+        if (patients != null) {
+            items.addAll(patients);
         }
         notifyDataSetChanged();
     }
@@ -54,16 +54,18 @@ public class ChildRosterAdapter extends RecyclerView.Adapter<ChildRosterAdapter.
             this.binding = binding;
         }
 
-        void bind(Child child) {
-            Context context = binding.getRoot().getContext();
-            binding.textChildName.setText(child.getName());
-            binding.textDueInfo.setText(child.getDueVaccine() + " • " + child.getDueDate());
-            binding.textCaregiver.setText("Caregiver: " + child.getCaregiver());
-            binding.textVillage.setText(child.getVillage());
-            binding.textStatus.setText(child.getStatus());
+        void bind(Patient patient) {
+            // Update UI with Patient data
+            binding.textChildName.setText(patient.getFullName());
+            // For now, these fields are not directly from Patient, will be updated later
+            binding.textDueInfo.setText("Age: " + patient.getAgeInMonths() + " months");
+            binding.textCaregiver.setText("Guardian ID: " + patient.getGuardianId());
+            binding.textVillage.setText(""); // No direct equivalent in Patient model
+            binding.textStatus.setText("");   // No direct equivalent in Patient model
 
-            int color = ContextCompat.getColor(context, child.getStatusColorRes());
-            ViewCompat.setBackgroundTintList(binding.textStatus, ColorStateList.valueOf(color));
+            // Remove status color for now as it's not directly in Patient model
+            // int color = ContextCompat.getColor(context, patient.getStatusColorRes());
+            // ViewCompat.setBackgroundTintList(binding.textStatus, ColorStateList.valueOf(color));
         }
     }
 }
