@@ -1,13 +1,9 @@
 package com.finalprojectgroupae.immunization.ui.adapters;
 
-import android.content.Context;
-import android.content.res.ColorStateList;
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
-import androidx.core.content.ContextCompat;
-import androidx.core.view.ViewCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.finalprojectgroupae.immunization.data.model.Appointment;
@@ -56,14 +52,17 @@ public class AppointmentAdapter extends RecyclerView.Adapter<AppointmentAdapter.
         }
 
         void bind(Appointment appointment) {
-            Context context = binding.getRoot().getContext();
-            binding.textAppointmentTitle.setText(appointment.getTitle());
-            binding.textAppointmentLocation.setText(appointment.getLocation());
-            binding.textAppointmentDate.setText(appointment.getDate() + " • " + appointment.getTime());
-            binding.textAppointmentMode.setText(appointment.getMode());
+            binding.textAppointmentTitle.setText(appointment.getAppointmentId()); // Using ID for now
+            binding.textAppointmentLocation.setText(appointment.getPatientId()); // Using Patient ID for now
+            // Format date for display
+            java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("MMM dd, yyyy", java.util.Locale.getDefault());
+            String formattedDate = sdf.format(appointment.getAppointmentDate());
+            binding.textAppointmentDate.setText(formattedDate);
+            binding.textAppointmentMode.setText(appointment.getStatus());
 
-            int color = ContextCompat.getColor(context, appointment.getModeColorRes());
-            ViewCompat.setBackgroundTintList(binding.textAppointmentMode, ColorStateList.valueOf(color));
+            // Remove status color for now as it's not directly in Appointment model
+            // int color = ContextCompat.getColor(context, appointment.getModeColorRes());
+            // ViewCompat.setBackgroundTintList(binding.textAppointmentMode, ColorStateList.valueOf(color));
         }
     }
 }
