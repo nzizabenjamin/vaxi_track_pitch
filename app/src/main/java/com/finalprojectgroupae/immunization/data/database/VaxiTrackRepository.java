@@ -5,18 +5,20 @@ import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 
-import com.finalprojectgroupae.immunization.data.database.VaxiTrackDatabaseHelper;
 import com.finalprojectgroupae.immunization.data.model.Appointment;
 import com.finalprojectgroupae.immunization.data.model.CarePlan;
+import com.finalprojectgroupae.immunization.data.model.Guardian;
 import com.finalprojectgroupae.immunization.data.model.Immunization;
 import com.finalprojectgroupae.immunization.data.model.Notification;
 import com.finalprojectgroupae.immunization.data.model.Patient;
 import com.finalprojectgroupae.immunization.data.model.ScheduledDose;
+import com.finalprojectgroupae.immunization.data.model.User;
 import com.finalprojectgroupae.immunization.data.model.VaccineDefinition;
 import com.finalprojectgroupae.immunization.data.model.VaccineDose;
 import com.finalprojectgroupae.immunization.data.model.enums.DoseStatus;
 import com.finalprojectgroupae.immunization.data.model.enums.NotificationStatus;
 import com.finalprojectgroupae.immunization.data.model.enums.NotificationType;
+import com.finalprojectgroupae.immunization.data.model.enums.UserRole;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 
@@ -31,12 +33,312 @@ import java.util.List;
  */
 public class VaxiTrackRepository {
     private final VaxiTrackDatabaseHelper dbHelper;
-    private final Gson gson; // For serializing/deserializing Lists to/from JSON strings
+    private final Gson gson;
 
     public VaxiTrackRepository(Context context) {
         dbHelper = new VaxiTrackDatabaseHelper(context);
         gson = new Gson();
     }
+
+    //region User Operations
+    public void addUser(User user) {
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put("user_id", user.getUserId());
+        values.put("username", user.getUsername());
+        values.put("password", user.getPassword());
+        values.put("first_name", user.getFirstName());
+        values.put("last_name", user.getLastName());
+        values.put("email", user.getEmail());
+        values.put("phone_number", user.getPhoneNumber());
+        values.put("role", user.getRole().toString());
+        values.put("created_by", user.getCreatedBy());
+        values.put("created_at", user.getCreatedAt().getTime());
+        values.put("is_active", user.isActive() ? 1 : 0);
+        db.insertWithOnConflict(VaxiTrackDatabaseHelper.TABLE_USER, null, values, SQLiteDatabase.CONFLICT_REPLACE);
+        db.close();
+    }
+
+    public User getUser(String userId) {
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        Cursor cursor = db.query(VaxiTrackDatabaseHelper.TABLE_USER, null, "user_id = ?",
+                new String[]{userId}, null, null, null);
+
+        User user = null;
+        if (cursor != null && cursor.moveToFirst()) {
+            user = new User();
+            user.setUserId(cursor.getString(cursor.getColumnIndexOrThrow("user_id")));
+            user.setUsername(cursor.getString(cursor.getColumnIndexOrThrow("username")));
+            user.setPassword(cursor.getString(cursor.getColumnIndexOrThrow("password")));
+            user.setFirstName(cursor.getString(cursor.getColumnIndexOrThrow("first_name")));
+            user.setLastName(cursor.getString(cursor.getColumnIndexOrThrow("last_name")));
+            user.setEmail(cursor.getString(cursor.getColumnIndexOrThrow("email")));
+            user.setPhoneNumber(cursor.getString(cursor.getColumnIndexOrThrow("phone_number")));
+            user.setRole(UserRole.valueOf(cursor.getString(cursor.getColumnIndexOrThrow("role"))));
+            user.setCreatedBy(cursor.getString(cursor.getColumnIndexOrThrow("created_by")));
+            user.setCreatedAt(new Date(cursor.getLong(cursor.getColumnIndexOrThrow("created_at"))));
+            user.setActive(cursor.getInt(cursor.getColumnIndexOrThrow("is_active")) == 1);
+        }
+        if (cursor != null) cursor.close();
+        db.close();
+        return user;
+    }
+
+    public User getUserByUsername(String username) {
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        Cursor cursor = db.query(VaxiTrackDatabaseHelper.TABLE_USER, null, "username = ?",
+                new String[]{username}, null, null, null);
+
+        User user = null;
+        if (cursor != null && cursor.moveToFirst()) {
+            user = new User();
+            user.setUserId(cursor.getString(cursor.getColumnIndexOrThrow("user_id")));
+            user.setUsername(cursor.getString(cursor.getColumnIndexOrThrow("username")));
+            user.setPassword(cursor.getString(cursor.getColumnIndexOrThrow("password")));
+            user.setFirstName(cursor.getString(cursor.getColumnIndexOrThrow("first_name")));
+            user.setLastName(cursor.getString(cursor.getColumnIndexOrThrow("last_name")));
+            user.setEmail(cursor.getString(cursor.getColumnIndexOrThrow("email")));
+            user.setPhoneNumber(cursor.getString(cursor.getColumnIndexOrThrow("phone_number")));
+            user.setRole(UserRole.valueOf(cursor.getString(cursor.getColumnIndexOrThrow("role"))));
+            user.setCreatedBy(cursor.getString(cursor.getColumnIndexOrThrow("created_by")));
+            user.setCreatedAt(new Date(cursor.getLong(cursor.getColumnIndexOrThrow("created_at"))));
+            user.setActive(cursor.getInt(cursor.getColumnIndexOrThrow("is_active")) == 1);
+        }
+        if (cursor != null) cursor.close();
+        db.close();
+        return user;
+    }
+
+    public List<User> getUsersByRole(UserRole role) {
+        List<User> users = new ArrayList<>();
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        Cursor cursor = db.query(VaxiTrackDatabaseHelper.TABLE_USER, null, "role = ?",
+                new String[]{role.toString()}, null, null, null);
+
+        if (cursor != null && cursor.moveToFirst()) {
+            do {
+                User user = new User();
+                user.setUserId(cursor.getString(cursor.getColumnIndexOrThrow("user_id")));
+                user.setUsername(cursor.getString(cursor.getColumnIndexOrThrow("username")));
+                user.setPassword(cursor.getString(cursor.getColumnIndexOrThrow("password")));
+                user.setFirstName(cursor.getString(cursor.getColumnIndexOrThrow("first_name")));
+                user.setLastName(cursor.getString(cursor.getColumnIndexOrThrow("last_name")));
+                user.setEmail(cursor.getString(cursor.getColumnIndexOrThrow("email")));
+                user.setPhoneNumber(cursor.getString(cursor.getColumnIndexOrThrow("phone_number")));
+                user.setRole(UserRole.valueOf(cursor.getString(cursor.getColumnIndexOrThrow("role"))));
+                user.setCreatedBy(cursor.getString(cursor.getColumnIndexOrThrow("created_by")));
+                user.setCreatedAt(new Date(cursor.getLong(cursor.getColumnIndexOrThrow("created_at"))));
+                user.setActive(cursor.getInt(cursor.getColumnIndexOrThrow("is_active")) == 1);
+                users.add(user);
+            } while (cursor.moveToNext());
+        }
+        if (cursor != null) cursor.close();
+        db.close();
+        return users;
+    }
+    //endregion
+
+    //region Guardian Operations
+    public void addGuardian(Guardian guardian) {
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put("guardian_id", guardian.getGuardianId());
+        values.put("user_id", guardian.getUserId());
+        values.put("first_name", guardian.getFirstName());
+        values.put("last_name", guardian.getLastName());
+        values.put("phone_number", guardian.getPhoneNumber());
+        values.put("email", guardian.getEmail());
+        values.put("address", guardian.getAddress());
+        values.put("relationship", guardian.getRelationship());
+        values.put("created_by", guardian.getCreatedBy());
+        values.put("created_at", guardian.getCreatedAt().getTime());
+        db.insertWithOnConflict(VaxiTrackDatabaseHelper.TABLE_GUARDIAN, null, values, SQLiteDatabase.CONFLICT_REPLACE);
+        db.close();
+    }
+
+    public Guardian getGuardian(String guardianId) {
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        Cursor cursor = db.query(VaxiTrackDatabaseHelper.TABLE_GUARDIAN, null, "guardian_id = ?",
+                new String[]{guardianId}, null, null, null);
+
+        Guardian guardian = null;
+        if (cursor != null && cursor.moveToFirst()) {
+            guardian = new Guardian();
+            guardian.setGuardianId(cursor.getString(cursor.getColumnIndexOrThrow("guardian_id")));
+            guardian.setUserId(cursor.getString(cursor.getColumnIndexOrThrow("user_id")));
+            guardian.setFirstName(cursor.getString(cursor.getColumnIndexOrThrow("first_name")));
+            guardian.setLastName(cursor.getString(cursor.getColumnIndexOrThrow("last_name")));
+            guardian.setPhoneNumber(cursor.getString(cursor.getColumnIndexOrThrow("phone_number")));
+            guardian.setEmail(cursor.getString(cursor.getColumnIndexOrThrow("email")));
+            guardian.setAddress(cursor.getString(cursor.getColumnIndexOrThrow("address")));
+            guardian.setRelationship(cursor.getString(cursor.getColumnIndexOrThrow("relationship")));
+            guardian.setCreatedBy(cursor.getString(cursor.getColumnIndexOrThrow("created_by")));
+            guardian.setCreatedAt(new Date(cursor.getLong(cursor.getColumnIndexOrThrow("created_at"))));
+        }
+        if (cursor != null) cursor.close();
+        db.close();
+        return guardian;
+    }
+
+    public Guardian getGuardianByUserId(String userId) {
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        Cursor cursor = db.query(VaxiTrackDatabaseHelper.TABLE_GUARDIAN, null, "user_id = ?",
+                new String[]{userId}, null, null, null);
+
+        Guardian guardian = null;
+        if (cursor != null && cursor.moveToFirst()) {
+            guardian = new Guardian();
+            guardian.setGuardianId(cursor.getString(cursor.getColumnIndexOrThrow("guardian_id")));
+            guardian.setUserId(cursor.getString(cursor.getColumnIndexOrThrow("user_id")));
+            guardian.setFirstName(cursor.getString(cursor.getColumnIndexOrThrow("first_name")));
+            guardian.setLastName(cursor.getString(cursor.getColumnIndexOrThrow("last_name")));
+            guardian.setPhoneNumber(cursor.getString(cursor.getColumnIndexOrThrow("phone_number")));
+            guardian.setEmail(cursor.getString(cursor.getColumnIndexOrThrow("email")));
+            guardian.setAddress(cursor.getString(cursor.getColumnIndexOrThrow("address")));
+            guardian.setRelationship(cursor.getString(cursor.getColumnIndexOrThrow("relationship")));
+            guardian.setCreatedBy(cursor.getString(cursor.getColumnIndexOrThrow("created_by")));
+            guardian.setCreatedAt(new Date(cursor.getLong(cursor.getColumnIndexOrThrow("created_at"))));
+        }
+        if (cursor != null) cursor.close();
+        db.close();
+        return guardian;
+    }
+
+    public List<Guardian> getGuardiansByCreatedBy(String chwUserId) {
+        List<Guardian> guardians = new ArrayList<>();
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        Cursor cursor = db.query(VaxiTrackDatabaseHelper.TABLE_GUARDIAN, null, "created_by = ?",
+                new String[]{chwUserId}, null, null, null);
+
+        if (cursor != null && cursor.moveToFirst()) {
+            do {
+                Guardian guardian = new Guardian();
+                guardian.setGuardianId(cursor.getString(cursor.getColumnIndexOrThrow("guardian_id")));
+                guardian.setUserId(cursor.getString(cursor.getColumnIndexOrThrow("user_id")));
+                guardian.setFirstName(cursor.getString(cursor.getColumnIndexOrThrow("first_name")));
+                guardian.setLastName(cursor.getString(cursor.getColumnIndexOrThrow("last_name")));
+                guardian.setPhoneNumber(cursor.getString(cursor.getColumnIndexOrThrow("phone_number")));
+                guardian.setEmail(cursor.getString(cursor.getColumnIndexOrThrow("email")));
+                guardian.setAddress(cursor.getString(cursor.getColumnIndexOrThrow("address")));
+                guardian.setRelationship(cursor.getString(cursor.getColumnIndexOrThrow("relationship")));
+                guardian.setCreatedBy(cursor.getString(cursor.getColumnIndexOrThrow("created_by")));
+                guardian.setCreatedAt(new Date(cursor.getLong(cursor.getColumnIndexOrThrow("created_at"))));
+                guardians.add(guardian);
+            } while (cursor.moveToNext());
+        }
+        if (cursor != null) cursor.close();
+        db.close();
+        return guardians;
+    }
+    //endregion
+
+    //region Patient Operations (updated with created_by)
+    public void addPatient(Patient patient) {
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put("patient_id", patient.getPatientId());
+        values.put("first_name", patient.getFirstName());
+        values.put("last_name", patient.getLastName());
+        values.put("date_of_birth", patient.getDateOfBirth().getTime());
+        values.put("guardian_id", patient.getGuardianId());
+        values.put("created_by", patient.getCreatedBy());
+        values.put("created_at", patient.getCreatedAt().getTime());
+        db.insertWithOnConflict(VaxiTrackDatabaseHelper.TABLE_PATIENT, null, values, SQLiteDatabase.CONFLICT_REPLACE);
+        db.close();
+    }
+
+    public Patient getPatient(String patientId) {
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        Cursor cursor = db.query(VaxiTrackDatabaseHelper.TABLE_PATIENT, null, "patient_id = ?",
+                new String[]{patientId}, null, null, null);
+
+        Patient patient = null;
+        if (cursor != null && cursor.moveToFirst()) {
+            patient = new Patient();
+            patient.setPatientId(cursor.getString(cursor.getColumnIndexOrThrow("patient_id")));
+            patient.setFirstName(cursor.getString(cursor.getColumnIndexOrThrow("first_name")));
+            patient.setLastName(cursor.getString(cursor.getColumnIndexOrThrow("last_name")));
+            patient.setDateOfBirth(new Date(cursor.getLong(cursor.getColumnIndexOrThrow("date_of_birth"))));
+            patient.setGuardianId(cursor.getString(cursor.getColumnIndexOrThrow("guardian_id")));
+            patient.setCreatedBy(cursor.getString(cursor.getColumnIndexOrThrow("created_by")));
+            patient.setCreatedAt(new Date(cursor.getLong(cursor.getColumnIndexOrThrow("created_at"))));
+        }
+        if (cursor != null) cursor.close();
+        db.close();
+        return patient;
+    }
+
+    public List<Patient> getAllPatients() {
+        List<Patient> patients = new ArrayList<>();
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        Cursor cursor = db.query(VaxiTrackDatabaseHelper.TABLE_PATIENT, null, null, null, null, null, null);
+
+        if (cursor != null && cursor.moveToFirst()) {
+            do {
+                Patient patient = new Patient();
+                patient.setPatientId(cursor.getString(cursor.getColumnIndexOrThrow("patient_id")));
+                patient.setFirstName(cursor.getString(cursor.getColumnIndexOrThrow("first_name")));
+                patient.setLastName(cursor.getString(cursor.getColumnIndexOrThrow("last_name")));
+                patient.setDateOfBirth(new Date(cursor.getLong(cursor.getColumnIndexOrThrow("date_of_birth"))));
+                patient.setGuardianId(cursor.getString(cursor.getColumnIndexOrThrow("guardian_id")));
+                patient.setCreatedBy(cursor.getString(cursor.getColumnIndexOrThrow("created_by")));
+                patient.setCreatedAt(new Date(cursor.getLong(cursor.getColumnIndexOrThrow("created_at"))));
+                patients.add(patient);
+            } while (cursor.moveToNext());
+        }
+        if (cursor != null) cursor.close();
+        db.close();
+        return patients;
+    }
+
+    public List<Patient> getPatientsByGuardianId(String guardianId) {
+        List<Patient> patients = new ArrayList<>();
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        Cursor cursor = db.query(VaxiTrackDatabaseHelper.TABLE_PATIENT, null, "guardian_id = ?",
+                new String[]{guardianId}, null, null, null);
+
+        if (cursor != null && cursor.moveToFirst()) {
+            do {
+                Patient patient = new Patient();
+                patient.setPatientId(cursor.getString(cursor.getColumnIndexOrThrow("patient_id")));
+                patient.setFirstName(cursor.getString(cursor.getColumnIndexOrThrow("first_name")));
+                patient.setLastName(cursor.getString(cursor.getColumnIndexOrThrow("last_name")));
+                patient.setDateOfBirth(new Date(cursor.getLong(cursor.getColumnIndexOrThrow("date_of_birth"))));
+                patient.setGuardianId(cursor.getString(cursor.getColumnIndexOrThrow("guardian_id")));
+                patient.setCreatedBy(cursor.getString(cursor.getColumnIndexOrThrow("created_by")));
+                patient.setCreatedAt(new Date(cursor.getLong(cursor.getColumnIndexOrThrow("created_at"))));
+                patients.add(patient);
+            } while (cursor.moveToNext());
+        }
+        if (cursor != null) cursor.close();
+        db.close();
+        return patients;
+    }
+
+    public List<Patient> getPatientsByCreatedBy(String chwUserId) {
+        List<Patient> patients = new ArrayList<>();
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        Cursor cursor = db.query(VaxiTrackDatabaseHelper.TABLE_PATIENT, null, "created_by = ?",
+                new String[]{chwUserId}, null, null, null);
+
+        if (cursor != null && cursor.moveToFirst()) {
+            do {
+                Patient patient = new Patient();
+                patient.setPatientId(cursor.getString(cursor.getColumnIndexOrThrow("patient_id")));
+                patient.setFirstName(cursor.getString(cursor.getColumnIndexOrThrow("first_name")));
+                patient.setLastName(cursor.getString(cursor.getColumnIndexOrThrow("last_name")));
+                patient.setDateOfBirth(new Date(cursor.getLong(cursor.getColumnIndexOrThrow("date_of_birth"))));
+                patient.setGuardianId(cursor.getString(cursor.getColumnIndexOrThrow("guardian_id")));
+                patient.setCreatedBy(cursor.getString(cursor.getColumnIndexOrThrow("created_by")));
+                patient.setCreatedAt(new Date(cursor.getLong(cursor.getColumnIndexOrThrow("created_at"))));
+                patients.add(patient);
+            } while (cursor.moveToNext());
+        }
+        if (cursor != null) cursor.close();
+        db.close();
+        return patients;
+    }
+    //endregion
 
     //region VaccineDefinition Operations
     public void addVaccineDefinition(VaccineDefinition definition) {
@@ -54,13 +356,8 @@ public class VaxiTrackRepository {
 
     public VaccineDefinition getVaccineDefinition(String vaccineDefId) {
         SQLiteDatabase db = dbHelper.getReadableDatabase();
-        Cursor cursor = db.query(
-                VaxiTrackDatabaseHelper.TABLE_VACCINE_DEFINITION,
-                null, // all columns
-                "vaccine_def_id = ?",
-                new String[]{vaccineDefId},
-                null, null, null
-        );
+        Cursor cursor = db.query(VaxiTrackDatabaseHelper.TABLE_VACCINE_DEFINITION, null, "vaccine_def_id = ?",
+                new String[]{vaccineDefId}, null, null, null);
 
         VaccineDefinition definition = null;
         if (cursor != null && cursor.moveToFirst()) {
@@ -72,9 +369,7 @@ public class VaxiTrackRepository {
             definition.setManufacturer(cursor.getString(cursor.getColumnIndexOrThrow("manufacturer")));
             definition.setActive(cursor.getInt(cursor.getColumnIndexOrThrow("is_active")) == 1);
         }
-        if (cursor != null) {
-            cursor.close();
-        }
+        if (cursor != null) cursor.close();
         db.close();
         return definition;
     }
@@ -82,10 +377,7 @@ public class VaxiTrackRepository {
     public List<VaccineDefinition> getAllVaccineDefinitions() {
         List<VaccineDefinition> definitions = new ArrayList<>();
         SQLiteDatabase db = dbHelper.getReadableDatabase();
-        Cursor cursor = db.query(
-                VaxiTrackDatabaseHelper.TABLE_VACCINE_DEFINITION,
-                null, null, null, null, null, null
-        );
+        Cursor cursor = db.query(VaxiTrackDatabaseHelper.TABLE_VACCINE_DEFINITION, null, null, null, null, null, null);
 
         if (cursor != null && cursor.moveToFirst()) {
             do {
@@ -99,9 +391,7 @@ public class VaxiTrackRepository {
                 definitions.add(definition);
             } while (cursor.moveToNext());
         }
-        if (cursor != null) {
-            cursor.close();
-        }
+        if (cursor != null) cursor.close();
         db.close();
         return definitions;
     }
@@ -124,13 +414,8 @@ public class VaxiTrackRepository {
 
     public VaccineDose getVaccineDose(String doseId) {
         SQLiteDatabase db = dbHelper.getReadableDatabase();
-        Cursor cursor = db.query(
-                VaxiTrackDatabaseHelper.TABLE_VACCINE_DOSE,
-                null,
-                "dose_id = ?",
-                new String[]{doseId},
-                null, null, null
-        );
+        Cursor cursor = db.query(VaxiTrackDatabaseHelper.TABLE_VACCINE_DOSE, null, "dose_id = ?",
+                new String[]{doseId}, null, null, null);
 
         VaccineDose dose = null;
         if (cursor != null && cursor.moveToFirst()) {
@@ -145,9 +430,7 @@ public class VaxiTrackRepository {
             dose.setReminderDaysBefore(gson.fromJson(reminderDaysBeforeJson, type));
             dose.setRequired(cursor.getInt(cursor.getColumnIndexOrThrow("is_required")) == 1);
         }
-        if (cursor != null) {
-            cursor.close();
-        }
+        if (cursor != null) cursor.close();
         db.close();
         return dose;
     }
@@ -155,10 +438,7 @@ public class VaxiTrackRepository {
     public List<VaccineDose> getAllVaccineDoses() {
         List<VaccineDose> doses = new ArrayList<>();
         SQLiteDatabase db = dbHelper.getReadableDatabase();
-        Cursor cursor = db.query(
-                VaxiTrackDatabaseHelper.TABLE_VACCINE_DOSE,
-                null, null, null, null, null, null
-        );
+        Cursor cursor = db.query(VaxiTrackDatabaseHelper.TABLE_VACCINE_DOSE, null, null, null, null, null, null);
 
         if (cursor != null && cursor.moveToFirst()) {
             do {
@@ -175,77 +455,9 @@ public class VaxiTrackRepository {
                 doses.add(dose);
             } while (cursor.moveToNext());
         }
-        if (cursor != null) {
-            cursor.close();
-        }
+        if (cursor != null) cursor.close();
         db.close();
         return doses;
-    }
-    //endregion
-
-    //region Patient Operations
-    public void addPatient(Patient patient) {
-        SQLiteDatabase db = dbHelper.getWritableDatabase();
-        ContentValues values = new ContentValues();
-        values.put("patient_id", patient.getPatientId());
-        values.put("first_name", patient.getFirstName());
-        values.put("last_name", patient.getLastName());
-        values.put("date_of_birth", patient.getDateOfBirth().getTime());
-        values.put("guardian_id", patient.getGuardianId());
-        db.insertWithOnConflict(VaxiTrackDatabaseHelper.TABLE_PATIENT, null, values, SQLiteDatabase.CONFLICT_REPLACE);
-        db.close();
-    }
-
-    public Patient getPatient(String patientId) {
-        SQLiteDatabase db = dbHelper.getReadableDatabase();
-        Cursor cursor = db.query(
-                VaxiTrackDatabaseHelper.TABLE_PATIENT,
-                null,
-                "patient_id = ?",
-                new String[]{patientId},
-                null, null, null
-        );
-
-        Patient patient = null;
-        if (cursor != null && cursor.moveToFirst()) {
-            patient = new Patient();
-            patient.setPatientId(cursor.getString(cursor.getColumnIndexOrThrow("patient_id")));
-            patient.setFirstName(cursor.getString(cursor.getColumnIndexOrThrow("first_name")));
-            patient.setLastName(cursor.getString(cursor.getColumnIndexOrThrow("last_name")));
-            patient.setDateOfBirth(new Date(cursor.getLong(cursor.getColumnIndexOrThrow("date_of_birth"))));
-            patient.setGuardianId(cursor.getString(cursor.getColumnIndexOrThrow("guardian_id")));
-        }
-        if (cursor != null) {
-            cursor.close();
-        }
-        db.close();
-        return patient;
-    }
-
-    public List<Patient> getAllPatients() {
-        List<Patient> patients = new ArrayList<>();
-        SQLiteDatabase db = dbHelper.getReadableDatabase();
-        Cursor cursor = db.query(
-                VaxiTrackDatabaseHelper.TABLE_PATIENT,
-                null, null, null, null, null, null
-        );
-
-        if (cursor != null && cursor.moveToFirst()) {
-            do {
-                Patient patient = new Patient();
-                patient.setPatientId(cursor.getString(cursor.getColumnIndexOrThrow("patient_id")));
-                patient.setFirstName(cursor.getString(cursor.getColumnIndexOrThrow("first_name")));
-                patient.setLastName(cursor.getString(cursor.getColumnIndexOrThrow("last_name")));
-                patient.setDateOfBirth(new Date(cursor.getLong(cursor.getColumnIndexOrThrow("date_of_birth"))));
-                patient.setGuardianId(cursor.getString(cursor.getColumnIndexOrThrow("guardian_id")));
-                patients.add(patient);
-            } while (cursor.moveToNext());
-        }
-        if (cursor != null) {
-            cursor.close();
-        }
-        db.close();
-        return patients;
     }
     //endregion
 
@@ -264,13 +476,8 @@ public class VaxiTrackRepository {
 
     public CarePlan getCarePlan(String carePlanId) {
         SQLiteDatabase db = dbHelper.getReadableDatabase();
-        Cursor cursor = db.query(
-                VaxiTrackDatabaseHelper.TABLE_CARE_PLAN,
-                null,
-                "care_plan_id = ?",
-                new String[]{carePlanId},
-                null, null, null
-        );
+        Cursor cursor = db.query(VaxiTrackDatabaseHelper.TABLE_CARE_PLAN, null, "care_plan_id = ?",
+                new String[]{carePlanId}, null, null, null);
 
         CarePlan carePlan = null;
         if (cursor != null && cursor.moveToFirst()) {
@@ -280,24 +487,17 @@ public class VaxiTrackRepository {
             carePlan.setStatus(cursor.getString(cursor.getColumnIndexOrThrow("status")));
             carePlan.setCreatedDate(new Date(cursor.getLong(cursor.getColumnIndexOrThrow("created_date"))));
             carePlan.setUpdatedDate(new Date(cursor.getLong(cursor.getColumnIndexOrThrow("updated_date"))));
-            carePlan.setScheduledDoses(getScheduledDosesForCarePlan(carePlanId)); // Fetch associated scheduled doses
+            carePlan.setScheduledDoses(getScheduledDosesForCarePlan(carePlanId));
         }
-        if (cursor != null) {
-            cursor.close();
-        }
+        if (cursor != null) cursor.close();
         db.close();
         return carePlan;
     }
 
     public CarePlan getCarePlanByPatientId(String patientId) {
         SQLiteDatabase db = dbHelper.getReadableDatabase();
-        Cursor cursor = db.query(
-                VaxiTrackDatabaseHelper.TABLE_CARE_PLAN,
-                null,
-                "patient_id = ?",
-                new String[]{patientId},
-                null, null, null
-        );
+        Cursor cursor = db.query(VaxiTrackDatabaseHelper.TABLE_CARE_PLAN, null, "patient_id = ?",
+                new String[]{patientId}, null, null, null);
 
         CarePlan carePlan = null;
         if (cursor != null && cursor.moveToFirst()) {
@@ -309,9 +509,7 @@ public class VaxiTrackRepository {
             carePlan.setUpdatedDate(new Date(cursor.getLong(cursor.getColumnIndexOrThrow("updated_date"))));
             carePlan.setScheduledDoses(getScheduledDosesForCarePlan(carePlan.getCarePlanId()));
         }
-        if (cursor != null) {
-            cursor.close();
-        }
+        if (cursor != null) cursor.close();
         db.close();
         return carePlan;
     }
@@ -337,13 +535,8 @@ public class VaxiTrackRepository {
 
     public ScheduledDose getScheduledDose(String scheduledDoseId) {
         SQLiteDatabase db = dbHelper.getReadableDatabase();
-        Cursor cursor = db.query(
-                VaxiTrackDatabaseHelper.TABLE_SCHEDULED_DOSE,
-                null,
-                "scheduled_dose_id = ?",
-                new String[]{scheduledDoseId},
-                null, null, null
-        );
+        Cursor cursor = db.query(VaxiTrackDatabaseHelper.TABLE_SCHEDULED_DOSE, null, "scheduled_dose_id = ?",
+                new String[]{scheduledDoseId}, null, null, null);
 
         ScheduledDose dose = null;
         if (cursor != null && cursor.moveToFirst()) {
@@ -362,9 +555,7 @@ public class VaxiTrackRepository {
                 dose.setCompletedDate(new Date(completedDateMillis));
             }
         }
-        if (cursor != null) {
-            cursor.close();
-        }
+        if (cursor != null) cursor.close();
         db.close();
         return dose;
     }
@@ -372,13 +563,8 @@ public class VaxiTrackRepository {
     public List<ScheduledDose> getScheduledDosesForCarePlan(String carePlanId) {
         List<ScheduledDose> doses = new ArrayList<>();
         SQLiteDatabase db = dbHelper.getReadableDatabase();
-        Cursor cursor = db.query(
-                VaxiTrackDatabaseHelper.TABLE_SCHEDULED_DOSE,
-                null,
-                "care_plan_id = ?",
-                new String[]{carePlanId},
-                null, null, null
-        );
+        Cursor cursor = db.query(VaxiTrackDatabaseHelper.TABLE_SCHEDULED_DOSE, null, "care_plan_id = ?",
+                new String[]{carePlanId}, null, null, null);
 
         if (cursor != null && cursor.moveToFirst()) {
             do {
@@ -399,43 +585,7 @@ public class VaxiTrackRepository {
                 doses.add(dose);
             } while (cursor.moveToNext());
         }
-        if (cursor != null) {
-            cursor.close();
-        }
-        db.close();
-        return doses;
-    }
-
-    public List<ScheduledDose> getAllScheduledDoses() {
-        List<ScheduledDose> doses = new ArrayList<>();
-        SQLiteDatabase db = dbHelper.getReadableDatabase();
-        Cursor cursor = db.query(
-                VaxiTrackDatabaseHelper.TABLE_SCHEDULED_DOSE,
-                null, null, null, null, null, null
-        );
-
-        if (cursor != null && cursor.moveToFirst()) {
-            do {
-                ScheduledDose dose = new ScheduledDose();
-                dose.setScheduledDoseId(cursor.getString(cursor.getColumnIndexOrThrow("scheduled_dose_id")));
-                dose.setCarePlanId(cursor.getString(cursor.getColumnIndexOrThrow("care_plan_id")));
-                dose.setDoseId(cursor.getString(cursor.getColumnIndexOrThrow("dose_id")));
-                dose.setPatientId(cursor.getString(cursor.getColumnIndexOrThrow("patient_id")));
-                dose.setScheduledDate(new Date(cursor.getLong(cursor.getColumnIndexOrThrow("scheduled_date"))));
-                dose.setStatus(DoseStatus.valueOf(cursor.getString(cursor.getColumnIndexOrThrow("status"))));
-                String remindersSentJson = cursor.getString(cursor.getColumnIndexOrThrow("reminders_sent"));
-                Type type = new TypeToken<List<Long>>() {}.getType();
-                dose.setRemindersSent(longListToDateList(gson.fromJson(remindersSentJson, type)));
-                long completedDateMillis = cursor.getLong(cursor.getColumnIndexOrThrow("completed_date"));
-                if (completedDateMillis > 0) {
-                    dose.setCompletedDate(new Date(completedDateMillis));
-                }
-                doses.add(dose);
-            } while (cursor.moveToNext());
-        }
-        if (cursor != null) {
-            cursor.close();
-        }
+        if (cursor != null) cursor.close();
         db.close();
         return doses;
     }
@@ -457,45 +607,11 @@ public class VaxiTrackRepository {
         db.close();
     }
 
-    public Immunization getImmunization(String immunizationId) {
-        SQLiteDatabase db = dbHelper.getReadableDatabase();
-        Cursor cursor = db.query(
-                VaxiTrackDatabaseHelper.TABLE_IMMUNIZATION,
-                null,
-                "immunization_id = ?",
-                new String[]{immunizationId},
-                null, null, null
-        );
-
-        Immunization immunization = null;
-        if (cursor != null && cursor.moveToFirst()) {
-            immunization = new Immunization();
-            immunization.setImmunizationId(cursor.getString(cursor.getColumnIndexOrThrow("immunization_id")));
-            immunization.setPatientId(cursor.getString(cursor.getColumnIndexOrThrow("patient_id")));
-            immunization.setScheduledDoseId(cursor.getString(cursor.getColumnIndexOrThrow("scheduled_dose_id")));
-            immunization.setVaccineCode(cursor.getString(cursor.getColumnIndexOrThrow("vaccine_code")));
-            immunization.setAdministeredDate(new Date(cursor.getLong(cursor.getColumnIndexOrThrow("administered_date"))));
-            immunization.setLotNumber(cursor.getString(cursor.getColumnIndexOrThrow("lot_number")));
-            immunization.setAdministeredBy(cursor.getString(cursor.getColumnIndexOrThrow("administered_by")));
-            immunization.setStatus(cursor.getString(cursor.getColumnIndexOrThrow("status")));
-        }
-        if (cursor != null) {
-            cursor.close();
-        }
-        db.close();
-        return immunization;
-    }
-
     public List<Immunization> getImmunizationsByPatientId(String patientId) {
         List<Immunization> immunizations = new ArrayList<>();
         SQLiteDatabase db = dbHelper.getReadableDatabase();
-        Cursor cursor = db.query(
-                VaxiTrackDatabaseHelper.TABLE_IMMUNIZATION,
-                null,
-                "patient_id = ?",
-                new String[]{patientId},
-                null, null, null
-        );
+        Cursor cursor = db.query(VaxiTrackDatabaseHelper.TABLE_IMMUNIZATION, null, "patient_id = ?",
+                new String[]{patientId}, null, null, null);
 
         if (cursor != null && cursor.moveToFirst()) {
             do {
@@ -511,9 +627,7 @@ public class VaxiTrackRepository {
                 immunizations.add(immunization);
             } while (cursor.moveToNext());
         }
-        if (cursor != null) {
-            cursor.close();
-        }
+        if (cursor != null) cursor.close();
         db.close();
         return immunizations;
     }
@@ -532,42 +646,11 @@ public class VaxiTrackRepository {
         db.close();
     }
 
-    public Appointment getAppointment(String appointmentId) {
-        SQLiteDatabase db = dbHelper.getReadableDatabase();
-        Cursor cursor = db.query(
-                VaxiTrackDatabaseHelper.TABLE_APPOINTMENT,
-                null,
-                "appointment_id = ?",
-                new String[]{appointmentId},
-                null, null, null
-        );
-
-        Appointment appointment = null;
-        if (cursor != null && cursor.moveToFirst()) {
-            appointment = new Appointment();
-            appointment.setAppointmentId(cursor.getString(cursor.getColumnIndexOrThrow("appointment_id")));
-            appointment.setPatientId(cursor.getString(cursor.getColumnIndexOrThrow("patient_id")));
-            appointment.setScheduledDoseId(cursor.getString(cursor.getColumnIndexOrThrow("scheduled_dose_id")));
-            appointment.setAppointmentDate(new Date(cursor.getLong(cursor.getColumnIndexOrThrow("appointment_date"))));
-            appointment.setStatus(cursor.getString(cursor.getColumnIndexOrThrow("status")));
-        }
-        if (cursor != null) {
-            cursor.close();
-        }
-        db.close();
-        return appointment;
-    }
-
     public List<Appointment> getAppointmentsByPatientId(String patientId) {
         List<Appointment> appointments = new ArrayList<>();
         SQLiteDatabase db = dbHelper.getReadableDatabase();
-        Cursor cursor = db.query(
-                VaxiTrackDatabaseHelper.TABLE_APPOINTMENT,
-                null,
-                "patient_id = ?",
-                new String[]{patientId},
-                null, null, null
-        );
+        Cursor cursor = db.query(VaxiTrackDatabaseHelper.TABLE_APPOINTMENT, null, "patient_id = ?",
+                new String[]{patientId}, null, null, null);
 
         if (cursor != null && cursor.moveToFirst()) {
             do {
@@ -580,9 +663,7 @@ public class VaxiTrackRepository {
                 appointments.add(appointment);
             } while (cursor.moveToNext());
         }
-        if (cursor != null) {
-            cursor.close();
-        }
+        if (cursor != null) cursor.close();
         db.close();
         return appointments;
     }
@@ -606,48 +687,11 @@ public class VaxiTrackRepository {
         db.close();
     }
 
-    public Notification getNotification(String notificationId) {
-        SQLiteDatabase db = dbHelper.getReadableDatabase();
-        Cursor cursor = db.query(
-                VaxiTrackDatabaseHelper.TABLE_NOTIFICATION,
-                null,
-                "notification_id = ?",
-                new String[]{notificationId},
-                null, null, null
-        );
-
-        Notification notification = null;
-        if (cursor != null && cursor.moveToFirst()) {
-            notification = new Notification();
-            notification.setNotificationId(cursor.getString(cursor.getColumnIndexOrThrow("notification_id")));
-            notification.setScheduledDoseId(cursor.getString(cursor.getColumnIndexOrThrow("scheduled_dose_id")));
-            notification.setRecipientId(cursor.getString(cursor.getColumnIndexOrThrow("recipient_id")));
-            notification.setType(NotificationType.valueOf(cursor.getString(cursor.getColumnIndexOrThrow("type"))));
-            notification.setMessage(cursor.getString(cursor.getColumnIndexOrThrow("message")));
-            notification.setScheduledDate(new Date(cursor.getLong(cursor.getColumnIndexOrThrow("scheduled_date"))));
-            long sentDateMillis = cursor.getLong(cursor.getColumnIndexOrThrow("sent_date"));
-            if (sentDateMillis > 0) {
-                notification.setSentDate(new Date(sentDateMillis));
-            }
-            notification.setStatus(NotificationStatus.valueOf(cursor.getString(cursor.getColumnIndexOrThrow("status"))));
-        }
-        if (cursor != null) {
-            cursor.close();
-        }
-        db.close();
-        return notification;
-    }
-
     public List<Notification> getNotificationsByScheduledDoseId(String scheduledDoseId) {
         List<Notification> notifications = new ArrayList<>();
         SQLiteDatabase db = dbHelper.getReadableDatabase();
-        Cursor cursor = db.query(
-                VaxiTrackDatabaseHelper.TABLE_NOTIFICATION,
-                null,
-                "scheduled_dose_id = ?",
-                new String[]{scheduledDoseId},
-                null, null, null
-        );
+        Cursor cursor = db.query(VaxiTrackDatabaseHelper.TABLE_NOTIFICATION, null, "scheduled_dose_id = ?",
+                new String[]{scheduledDoseId}, null, null, null);
 
         if (cursor != null && cursor.moveToFirst()) {
             do {
@@ -666,15 +710,13 @@ public class VaxiTrackRepository {
                 notifications.add(notification);
             } while (cursor.moveToNext());
         }
-        if (cursor != null) {
-            cursor.close();
-        }
+        if (cursor != null) cursor.close();
         db.close();
         return notifications;
     }
     //endregion
 
-    // Utility methods for List<Date> serialization
+    // Utility methods
     private List<Long> dateListToLongList(List<Date> dates) {
         List<Long> longs = new ArrayList<>();
         if (dates != null) {
