@@ -1,5 +1,6 @@
 package com.finalprojectgroupae.immunization.ui;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -11,6 +12,8 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.finalprojectgroupae.immunization.R;
+import com.finalprojectgroupae.immunization.ViewImmunizationHistoryActivity;
+import com.finalprojectgroupae.immunization.data.AuthManager;
 import com.finalprojectgroupae.immunization.data.DemoDataProvider;
 import com.finalprojectgroupae.immunization.data.model.Child;
 import com.finalprojectgroupae.immunization.databinding.FragmentChildDetailBinding;
@@ -35,6 +38,23 @@ public class ChildDetailFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         bindFeaturedChild();
         populateTimeline();
+        setupViewHistoryButton();
+    }
+    
+    private void setupViewHistoryButton() {
+        // Show "View Immunization History" button for parents
+        String role = new AuthManager(requireContext()).getActiveRole();
+        if (AuthManager.ROLE_PARENT.equals(role)) {
+            // Add a button or make the timeline clickable
+            binding.containerTimeline.setOnClickListener(v -> {
+                Child featuredChild = DemoDataProvider.getFeaturedChild();
+                if (featuredChild != null) {
+                    Intent intent = new Intent(requireContext(), ViewImmunizationHistoryActivity.class);
+                    intent.putExtra("childId", featuredChild.getId());
+                    startActivity(intent);
+                }
+            });
+        }
     }
 
     private void bindFeaturedChild() {

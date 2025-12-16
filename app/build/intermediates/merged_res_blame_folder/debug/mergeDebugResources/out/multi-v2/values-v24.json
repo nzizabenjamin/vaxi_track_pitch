@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.finalprojectgroupae.immunization.app-mergeDebugResources-30:/values-v24/values-v24.xml",
+            "outputFile": "com.finalprojectgroupae.immunization.app-mergeDebugResources-42:/values-v24/values-v24.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\cyuba\\.gradle\\caches\\transforms-4\\2d30783c6d1c4802e46b3591536c11e3\\transformed\\appcompat-1.6.1\\res\\values-v24\\values-v24.xml",
+                    "source": "C:\\Users\\cyuba\\.gradle\\caches\\8.9\\transforms\\81529aeacef34667a6d8a4084411a057\\transformed\\appcompat-1.6.1\\res\\values-v24\\values-v24.xml",
                     "from": {
                         "startLines": "2,3",
                         "startColumns": "4,4",
@@ -14,7 +14,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\cyuba\\.gradle\\caches\\transforms-4\\2308d1ca05a331304fc72a38de20bbea\\transformed\\material-1.12.0\\res\\values-v24\\values-v24.xml",
+                    "source": "C:\\Users\\cyuba\\.gradle\\caches\\8.9\\transforms\\8bceef01a1772197707c104b9b697ec0\\transformed\\material-1.12.0\\res\\values-v24\\values-v24.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,9,12,15",
                         "startColumns": "4,4,4,4,4,4,4,4",

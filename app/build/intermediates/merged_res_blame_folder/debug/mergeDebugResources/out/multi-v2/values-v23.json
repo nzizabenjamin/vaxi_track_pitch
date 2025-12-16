@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.finalprojectgroupae.immunization.app-mergeDebugResources-30:/values-v23/values-v23.xml",
+            "outputFile": "com.finalprojectgroupae.immunization.app-mergeDebugResources-42:/values-v23/values-v23.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\cyuba\\.gradle\\caches\\transforms-4\\2d30783c6d1c4802e46b3591536c11e3\\transformed\\appcompat-1.6.1\\res\\values-v23\\values-v23.xml",
+                    "source": "C:\\Users\\cyuba\\.gradle\\caches\\8.9\\transforms\\81529aeacef34667a6d8a4084411a057\\transformed\\appcompat-1.6.1\\res\\values-v23\\values-v23.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,20,34,35,36,39,43,44,45,46",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -15,7 +15,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\cyuba\\.gradle\\caches\\transforms-4\\0f012ca3e77c610d1d2d6d04aca3df1d\\transformed\\cardview-1.0.0\\res\\values-v23\\values-v23.xml",
+                    "source": "C:\\Users\\cyuba\\.gradle\\caches\\8.9\\transforms\\8e298cdef40c78d788eea8bca8219822\\transformed\\cardview-1.0.0\\res\\values-v23\\values-v23.xml",
                     "from": {
                         "startLines": "2",
                         "startColumns": "4",
@@ -34,7 +34,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\cyuba\\.gradle\\caches\\transforms-4\\2308d1ca05a331304fc72a38de20bbea\\transformed\\material-1.12.0\\res\\values-v23\\values-v23.xml",
+                    "source": "C:\\Users\\cyuba\\.gradle\\caches\\8.9\\transforms\\8bceef01a1772197707c104b9b697ec0\\transformed\\material-1.12.0\\res\\values-v23\\values-v23.xml",
                     "from": {
                         "startLines": "2,5,9,13,16,19,22,25,28,32",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4",

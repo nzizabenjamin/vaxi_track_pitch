@@ -8,6 +8,9 @@
         android:minSdkVersion="24"
         android:targetSdkVersion="34" />
 
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
     <permission
         android:name="com.finalprojectgroupae.immunization.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
         android:protectionLevel="signature" />
@@ -23,10 +26,14 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:testOnly="true"
         android:theme="@style/Theme.FinalProjectGroupAe" >
         <activity
-            android:name="com.finalprojectgroupae.immunization.MainActivity"
+            android:name="com.finalprojectgroupae.immunization.SignUpActivity"
+            android:exported="false"
+            android:label="@string/signup_title"
+            android:theme="@style/Theme.FinalProjectGroupAe" />
+        <activity
+            android:name="com.finalprojectgroupae.immunization.LoginActivity"
             android:exported="true"
             android:label="@string/app_name"
             android:theme="@style/Theme.FinalProjectGroupAe" >
@@ -36,6 +43,65 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name="com.finalprojectgroupae.immunization.MainActivity"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.FinalProjectGroupAe" />
+        <activity
+            android:name="com.finalprojectgroupae.immunization.SettingsActivity"
+            android:exported="false"
+            android:label="@string/settings_title"
+            android:parentActivityName="com.finalprojectgroupae.immunization.MainActivity"
+            android:theme="@style/Theme.FinalProjectGroupAe" />
+        <activity
+            android:name="com.finalprojectgroupae.immunization.RecordImmunizationActivity"
+            android:exported="false"
+            android:label="Record Immunization"
+            android:parentActivityName="com.finalprojectgroupae.immunization.MainActivity"
+            android:theme="@style/Theme.FinalProjectGroupAe" />
+        <activity
+            android:name="com.finalprojectgroupae.immunization.ViewImmunizationHistoryActivity"
+            android:exported="false"
+            android:label="Immunization History"
+            android:parentActivityName="com.finalprojectgroupae.immunization.MainActivity"
+            android:theme="@style/Theme.FinalProjectGroupAe" />
+        <activity
+            android:name="com.finalprojectgroupae.immunization.ManageAppointmentsActivity"
+            android:exported="false"
+            android:label="Manage Appointments"
+            android:parentActivityName="com.finalprojectgroupae.immunization.MainActivity"
+            android:theme="@style/Theme.FinalProjectGroupAe" />
+        <activity
+            android:name="com.finalprojectgroupae.immunization.SendCommunicationActivity"
+            android:exported="false"
+            android:label="Send Communication"
+            android:parentActivityName="com.finalprojectgroupae.immunization.MainActivity"
+            android:theme="@style/Theme.FinalProjectGroupAe" />
+        <activity
+            android:name="com.finalprojectgroupae.immunization.CarePlanActivity"
+            android:exported="false"
+            android:label="Care Plans"
+            android:parentActivityName="com.finalprojectgroupae.immunization.MainActivity"
+            android:theme="@style/Theme.FinalProjectGroupAe" />
+        <activity
+            android:name="com.finalprojectgroupae.immunization.ReportingActivity"
+            android:exported="false"
+            android:label="Coverage Reports"
+            android:parentActivityName="com.finalprojectgroupae.immunization.MainActivity"
+            android:theme="@style/Theme.FinalProjectGroupAe" />
+        <activity
+            android:name="com.finalprojectgroupae.immunization.RegisterChildActivity"
+            android:exported="false"
+            android:label="Register Child"
+            android:parentActivityName="com.finalprojectgroupae.immunization.MainActivity"
+            android:theme="@style/Theme.FinalProjectGroupAe" />
+        <activity
+            android:name="com.finalprojectgroupae.immunization.ForgotPasswordActivity"
+            android:exported="false"
+            android:label="Reset Password"
+            android:parentActivityName="com.finalprojectgroupae.immunization.LoginActivity"
+            android:theme="@style/Theme.FinalProjectGroupAe" />
 
         <provider
             android:name="androidx.startup.InitializationProvider"
@@ -51,6 +117,18 @@
                 android:name="androidx.profileinstaller.ProfileInstallerInitializer"
                 android:value="androidx.startup" />
         </provider>
+
+        <uses-library
+            android:name="androidx.window.extensions"
+            android:required="false" />
+        <uses-library
+            android:name="androidx.window.sidecar"
+            android:required="false" />
+
+        <service
+            android:name="androidx.room.MultiInstanceInvalidationService"
+            android:directBootAware="true"
+            android:exported="false" />
 
         <receiver
             android:name="androidx.profileinstaller.ProfileInstallReceiver"

@@ -10,8 +10,8 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
-import com.google.android.material.snackbar.Snackbar;
-
+import com.finalprojectgroupae.immunization.MainActivity;
+import com.finalprojectgroupae.immunization.R;
 import com.finalprojectgroupae.immunization.data.DemoDataProvider;
 import com.finalprojectgroupae.immunization.data.model.Child;
 import com.finalprojectgroupae.immunization.databinding.FragmentHomeBinding;
@@ -55,9 +55,11 @@ public class HomeFragment extends Fragment {
     }
 
     private void setupListeners() {
-        binding.heroCta.setOnClickListener(view ->
-                Snackbar.make(view, "Opening shared schedule...", Snackbar.LENGTH_SHORT).show()
-        );
+        binding.heroCta.setOnClickListener(view -> {
+            if (requireActivity() instanceof MainActivity) {
+                ((MainActivity) requireActivity()).navigateToTab(R.id.nav_schedule);
+            }
+        });
     }
 
     @Override

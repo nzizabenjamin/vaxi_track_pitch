@@ -1,8 +1,10 @@
 package com.finalprojectgroupae.immunization.ui.adapters;
 
 import android.content.Context;
+import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.view.LayoutInflater;
+import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
@@ -10,6 +12,8 @@ import androidx.core.content.ContextCompat;
 import androidx.core.view.ViewCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.finalprojectgroupae.immunization.ViewImmunizationHistoryActivity;
+import com.finalprojectgroupae.immunization.data.AuthManager;
 import com.finalprojectgroupae.immunization.data.model.Child;
 import com.finalprojectgroupae.immunization.databinding.ItemChildCardBinding;
 
@@ -38,7 +42,21 @@ public class ChildRosterAdapter extends RecyclerView.Adapter<ChildRosterAdapter.
 
     @Override
     public void onBindViewHolder(@NonNull ChildViewHolder holder, int position) {
-        holder.bind(items.get(position));
+        Child child = items.get(position);
+        holder.bind(child);
+        
+        // Add click listener for viewing immunization history (especially for parents)
+        holder.itemView.setOnClickListener(v -> {
+            Context context = v.getContext();
+            String role = new AuthManager(context).getActiveRole();
+            
+            // For parents, open immunization history
+            if (AuthManager.ROLE_PARENT.equals(role)) {
+                Intent intent = new Intent(context, ViewImmunizationHistoryActivity.class);
+                intent.putExtra("childId", child.getId());
+                context.startActivity(intent);
+            }
+        });
     }
 
     @Override

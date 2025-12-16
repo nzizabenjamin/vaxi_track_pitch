@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.finalprojectgroupae.immunization.app-mergeDebugResources-30:/values-v16/values-v16.xml",
+            "outputFile": "com.finalprojectgroupae.immunization.app-mergeDebugResources-42:/values-v16/values-v16.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\cyuba\\.gradle\\caches\\transforms-4\\2d30783c6d1c4802e46b3591536c11e3\\transformed\\appcompat-1.6.1\\res\\values-v16\\values-v16.xml",
+                    "source": "C:\\Users\\cyuba\\.gradle\\caches\\8.9\\transforms\\81529aeacef34667a6d8a4084411a057\\transformed\\appcompat-1.6.1\\res\\values-v16\\values-v16.xml",
                     "from": {
                         "startLines": "2",
                         "startColumns": "4",

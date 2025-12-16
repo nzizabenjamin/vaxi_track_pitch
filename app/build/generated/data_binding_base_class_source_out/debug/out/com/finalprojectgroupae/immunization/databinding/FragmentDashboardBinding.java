@@ -5,23 +5,50 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.GridLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.widget.NestedScrollView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.finalprojectgroupae.immunization.R;
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.button.MaterialButtonToggleGroup;
+import com.google.android.material.card.MaterialCardView;
 import java.lang.NullPointerException;
 import java.lang.Override;
 import java.lang.String;
 
 public final class FragmentDashboardBinding implements ViewBinding {
   @NonNull
-  private final ScrollView rootView;
+  private final NestedScrollView rootView;
+
+  @NonNull
+  public final MaterialButton btnFilterFacility;
+
+  @NonNull
+  public final MaterialButton btnFilterOutreach;
+
+  @NonNull
+  public final MaterialButton btnLaunchSchedule;
+
+  @NonNull
+  public final MaterialButton btnReviewReminders;
+
+  @NonNull
+  public final MaterialButton btnViewRoster;
+
+  @NonNull
+  public final MaterialCardView cardHero;
+
+  @NonNull
+  public final MaterialCardView cardReminders;
 
   @NonNull
   public final TextView dashboardHeader;
+
+  @NonNull
+  public final MaterialButtonToggleGroup filterToggle;
 
   @NonNull
   public final GridLayout gridStats;
@@ -39,30 +66,69 @@ public final class FragmentDashboardBinding implements ViewBinding {
   public final ItemDashboardStatBinding statSessions;
 
   @NonNull
-  public final TextView textCoverageDescription;
+  public final TextView textFilterLabel;
 
   @NonNull
-  public final TextView textCoverageNote;
+  public final TextView textHeroDescription;
 
-  private FragmentDashboardBinding(@NonNull ScrollView rootView, @NonNull TextView dashboardHeader,
-      @NonNull GridLayout gridStats, @NonNull ItemDashboardStatBinding statCompleted,
-      @NonNull ItemDashboardStatBinding statDue, @NonNull ItemDashboardStatBinding statOverdue,
-      @NonNull ItemDashboardStatBinding statSessions, @NonNull TextView textCoverageDescription,
-      @NonNull TextView textCoverageNote) {
+  @NonNull
+  public final TextView textHeroLabel;
+
+  @NonNull
+  public final TextView textHeroTitle;
+
+  @NonNull
+  public final TextView textHeroValue;
+
+  @NonNull
+  public final TextView textReminderSubtitle;
+
+  @NonNull
+  public final TextView textReminderSummary;
+
+  @NonNull
+  public final TextView textRemindersHeader;
+
+  private FragmentDashboardBinding(@NonNull NestedScrollView rootView,
+      @NonNull MaterialButton btnFilterFacility, @NonNull MaterialButton btnFilterOutreach,
+      @NonNull MaterialButton btnLaunchSchedule, @NonNull MaterialButton btnReviewReminders,
+      @NonNull MaterialButton btnViewRoster, @NonNull MaterialCardView cardHero,
+      @NonNull MaterialCardView cardReminders, @NonNull TextView dashboardHeader,
+      @NonNull MaterialButtonToggleGroup filterToggle, @NonNull GridLayout gridStats,
+      @NonNull ItemDashboardStatBinding statCompleted, @NonNull ItemDashboardStatBinding statDue,
+      @NonNull ItemDashboardStatBinding statOverdue, @NonNull ItemDashboardStatBinding statSessions,
+      @NonNull TextView textFilterLabel, @NonNull TextView textHeroDescription,
+      @NonNull TextView textHeroLabel, @NonNull TextView textHeroTitle,
+      @NonNull TextView textHeroValue, @NonNull TextView textReminderSubtitle,
+      @NonNull TextView textReminderSummary, @NonNull TextView textRemindersHeader) {
     this.rootView = rootView;
+    this.btnFilterFacility = btnFilterFacility;
+    this.btnFilterOutreach = btnFilterOutreach;
+    this.btnLaunchSchedule = btnLaunchSchedule;
+    this.btnReviewReminders = btnReviewReminders;
+    this.btnViewRoster = btnViewRoster;
+    this.cardHero = cardHero;
+    this.cardReminders = cardReminders;
     this.dashboardHeader = dashboardHeader;
+    this.filterToggle = filterToggle;
     this.gridStats = gridStats;
     this.statCompleted = statCompleted;
     this.statDue = statDue;
     this.statOverdue = statOverdue;
     this.statSessions = statSessions;
-    this.textCoverageDescription = textCoverageDescription;
-    this.textCoverageNote = textCoverageNote;
+    this.textFilterLabel = textFilterLabel;
+    this.textHeroDescription = textHeroDescription;
+    this.textHeroLabel = textHeroLabel;
+    this.textHeroTitle = textHeroTitle;
+    this.textHeroValue = textHeroValue;
+    this.textReminderSubtitle = textReminderSubtitle;
+    this.textReminderSummary = textReminderSummary;
+    this.textRemindersHeader = textRemindersHeader;
   }
 
   @Override
   @NonNull
-  public ScrollView getRoot() {
+  public NestedScrollView getRoot() {
     return rootView;
   }
 
@@ -87,9 +153,57 @@ public final class FragmentDashboardBinding implements ViewBinding {
     // This is done to optimize the compiled bytecode for size and performance.
     int id;
     missingId: {
+      id = R.id.btnFilterFacility;
+      MaterialButton btnFilterFacility = ViewBindings.findChildViewById(rootView, id);
+      if (btnFilterFacility == null) {
+        break missingId;
+      }
+
+      id = R.id.btnFilterOutreach;
+      MaterialButton btnFilterOutreach = ViewBindings.findChildViewById(rootView, id);
+      if (btnFilterOutreach == null) {
+        break missingId;
+      }
+
+      id = R.id.btnLaunchSchedule;
+      MaterialButton btnLaunchSchedule = ViewBindings.findChildViewById(rootView, id);
+      if (btnLaunchSchedule == null) {
+        break missingId;
+      }
+
+      id = R.id.btnReviewReminders;
+      MaterialButton btnReviewReminders = ViewBindings.findChildViewById(rootView, id);
+      if (btnReviewReminders == null) {
+        break missingId;
+      }
+
+      id = R.id.btnViewRoster;
+      MaterialButton btnViewRoster = ViewBindings.findChildViewById(rootView, id);
+      if (btnViewRoster == null) {
+        break missingId;
+      }
+
+      id = R.id.cardHero;
+      MaterialCardView cardHero = ViewBindings.findChildViewById(rootView, id);
+      if (cardHero == null) {
+        break missingId;
+      }
+
+      id = R.id.cardReminders;
+      MaterialCardView cardReminders = ViewBindings.findChildViewById(rootView, id);
+      if (cardReminders == null) {
+        break missingId;
+      }
+
       id = R.id.dashboardHeader;
       TextView dashboardHeader = ViewBindings.findChildViewById(rootView, id);
       if (dashboardHeader == null) {
+        break missingId;
+      }
+
+      id = R.id.filterToggle;
+      MaterialButtonToggleGroup filterToggle = ViewBindings.findChildViewById(rootView, id);
+      if (filterToggle == null) {
         break missingId;
       }
 
@@ -127,21 +241,60 @@ public final class FragmentDashboardBinding implements ViewBinding {
       }
       ItemDashboardStatBinding binding_statSessions = ItemDashboardStatBinding.bind(statSessions);
 
-      id = R.id.textCoverageDescription;
-      TextView textCoverageDescription = ViewBindings.findChildViewById(rootView, id);
-      if (textCoverageDescription == null) {
+      id = R.id.textFilterLabel;
+      TextView textFilterLabel = ViewBindings.findChildViewById(rootView, id);
+      if (textFilterLabel == null) {
         break missingId;
       }
 
-      id = R.id.textCoverageNote;
-      TextView textCoverageNote = ViewBindings.findChildViewById(rootView, id);
-      if (textCoverageNote == null) {
+      id = R.id.textHeroDescription;
+      TextView textHeroDescription = ViewBindings.findChildViewById(rootView, id);
+      if (textHeroDescription == null) {
         break missingId;
       }
 
-      return new FragmentDashboardBinding((ScrollView) rootView, dashboardHeader, gridStats,
-          binding_statCompleted, binding_statDue, binding_statOverdue, binding_statSessions,
-          textCoverageDescription, textCoverageNote);
+      id = R.id.textHeroLabel;
+      TextView textHeroLabel = ViewBindings.findChildViewById(rootView, id);
+      if (textHeroLabel == null) {
+        break missingId;
+      }
+
+      id = R.id.textHeroTitle;
+      TextView textHeroTitle = ViewBindings.findChildViewById(rootView, id);
+      if (textHeroTitle == null) {
+        break missingId;
+      }
+
+      id = R.id.textHeroValue;
+      TextView textHeroValue = ViewBindings.findChildViewById(rootView, id);
+      if (textHeroValue == null) {
+        break missingId;
+      }
+
+      id = R.id.textReminderSubtitle;
+      TextView textReminderSubtitle = ViewBindings.findChildViewById(rootView, id);
+      if (textReminderSubtitle == null) {
+        break missingId;
+      }
+
+      id = R.id.textReminderSummary;
+      TextView textReminderSummary = ViewBindings.findChildViewById(rootView, id);
+      if (textReminderSummary == null) {
+        break missingId;
+      }
+
+      id = R.id.textRemindersHeader;
+      TextView textRemindersHeader = ViewBindings.findChildViewById(rootView, id);
+      if (textRemindersHeader == null) {
+        break missingId;
+      }
+
+      return new FragmentDashboardBinding((NestedScrollView) rootView, btnFilterFacility,
+          btnFilterOutreach, btnLaunchSchedule, btnReviewReminders, btnViewRoster, cardHero,
+          cardReminders, dashboardHeader, filterToggle, gridStats, binding_statCompleted,
+          binding_statDue, binding_statOverdue, binding_statSessions, textFilterLabel,
+          textHeroDescription, textHeroLabel, textHeroTitle, textHeroValue, textReminderSubtitle,
+          textReminderSummary, textRemindersHeader);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

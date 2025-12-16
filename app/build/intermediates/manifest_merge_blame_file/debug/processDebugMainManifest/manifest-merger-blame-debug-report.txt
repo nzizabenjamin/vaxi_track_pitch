@@ -8,123 +8,279 @@
 8        android:minSdkVersion="24"
 9        android:targetSdkVersion="34" />
 10
-11    <permission
-11-->[androidx.core:core:1.13.1] C:\Users\cyuba\.gradle\caches\transforms-4\5a2c032f5455018d64120c338eb3e7a9\transformed\core-1.13.1\AndroidManifest.xml:22:5-24:47
-12        android:name="com.finalprojectgroupae.immunization.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-12-->[androidx.core:core:1.13.1] C:\Users\cyuba\.gradle\caches\transforms-4\5a2c032f5455018d64120c338eb3e7a9\transformed\core-1.13.1\AndroidManifest.xml:23:9-81
-13        android:protectionLevel="signature" />
-13-->[androidx.core:core:1.13.1] C:\Users\cyuba\.gradle\caches\transforms-4\5a2c032f5455018d64120c338eb3e7a9\transformed\core-1.13.1\AndroidManifest.xml:24:9-44
-14
-15    <uses-permission android:name="com.finalprojectgroupae.immunization.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
-15-->[androidx.core:core:1.13.1] C:\Users\cyuba\.gradle\caches\transforms-4\5a2c032f5455018d64120c338eb3e7a9\transformed\core-1.13.1\AndroidManifest.xml:26:5-97
-15-->[androidx.core:core:1.13.1] C:\Users\cyuba\.gradle\caches\transforms-4\5a2c032f5455018d64120c338eb3e7a9\transformed\core-1.13.1\AndroidManifest.xml:26:22-94
-16
-17    <application
-17-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:4:5-22:19
-18        android:allowBackup="true"
-18-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:5:9-35
-19        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
-19-->[androidx.core:core:1.13.1] C:\Users\cyuba\.gradle\caches\transforms-4\5a2c032f5455018d64120c338eb3e7a9\transformed\core-1.13.1\AndroidManifest.xml:28:18-86
-20        android:debuggable="true"
-21        android:extractNativeLibs="false"
-22        android:icon="@mipmap/ic_launcher"
-22-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:6:9-43
-23        android:label="@string/app_name"
-23-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:7:9-41
-24        android:roundIcon="@mipmap/ic_launcher_round"
-24-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:8:9-54
-25        android:supportsRtl="true"
-25-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:9:9-35
-26        android:testOnly="true"
-27        android:theme="@style/Theme.FinalProjectGroupAe" >
-27-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:10:9-57
-28        <activity
-28-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:11:9-21:20
-29            android:name="com.finalprojectgroupae.immunization.MainActivity"
-29-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:12:13-41
-30            android:exported="true"
-30-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:13:13-36
-31            android:label="@string/app_name"
-31-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:14:13-45
-32            android:theme="@style/Theme.FinalProjectGroupAe" >
-32-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:15:13-61
-33            <intent-filter>
-33-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:16:13-20:29
-34                <action android:name="android.intent.action.MAIN" />
-34-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:17:17-69
-34-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:17:25-66
-35
-36                <category android:name="android.intent.category.LAUNCHER" />
-36-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:19:17-77
-36-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:19:27-74
-37            </intent-filter>
-38        </activity>
-39
-40        <provider
-40-->[androidx.emoji2:emoji2:1.2.0] C:\Users\cyuba\.gradle\caches\transforms-4\5301bf276be2c59926be53b90b721cb6\transformed\emoji2-1.2.0\AndroidManifest.xml:24:9-32:20
-41            android:name="androidx.startup.InitializationProvider"
-41-->[androidx.emoji2:emoji2:1.2.0] C:\Users\cyuba\.gradle\caches\transforms-4\5301bf276be2c59926be53b90b721cb6\transformed\emoji2-1.2.0\AndroidManifest.xml:25:13-67
-42            android:authorities="com.finalprojectgroupae.immunization.androidx-startup"
-42-->[androidx.emoji2:emoji2:1.2.0] C:\Users\cyuba\.gradle\caches\transforms-4\5301bf276be2c59926be53b90b721cb6\transformed\emoji2-1.2.0\AndroidManifest.xml:26:13-68
-43            android:exported="false" >
-43-->[androidx.emoji2:emoji2:1.2.0] C:\Users\cyuba\.gradle\caches\transforms-4\5301bf276be2c59926be53b90b721cb6\transformed\emoji2-1.2.0\AndroidManifest.xml:27:13-37
-44            <meta-data
-44-->[androidx.emoji2:emoji2:1.2.0] C:\Users\cyuba\.gradle\caches\transforms-4\5301bf276be2c59926be53b90b721cb6\transformed\emoji2-1.2.0\AndroidManifest.xml:29:13-31:52
-45                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-45-->[androidx.emoji2:emoji2:1.2.0] C:\Users\cyuba\.gradle\caches\transforms-4\5301bf276be2c59926be53b90b721cb6\transformed\emoji2-1.2.0\AndroidManifest.xml:30:17-75
-46                android:value="androidx.startup" />
-46-->[androidx.emoji2:emoji2:1.2.0] C:\Users\cyuba\.gradle\caches\transforms-4\5301bf276be2c59926be53b90b721cb6\transformed\emoji2-1.2.0\AndroidManifest.xml:31:17-49
-47            <meta-data
-47-->[androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\cyuba\.gradle\caches\transforms-4\2981da6c2b25c6e59d320af895a02642\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:29:13-31:52
-48                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-48-->[androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\cyuba\.gradle\caches\transforms-4\2981da6c2b25c6e59d320af895a02642\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:30:17-78
-49                android:value="androidx.startup" />
-49-->[androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\cyuba\.gradle\caches\transforms-4\2981da6c2b25c6e59d320af895a02642\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:31:17-49
-50            <meta-data
-50-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:29:13-31:52
-51                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
-51-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:30:17-85
-52                android:value="androidx.startup" />
-52-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:31:17-49
-53        </provider>
-54
-55        <receiver
-55-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:34:9-52:20
-56            android:name="androidx.profileinstaller.ProfileInstallReceiver"
-56-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:35:13-76
-57            android:directBootAware="false"
-57-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:36:13-44
-58            android:enabled="true"
-58-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:37:13-35
-59            android:exported="true"
-59-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:38:13-36
-60            android:permission="android.permission.DUMP" >
-60-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:39:13-57
-61            <intent-filter>
-61-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:40:13-42:29
-62                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
-62-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:17-91
-62-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:25-88
-63            </intent-filter>
-64            <intent-filter>
-64-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:43:13-45:29
-65                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
-65-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:17-85
-65-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:25-82
-66            </intent-filter>
-67            <intent-filter>
-67-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:46:13-48:29
-68                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
-68-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:17-88
-68-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:25-85
-69            </intent-filter>
-70            <intent-filter>
-70-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:49:13-51:29
-71                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
-71-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:17-95
-71-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\transforms-4\b24d9882f96de25978e0fba5be672a0b\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:25-92
-72            </intent-filter>
-73        </receiver>
-74    </application>
-75
-76</manifest>
+11    <uses-permission android:name="android.permission.INTERNET" />
+11-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:4:5-67
+11-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:4:22-64
+12    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+12-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:5:5-79
+12-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:5:22-76
+13
+14    <permission
+14-->[androidx.core:core:1.13.1] C:\Users\cyuba\.gradle\caches\8.9\transforms\af5dc7c8ec29ff9cd569a873c14b0956\transformed\core-1.13.1\AndroidManifest.xml:22:5-24:47
+15        android:name="com.finalprojectgroupae.immunization.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+15-->[androidx.core:core:1.13.1] C:\Users\cyuba\.gradle\caches\8.9\transforms\af5dc7c8ec29ff9cd569a873c14b0956\transformed\core-1.13.1\AndroidManifest.xml:23:9-81
+16        android:protectionLevel="signature" />
+16-->[androidx.core:core:1.13.1] C:\Users\cyuba\.gradle\caches\8.9\transforms\af5dc7c8ec29ff9cd569a873c14b0956\transformed\core-1.13.1\AndroidManifest.xml:24:9-44
+17
+18    <uses-permission android:name="com.finalprojectgroupae.immunization.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+18-->[androidx.core:core:1.13.1] C:\Users\cyuba\.gradle\caches\8.9\transforms\af5dc7c8ec29ff9cd569a873c14b0956\transformed\core-1.13.1\AndroidManifest.xml:26:5-97
+18-->[androidx.core:core:1.13.1] C:\Users\cyuba\.gradle\caches\8.9\transforms\af5dc7c8ec29ff9cd569a873c14b0956\transformed\core-1.13.1\AndroidManifest.xml:26:22-94
+19
+20    <application
+20-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:7:5-89:19
+21        android:allowBackup="true"
+21-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:8:9-35
+22        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+22-->[androidx.core:core:1.13.1] C:\Users\cyuba\.gradle\caches\8.9\transforms\af5dc7c8ec29ff9cd569a873c14b0956\transformed\core-1.13.1\AndroidManifest.xml:28:18-86
+23        android:debuggable="true"
+24        android:extractNativeLibs="false"
+25        android:icon="@mipmap/ic_launcher"
+25-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:9:9-43
+26        android:label="@string/app_name"
+26-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:10:9-41
+27        android:roundIcon="@mipmap/ic_launcher_round"
+27-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:11:9-54
+28        android:supportsRtl="true"
+28-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:12:9-35
+29        android:theme="@style/Theme.FinalProjectGroupAe" >
+29-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:13:9-57
+30        <activity
+30-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:14:9-18:64
+31            android:name="com.finalprojectgroupae.immunization.SignUpActivity"
+31-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:15:13-43
+32            android:exported="false"
+32-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:16:13-37
+33            android:label="@string/signup_title"
+33-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:17:13-49
+34            android:theme="@style/Theme.FinalProjectGroupAe" />
+34-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:18:13-61
+35        <activity
+35-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:19:9-29:20
+36            android:name="com.finalprojectgroupae.immunization.LoginActivity"
+36-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:20:13-42
+37            android:exported="true"
+37-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:21:13-36
+38            android:label="@string/app_name"
+38-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:22:13-45
+39            android:theme="@style/Theme.FinalProjectGroupAe" >
+39-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:23:13-61
+40            <intent-filter>
+40-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:24:13-28:29
+41                <action android:name="android.intent.action.MAIN" />
+41-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:25:17-69
+41-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:25:25-66
+42
+43                <category android:name="android.intent.category.LAUNCHER" />
+43-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:27:17-77
+43-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:27:27-74
+44            </intent-filter>
+45        </activity>
+46        <activity
+46-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:30:9-34:64
+47            android:name="com.finalprojectgroupae.immunization.MainActivity"
+47-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:31:13-41
+48            android:exported="false"
+48-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:32:13-37
+49            android:label="@string/app_name"
+49-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:33:13-45
+50            android:theme="@style/Theme.FinalProjectGroupAe" />
+50-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:34:13-61
+51        <activity
+51-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:35:9-40:58
+52            android:name="com.finalprojectgroupae.immunization.SettingsActivity"
+52-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:36:13-45
+53            android:exported="false"
+53-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:37:13-37
+54            android:label="@string/settings_title"
+54-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:38:13-51
+55            android:parentActivityName="com.finalprojectgroupae.immunization.MainActivity"
+55-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:40:13-55
+56            android:theme="@style/Theme.FinalProjectGroupAe" />
+56-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:39:13-61
+57        <activity
+57-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:41:9-46:58
+58            android:name="com.finalprojectgroupae.immunization.RecordImmunizationActivity"
+58-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:42:13-55
+59            android:exported="false"
+59-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:43:13-37
+60            android:label="Record Immunization"
+60-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:44:13-48
+61            android:parentActivityName="com.finalprojectgroupae.immunization.MainActivity"
+61-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:46:13-55
+62            android:theme="@style/Theme.FinalProjectGroupAe" />
+62-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:45:13-61
+63        <activity
+63-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:47:9-52:58
+64            android:name="com.finalprojectgroupae.immunization.ViewImmunizationHistoryActivity"
+64-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:48:13-60
+65            android:exported="false"
+65-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:49:13-37
+66            android:label="Immunization History"
+66-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:50:13-49
+67            android:parentActivityName="com.finalprojectgroupae.immunization.MainActivity"
+67-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:52:13-55
+68            android:theme="@style/Theme.FinalProjectGroupAe" />
+68-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:51:13-61
+69        <activity
+69-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:53:9-58:58
+70            android:name="com.finalprojectgroupae.immunization.ManageAppointmentsActivity"
+70-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:54:13-55
+71            android:exported="false"
+71-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:55:13-37
+72            android:label="Manage Appointments"
+72-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:56:13-48
+73            android:parentActivityName="com.finalprojectgroupae.immunization.MainActivity"
+73-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:58:13-55
+74            android:theme="@style/Theme.FinalProjectGroupAe" />
+74-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:57:13-61
+75        <activity
+75-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:59:9-64:58
+76            android:name="com.finalprojectgroupae.immunization.SendCommunicationActivity"
+76-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:60:13-54
+77            android:exported="false"
+77-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:61:13-37
+78            android:label="Send Communication"
+78-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:62:13-47
+79            android:parentActivityName="com.finalprojectgroupae.immunization.MainActivity"
+79-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:64:13-55
+80            android:theme="@style/Theme.FinalProjectGroupAe" />
+80-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:63:13-61
+81        <activity
+81-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:65:9-70:58
+82            android:name="com.finalprojectgroupae.immunization.CarePlanActivity"
+82-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:66:13-45
+83            android:exported="false"
+83-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:67:13-37
+84            android:label="Care Plans"
+84-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:68:13-39
+85            android:parentActivityName="com.finalprojectgroupae.immunization.MainActivity"
+85-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:70:13-55
+86            android:theme="@style/Theme.FinalProjectGroupAe" />
+86-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:69:13-61
+87        <activity
+87-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:71:9-76:58
+88            android:name="com.finalprojectgroupae.immunization.ReportingActivity"
+88-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:72:13-46
+89            android:exported="false"
+89-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:73:13-37
+90            android:label="Coverage Reports"
+90-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:74:13-45
+91            android:parentActivityName="com.finalprojectgroupae.immunization.MainActivity"
+91-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:76:13-55
+92            android:theme="@style/Theme.FinalProjectGroupAe" />
+92-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:75:13-61
+93        <activity
+93-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:77:9-82:58
+94            android:name="com.finalprojectgroupae.immunization.RegisterChildActivity"
+94-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:78:13-50
+95            android:exported="false"
+95-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:79:13-37
+96            android:label="Register Child"
+96-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:80:13-43
+97            android:parentActivityName="com.finalprojectgroupae.immunization.MainActivity"
+97-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:82:13-55
+98            android:theme="@style/Theme.FinalProjectGroupAe" />
+98-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:81:13-61
+99        <activity
+99-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:83:9-88:59
+100            android:name="com.finalprojectgroupae.immunization.ForgotPasswordActivity"
+100-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:84:13-51
+101            android:exported="false"
+101-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:85:13-37
+102            android:label="Reset Password"
+102-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:86:13-43
+103            android:parentActivityName="com.finalprojectgroupae.immunization.LoginActivity"
+103-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:88:13-56
+104            android:theme="@style/Theme.FinalProjectGroupAe" />
+104-->C:\Users\cyuba\Desktop\project of mobile prog\app\src\main\AndroidManifest.xml:87:13-61
+105
+106        <provider
+106-->[androidx.emoji2:emoji2:1.2.0] C:\Users\cyuba\.gradle\caches\8.9\transforms\44d0e28aeefdf309f2848f2030a5d0ea\transformed\emoji2-1.2.0\AndroidManifest.xml:24:9-32:20
+107            android:name="androidx.startup.InitializationProvider"
+107-->[androidx.emoji2:emoji2:1.2.0] C:\Users\cyuba\.gradle\caches\8.9\transforms\44d0e28aeefdf309f2848f2030a5d0ea\transformed\emoji2-1.2.0\AndroidManifest.xml:25:13-67
+108            android:authorities="com.finalprojectgroupae.immunization.androidx-startup"
+108-->[androidx.emoji2:emoji2:1.2.0] C:\Users\cyuba\.gradle\caches\8.9\transforms\44d0e28aeefdf309f2848f2030a5d0ea\transformed\emoji2-1.2.0\AndroidManifest.xml:26:13-68
+109            android:exported="false" >
+109-->[androidx.emoji2:emoji2:1.2.0] C:\Users\cyuba\.gradle\caches\8.9\transforms\44d0e28aeefdf309f2848f2030a5d0ea\transformed\emoji2-1.2.0\AndroidManifest.xml:27:13-37
+110            <meta-data
+110-->[androidx.emoji2:emoji2:1.2.0] C:\Users\cyuba\.gradle\caches\8.9\transforms\44d0e28aeefdf309f2848f2030a5d0ea\transformed\emoji2-1.2.0\AndroidManifest.xml:29:13-31:52
+111                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+111-->[androidx.emoji2:emoji2:1.2.0] C:\Users\cyuba\.gradle\caches\8.9\transforms\44d0e28aeefdf309f2848f2030a5d0ea\transformed\emoji2-1.2.0\AndroidManifest.xml:30:17-75
+112                android:value="androidx.startup" />
+112-->[androidx.emoji2:emoji2:1.2.0] C:\Users\cyuba\.gradle\caches\8.9\transforms\44d0e28aeefdf309f2848f2030a5d0ea\transformed\emoji2-1.2.0\AndroidManifest.xml:31:17-49
+113            <meta-data
+113-->[androidx.lifecycle:lifecycle-process:2.7.0] C:\Users\cyuba\.gradle\caches\8.9\transforms\818dada74c60f5130e1760f2f996f57c\transformed\lifecycle-process-2.7.0\AndroidManifest.xml:29:13-31:52
+114                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+114-->[androidx.lifecycle:lifecycle-process:2.7.0] C:\Users\cyuba\.gradle\caches\8.9\transforms\818dada74c60f5130e1760f2f996f57c\transformed\lifecycle-process-2.7.0\AndroidManifest.xml:30:17-78
+115                android:value="androidx.startup" />
+115-->[androidx.lifecycle:lifecycle-process:2.7.0] C:\Users\cyuba\.gradle\caches\8.9\transforms\818dada74c60f5130e1760f2f996f57c\transformed\lifecycle-process-2.7.0\AndroidManifest.xml:31:17-49
+116            <meta-data
+116-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\8.9\transforms\ef575f096e09fb171188f5ed191d64d3\transformed\profileinstaller-1.3.0\AndroidManifest.xml:29:13-31:52
+117                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+117-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\8.9\transforms\ef575f096e09fb171188f5ed191d64d3\transformed\profileinstaller-1.3.0\AndroidManifest.xml:30:17-85
+118                android:value="androidx.startup" />
+118-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\8.9\transforms\ef575f096e09fb171188f5ed191d64d3\transformed\profileinstaller-1.3.0\AndroidManifest.xml:31:17-49
+119        </provider>
+120
+121        <uses-library
+121-->[androidx.window:window:1.0.0] C:\Users\cyuba\.gradle\caches\8.9\transforms\446eed6ed71a1afffab28616d6ef9eb2\transformed\window-1.0.0\AndroidManifest.xml:25:9-27:40
+122            android:name="androidx.window.extensions"
+122-->[androidx.window:window:1.0.0] C:\Users\cyuba\.gradle\caches\8.9\transforms\446eed6ed71a1afffab28616d6ef9eb2\transformed\window-1.0.0\AndroidManifest.xml:26:13-54
+123            android:required="false" />
+123-->[androidx.window:window:1.0.0] C:\Users\cyuba\.gradle\caches\8.9\transforms\446eed6ed71a1afffab28616d6ef9eb2\transformed\window-1.0.0\AndroidManifest.xml:27:13-37
+124        <uses-library
+124-->[androidx.window:window:1.0.0] C:\Users\cyuba\.gradle\caches\8.9\transforms\446eed6ed71a1afffab28616d6ef9eb2\transformed\window-1.0.0\AndroidManifest.xml:28:9-30:40
+125            android:name="androidx.window.sidecar"
+125-->[androidx.window:window:1.0.0] C:\Users\cyuba\.gradle\caches\8.9\transforms\446eed6ed71a1afffab28616d6ef9eb2\transformed\window-1.0.0\AndroidManifest.xml:29:13-51
+126            android:required="false" />
+126-->[androidx.window:window:1.0.0] C:\Users\cyuba\.gradle\caches\8.9\transforms\446eed6ed71a1afffab28616d6ef9eb2\transformed\window-1.0.0\AndroidManifest.xml:30:13-37
+127
+128        <service
+128-->[androidx.room:room-runtime:2.6.1] C:\Users\cyuba\.gradle\caches\8.9\transforms\d86092d1494b467c01fdb118a917ccce\transformed\room-runtime-2.6.1\AndroidManifest.xml:24:9-28:63
+129            android:name="androidx.room.MultiInstanceInvalidationService"
+129-->[androidx.room:room-runtime:2.6.1] C:\Users\cyuba\.gradle\caches\8.9\transforms\d86092d1494b467c01fdb118a917ccce\transformed\room-runtime-2.6.1\AndroidManifest.xml:25:13-74
+130            android:directBootAware="true"
+130-->[androidx.room:room-runtime:2.6.1] C:\Users\cyuba\.gradle\caches\8.9\transforms\d86092d1494b467c01fdb118a917ccce\transformed\room-runtime-2.6.1\AndroidManifest.xml:26:13-43
+131            android:exported="false" />
+131-->[androidx.room:room-runtime:2.6.1] C:\Users\cyuba\.gradle\caches\8.9\transforms\d86092d1494b467c01fdb118a917ccce\transformed\room-runtime-2.6.1\AndroidManifest.xml:27:13-37
+132
+133        <receiver
+133-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\8.9\transforms\ef575f096e09fb171188f5ed191d64d3\transformed\profileinstaller-1.3.0\AndroidManifest.xml:34:9-52:20
+134            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+134-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\8.9\transforms\ef575f096e09fb171188f5ed191d64d3\transformed\profileinstaller-1.3.0\AndroidManifest.xml:35:13-76
+135            android:directBootAware="false"
+135-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\8.9\transforms\ef575f096e09fb171188f5ed191d64d3\transformed\profileinstaller-1.3.0\AndroidManifest.xml:36:13-44
+136            android:enabled="true"
+136-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\8.9\transforms\ef575f096e09fb171188f5ed191d64d3\transformed\profileinstaller-1.3.0\AndroidManifest.xml:37:13-35
+137            android:exported="true"
+137-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\8.9\transforms\ef575f096e09fb171188f5ed191d64d3\transformed\profileinstaller-1.3.0\AndroidManifest.xml:38:13-36
+138            android:permission="android.permission.DUMP" >
+138-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\8.9\transforms\ef575f096e09fb171188f5ed191d64d3\transformed\profileinstaller-1.3.0\AndroidManifest.xml:39:13-57
+139            <intent-filter>
+139-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\8.9\transforms\ef575f096e09fb171188f5ed191d64d3\transformed\profileinstaller-1.3.0\AndroidManifest.xml:40:13-42:29
+140                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+140-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\8.9\transforms\ef575f096e09fb171188f5ed191d64d3\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:17-91
+140-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\8.9\transforms\ef575f096e09fb171188f5ed191d64d3\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:25-88
+141            </intent-filter>
+142            <intent-filter>
+142-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\8.9\transforms\ef575f096e09fb171188f5ed191d64d3\transformed\profileinstaller-1.3.0\AndroidManifest.xml:43:13-45:29
+143                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+143-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\8.9\transforms\ef575f096e09fb171188f5ed191d64d3\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:17-85
+143-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\8.9\transforms\ef575f096e09fb171188f5ed191d64d3\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:25-82
+144            </intent-filter>
+145            <intent-filter>
+145-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\8.9\transforms\ef575f096e09fb171188f5ed191d64d3\transformed\profileinstaller-1.3.0\AndroidManifest.xml:46:13-48:29
+146                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+146-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\8.9\transforms\ef575f096e09fb171188f5ed191d64d3\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:17-88
+146-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\8.9\transforms\ef575f096e09fb171188f5ed191d64d3\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:25-85
+147            </intent-filter>
+148            <intent-filter>
+148-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\8.9\transforms\ef575f096e09fb171188f5ed191d64d3\transformed\profileinstaller-1.3.0\AndroidManifest.xml:49:13-51:29
+149                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+149-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\8.9\transforms\ef575f096e09fb171188f5ed191d64d3\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:17-95
+149-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\cyuba\.gradle\caches\8.9\transforms\ef575f096e09fb171188f5ed191d64d3\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:25-92
+150            </intent-filter>
+151        </receiver>
+152    </application>
+153
+154</manifest>
