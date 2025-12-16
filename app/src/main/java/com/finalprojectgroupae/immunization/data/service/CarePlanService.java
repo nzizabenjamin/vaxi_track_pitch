@@ -7,13 +7,13 @@ import com.finalprojectgroupae.immunization.data.model.VaccineDose;
 import com.finalprojectgroupae.immunization.data.model.enums.DoseStatus;
 
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.UUID;
 
 /**
- * Service for managing care plans and generating scheduled doses
- * Implements the logic from the class diagram: On patient registration -> generateCarePlan()
+ * Service for generating care plans and scheduled doses
  */
 public class CarePlanService {
     private List<VaccineDose> vaccineDoseTemplates;
@@ -23,15 +23,27 @@ public class CarePlanService {
     }
 
     /**
-     * Generates a care plan for a patient based on their birth date
-     * Creates ScheduledDoses from VaccineDose templates
-     * 
-     * @param patient The patient to generate care plan for
-     * @param availableDoses List of available vaccine doses (templates)
-     * @return Generated CarePlan with scheduled doses
+     * Sets the vaccine dose templates to use for generating care plans
      */
-    public CarePlan generateCarePlan(Patient patient, List<VaccineDose> availableDoses) {
+    public void setVaccineDoseTemplates(List<VaccineDose> templates) {
+        this.vaccineDoseTemplates = templates != null ? templates : new ArrayList<>();
+    }
+
+    /**
+     * Generates a care plan for a patient based on their birth date
+     * Creates scheduled doses for all applicable vaccines
+     */
+    public CarePlan generateCarePlan(Patient patient, List<VaccineDose> vaccineDoses) {
         if (patient == null || patient.getDateOfBirth() == null) {
+            return null;
+        }
+
+        // Use provided vaccine doses or templates
+        List<VaccineDose> dosesToUse = vaccineDoses != null && !vaccineDoses.isEmpty() 
+            ? vaccineDoses 
+            : this.vaccineDoseTemplates;
+
+        if (dosesToUse.isEmpty()) {
             return null;
         }
 
@@ -39,35 +51,43 @@ public class CarePlanService {
         String carePlanId = UUID.randomUUID().toString();
         CarePlan carePlan = CarePlan.generateCarePlan(carePlanId, patient.getPatientId());
 
-        // Generate scheduled doses from templates
-        List<ScheduledDose> scheduledDoses = new ArrayList<>();
+        // Calculate patient's age in months
+        int ageInMonths = patient.getAgeInMonths();
         Date birthDate = patient.getDateOfBirth();
 
-        for (VaccineDose doseTemplate : availableDoses) {
-            // Calculate due date: birthDate + ageInMonths
-            Date scheduledDate = doseTemplate.calculateDueDate(birthDate);
-            
-            // Create scheduled dose
-            String scheduledDoseId = UUID.randomUUID().toString();
-            ScheduledDose scheduledDose = new ScheduledDose(
-                scheduledDoseId,
-                carePlanId,
-                doseTemplate.getDoseId(),
-                patient.getPatientId(),
-                scheduledDate,
-                DoseStatus.SCHEDULED
-            );
+        // Generate scheduled doses for applicable vaccines
+        List<ScheduledDose> scheduledDoses = new ArrayList<>();
+        for (VaccineDose vaccineDose : dosesToUse) {
+            // Only schedule doses that are applicable based on age
+            if (vaccineDose.getAgeInMonths() <= ageInMonths + 12) { // Schedule up to 12 months ahead
+                Date dueDate = vaccineDose.calculateDueDate(birthDate);
+                
+                // Only schedule if due date is in the future or recent past (within 1 month)
+                Date now = new Date();
+                Calendar cal = Calendar.getInstance();
+                cal.setTime(now);
+                cal.add(Calendar.MONTH, -1);
+                Date oneMonthAgo = cal.getTime();
 
-            // Update status based on current date
-            scheduledDose.updateStatus();
+                if (dueDate.after(oneMonthAgo) || dueDate.equals(oneMonthAgo)) {
+                    String scheduledDoseId = UUID.randomUUID().toString();
+                    ScheduledDose scheduledDose = new ScheduledDose(
+                        scheduledDoseId,
+                        carePlanId,
+                        vaccineDose.getDoseId(),
+                        patient.getPatientId(),
+                        dueDate,
+                        DoseStatus.SCHEDULED
+                    );
 
-            // Schedule reminders
-            scheduledDose.scheduleReminders(doseTemplate.getReminderDaysBefore());
-
-            scheduledDoses.add(scheduledDose);
+                    // Update status based on due date
+                    scheduledDose.updateStatus();
+                    scheduledDoses.add(scheduledDose);
+                }
+            }
         }
 
-        // Add all scheduled doses to care plan
+        // Add scheduled doses to care plan
         for (ScheduledDose dose : scheduledDoses) {
             carePlan.addScheduledDose(dose);
         }
@@ -76,73 +96,57 @@ public class CarePlanService {
     }
 
     /**
-     * Updates a care plan when patient information changes
+     * Updates a care plan with new scheduled doses if needed
      */
-    public CarePlan updateCarePlan(CarePlan carePlan, Patient updatedPatient, List<VaccineDose> availableDoses) {
-        if (carePlan == null || updatedPatient == null) {
-            return carePlan;
+    public void updateCarePlan(CarePlan carePlan, Patient patient, List<VaccineDose> vaccineDoses) {
+        if (carePlan == null || patient == null) {
+            return;
         }
 
-        // Regenerate scheduled doses with new birth date
-        Date birthDate = updatedPatient.getDateOfBirth();
-        List<ScheduledDose> newScheduledDoses = new ArrayList<>();
+        // Check if any new doses need to be added
+        List<VaccineDose> dosesToUse = vaccineDoses != null && !vaccineDoses.isEmpty() 
+            ? vaccineDoses 
+            : this.vaccineDoseTemplates;
 
-        for (VaccineDose doseTemplate : availableDoses) {
-            Date scheduledDate = doseTemplate.calculateDueDate(birthDate);
-            
-            String scheduledDoseId = UUID.randomUUID().toString();
-            ScheduledDose scheduledDose = new ScheduledDose(
-                scheduledDoseId,
-                carePlan.getCarePlanId(),
-                doseTemplate.getDoseId(),
-                updatedPatient.getPatientId(),
-                scheduledDate,
-                DoseStatus.SCHEDULED
-            );
+        int ageInMonths = patient.getAgeInMonths();
+        Date birthDate = patient.getDateOfBirth();
 
-            scheduledDose.updateStatus();
-            scheduledDose.scheduleReminders(doseTemplate.getReminderDaysBefore());
-            newScheduledDoses.add(scheduledDose);
+        for (VaccineDose vaccineDose : dosesToUse) {
+            // Check if this dose is already scheduled
+            boolean alreadyScheduled = false;
+            for (ScheduledDose scheduledDose : carePlan.getScheduledDoses()) {
+                if (scheduledDose.getDoseId().equals(vaccineDose.getDoseId())) {
+                    alreadyScheduled = true;
+                    break;
+                }
+            }
+
+            // Schedule if not already scheduled and applicable
+            if (!alreadyScheduled && vaccineDose.getAgeInMonths() <= ageInMonths + 12) {
+                Date dueDate = vaccineDose.calculateDueDate(birthDate);
+                Date now = new Date();
+                Calendar cal = Calendar.getInstance();
+                cal.setTime(now);
+                cal.add(Calendar.MONTH, -1);
+                Date oneMonthAgo = cal.getTime();
+
+                if (dueDate.after(oneMonthAgo) || dueDate.equals(oneMonthAgo)) {
+                    String scheduledDoseId = UUID.randomUUID().toString();
+                    ScheduledDose scheduledDose = new ScheduledDose(
+                        scheduledDoseId,
+                        carePlan.getCarePlanId(),
+                        vaccineDose.getDoseId(),
+                        patient.getPatientId(),
+                        dueDate,
+                        DoseStatus.SCHEDULED
+                    );
+                    scheduledDose.updateStatus();
+                    carePlan.addScheduledDose(scheduledDose);
+                }
+            }
         }
 
-        // Replace scheduled doses
-        carePlan.setScheduledDoses(newScheduledDoses);
         carePlan.updateCarePlan();
-
-        return carePlan;
-    }
-
-    /**
-     * Gets all scheduled doses for a care plan
-     */
-    public List<ScheduledDose> getScheduledDoses(CarePlan carePlan) {
-        if (carePlan == null) {
-            return new ArrayList<>();
-        }
-        return carePlan.getScheduledDoses();
-    }
-
-    /**
-     * Marks a care plan as completed
-     */
-    public void markCarePlanCompleted(CarePlan carePlan) {
-        if (carePlan != null) {
-            carePlan.markCompleted();
-        }
-    }
-
-    /**
-     * Sets the vaccine dose templates
-     */
-    public void setVaccineDoseTemplates(List<VaccineDose> templates) {
-        this.vaccineDoseTemplates = templates;
-    }
-
-    /**
-     * Gets the vaccine dose templates
-     */
-    public List<VaccineDose> getVaccineDoseTemplates() {
-        return vaccineDoseTemplates;
     }
 }
 

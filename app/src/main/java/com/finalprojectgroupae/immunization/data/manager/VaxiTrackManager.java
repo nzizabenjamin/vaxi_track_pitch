@@ -191,12 +191,11 @@ public class VaxiTrackManager {
             if (vaccineDose != null) {
                 // Schedule notifications - recipient is the guardian
                 List<Notification> notifications = notificationService.scheduleNotificationsForDose(
-                    scheduledDose, vaccineDose, patient
+                    scheduledDose, vaccineDose, patient, guardian
                 );
 
-                // Update notifications to use guardian ID as recipient
+                // Save notifications
                 for (Notification notification : notifications) {
-                    notification.setRecipientId(guardian.getGuardianId());
                     repository.addNotification(notification);
                     fhirService.logCommunication(
                         guardian.getGuardianId(),
