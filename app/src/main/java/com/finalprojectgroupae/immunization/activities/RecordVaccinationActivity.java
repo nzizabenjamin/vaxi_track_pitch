@@ -10,7 +10,6 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.lifecycle.Observer;
 
 import com.finalprojectgroupae.immunization.R;
 import com.finalprojectgroupae.immunization.data.AuthManager;
@@ -44,7 +43,6 @@ public class RecordVaccinationActivity extends AppCompatActivity {
     private List<ScheduledDoseEntity> scheduledDoses;
     private PatientEntity selectedPatient;
     private ScheduledDoseEntity selectedScheduledDose;
-    private VaccineDoseEntity selectedVaccineDose;
     private Date selectedAdministeredDate;
 
     @Override
@@ -145,6 +143,7 @@ public class RecordVaccinationActivity extends AppCompatActivity {
                     loadScheduledDoses(selectedPatient.getPatientId());
                 } else {
                     selectedPatient = null;
+                    selectedScheduledDose = null;
                     scheduledDoses = new ArrayList<>();
                     updateScheduledDoseSpinner();
                 }
@@ -153,6 +152,23 @@ public class RecordVaccinationActivity extends AppCompatActivity {
             @Override
             public void onNothingSelected(android.widget.AdapterView<?> parent) {
                 selectedPatient = null;
+                selectedScheduledDose = null;
+            }
+        });
+
+        binding.spinnerScheduledDose.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(android.widget.AdapterView<?> parent, android.view.View view, int position, long id) {
+                if (position > 0 && scheduledDoses != null && position <= scheduledDoses.size()) {
+                    selectedScheduledDose = scheduledDoses.get(position - 1);
+                } else {
+                    selectedScheduledDose = null;
+                }
+            }
+
+            @Override
+            public void onNothingSelected(android.widget.AdapterView<?> parent) {
+                selectedScheduledDose = null;
             }
         });
     }
@@ -174,23 +190,35 @@ public class RecordVaccinationActivity extends AppCompatActivity {
 
     private void updateScheduledDoseSpinner() {
         List<String> doseDescriptions = new ArrayList<>();
-        doseDescriptions.add("Select Scheduled Dose (Optional)");
+        doseDescriptions.add("Select Scheduled Dose");
 
-        for (ScheduledDoseEntity dose : scheduledDoses) {
-            // Get vaccine dose info
-            vaccineDoseRepository.getDoseById(dose.getDoseId(), vaccineDose -> {
-                if (vaccineDose != null) {
-                    String description = vaccineDose.getVaccineDefId() + " - Dose " + vaccineDose.getDoseNumber() +
-                            " (Due: " + DateUtils.formatForDisplay(dose.getScheduledDate()) + ")";
-                    doseDescriptions.add(description);
-                }
-            });
+        if (scheduledDoses != null && !scheduledDoses.isEmpty()) {
+            for (ScheduledDoseEntity dose : scheduledDoses) {
+                // Get vaccine dose info synchronously from database
+                new Thread(() -> {
+                    VaccineDoseEntity vaccineDose = vaccineDoseRepository.getDoseByIdSync(dose.getDoseId());
+                    if (vaccineDose != null) {
+                        String description = vaccineDose.getVaccineDefId() + " - Dose " + vaccineDose.getDoseNumber() +
+                                " (Due: " + DateUtils.formatForDisplay(dose.getScheduledDate()) + ")";
+                        runOnUiThread(() -> {
+                            doseDescriptions.add(description);
+                            if (doseDescriptions.size() - 1 == scheduledDoses.size()) {
+                                setSpinnerAdapter(doseDescriptions);
+                            }
+                        });
+                    }
+                }).start();
+            }
+        } else {
+            setSpinnerAdapter(doseDescriptions);
         }
+    }
 
+    private void setSpinnerAdapter(List<String> items) {
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
                 this,
                 android.R.layout.simple_spinner_item,
-                doseDescriptions
+                items
         );
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         binding.spinnerScheduledDose.setAdapter(adapter);
@@ -205,63 +233,59 @@ public class RecordVaccinationActivity extends AppCompatActivity {
             return;
         }
 
-        // Create immunization entity
-        ImmunizationEntity immunization = new ImmunizationEntity();
-        immunization.setImmunizationId(IdGenerator.generateImmunizationId());
-        immunization.setPatientId(selectedPatient.getPatientId());
+        // Show loading state
+        binding.btnRecord.setEnabled(false);
+        binding.btnRecord.setText("Recording...");
 
-        if (selectedScheduledDose != null) {
-            immunization.setScheduledDoseId(selectedScheduledDose.getScheduledDoseId());
-        }
+        // Get vaccine dose info in background thread
+        new Thread(() -> {
+            VaccineDoseEntity vaccineDose = vaccineDoseRepository.getDoseByIdSync(selectedScheduledDose.getDoseId());
 
-        // Get vaccine info from selected scheduled dose or manual entry
-        if (selectedScheduledDose != null && selectedVaccineDose != null) {
-            // Get vaccine definition to get the vaccine code
-            // We'll fetch this in the callback when we get the vaccine dose
-            vaccineDoseRepository.getDoseById(selectedScheduledDose.getDoseId(), dose -> {
-                if (dose == null) {
-                    runOnUiThread(() -> {
-                        Toast.makeText(this, "Vaccine dose not found", Toast.LENGTH_SHORT).show();
-                    });
-                    return;
-                }
-                
-                // Get vaccine definition
-                com.finalprojectgroupae.immunization.data.local.AppDatabase database = 
-                        com.finalprojectgroupae.immunization.data.local.AppDatabase.getInstance(getApplication());
-                com.finalprojectgroupae.immunization.data.local.entities.VaccineDefinitionEntity vaccineDef = 
-                        database.vaccineDefinitionDao().getVaccineById(dose.getVaccineDefId());
-                
-                if (vaccineDef != null) {
-                    immunization.setVaccineCode(vaccineDef.getVaccineCode());
-                    immunization.setVaccineName(vaccineDef.getVaccineName());
-                } else {
-                    immunization.setVaccineCode(dose.getVaccineDefId());
-                    immunization.setVaccineName(dose.getVaccineDefId());
-                }
-                
-                // Set other fields
-                immunization.setAdministeredDate(selectedAdministeredDate);
-                immunization.setLotNumber(binding.inputLotNumber.getText().toString().trim());
-                immunization.setRoute(binding.inputRoute.getText().toString().trim());
-                immunization.setSite(binding.inputSite.getText().toString().trim());
-                immunization.setAdministeredBy(authManager.getActiveRole());
-                immunization.setStatus("completed");
-                immunization.setSynced(false);
-
-                // Record immunization
+            if (vaccineDose == null) {
                 runOnUiThread(() -> {
-                    immunizationService.recordImmunization(immunization, immunizationId -> {
-                        Toast.makeText(this, "Vaccination recorded successfully!", Toast.LENGTH_SHORT).show();
-                        finish();
-                    });
+                    Toast.makeText(this, "Vaccine dose not found", Toast.LENGTH_SHORT).show();
+                    binding.btnRecord.setEnabled(true);
+                    binding.btnRecord.setText("Record Vaccination");
+                });
+                return;
+            }
+
+            // Get vaccine definition
+            com.finalprojectgroupae.immunization.data.local.AppDatabase database =
+                    com.finalprojectgroupae.immunization.data.local.AppDatabase.getInstance(getApplication());
+            com.finalprojectgroupae.immunization.data.local.entities.VaccineDefinitionEntity vaccineDef =
+                    database.vaccineDefinitionDao().getVaccineById(vaccineDose.getVaccineDefId());
+
+            // Create immunization entity
+            ImmunizationEntity immunization = new ImmunizationEntity();
+            immunization.setImmunizationId(IdGenerator.generateImmunizationId());
+            immunization.setPatientId(selectedPatient.getPatientId());
+            immunization.setScheduledDoseId(selectedScheduledDose.getScheduledDoseId());
+
+            if (vaccineDef != null) {
+                immunization.setVaccineCode(vaccineDef.getVaccineCode());
+                immunization.setVaccineName(vaccineDef.getVaccineName());
+            } else {
+                immunization.setVaccineCode(vaccineDose.getVaccineDefId());
+                immunization.setVaccineName(vaccineDose.getVaccineDefId());
+            }
+
+            immunization.setAdministeredDate(selectedAdministeredDate);
+            immunization.setLotNumber(binding.inputLotNumber.getText().toString().trim());
+            immunization.setRoute(binding.inputRoute.getText().toString().trim());
+            immunization.setSite(binding.inputSite.getText().toString().trim());
+            immunization.setAdministeredBy(authManager.getActiveRole());
+            immunization.setStatus("completed");
+            immunization.setSynced(false);
+
+            // Record immunization on UI thread
+            runOnUiThread(() -> {
+                immunizationService.recordImmunization(immunization, immunizationId -> {
+                    Toast.makeText(this, "Vaccination recorded successfully!", Toast.LENGTH_SHORT).show();
+                    finish();
                 });
             });
-        } else {
-            // Manual entry - would need vaccine selection
-            Toast.makeText(this, "Please select a scheduled dose or enter vaccine manually", Toast.LENGTH_SHORT).show();
-            return;
-        }
+        }).start();
     }
 
     private boolean validateInputs() {
@@ -289,15 +313,10 @@ public class RecordVaccinationActivity extends AppCompatActivity {
             binding.layoutLotNumber.setError(null);
         }
 
-        // Scheduled dose or manual vaccine entry
+        // Scheduled dose
         if (selectedScheduledDose == null) {
             Toast.makeText(this, "Please select a scheduled dose", Toast.LENGTH_SHORT).show();
             isValid = false;
-        } else {
-            // Load vaccine dose info
-            vaccineDoseRepository.getDoseById(selectedScheduledDose.getDoseId(), dose -> {
-                selectedVaccineDose = dose;
-            });
         }
 
         return isValid;
@@ -318,4 +337,3 @@ public class RecordVaccinationActivity extends AppCompatActivity {
         binding = null;
     }
 }
-

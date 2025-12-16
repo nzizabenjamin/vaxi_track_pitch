@@ -54,6 +54,11 @@ public class ScheduledDoseRepository {
         return scheduledDoseDao.getDueDoses();
     }
 
+    // Get doses by status
+    public LiveData<List<ScheduledDoseEntity>> getDosesByStatus(String status) {
+        return scheduledDoseDao.getDosesByStatus(status);
+    }
+
     // Get overdue doses
     public void getOverdueDoses(OnScheduledDosesLoadedCallback callback) {
         executorService.execute(() -> {

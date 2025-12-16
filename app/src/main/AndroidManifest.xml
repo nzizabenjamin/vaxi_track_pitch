@@ -118,6 +118,20 @@
                 android:value=".activities.MainActivity" />
         </activity>
 
+        <!-- Admin Manage CHW Activity -->
+        <activity
+            android:name=".activities.AdminManageCHWActivity"
+            android:exported="false"
+            android:label="Create CHW Account"
+            android:theme="@style/Theme.FinalProjectGroupAe"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"
+            android:parentActivityName=".activities.MainActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".activities.MainActivity" />
+        </activity>
+
         <!-- ============================================ -->
         <!-- SERVICES -->
         <!-- ============================================ -->

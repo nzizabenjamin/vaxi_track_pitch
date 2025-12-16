@@ -81,8 +81,20 @@ public class PatientRepository {
         return patientDao.getActivePatientCount();
     }
 
-    // Callback interface
+    // Get patient by ID synchronously (for background threads)
+    public void getPatientByIdSync(String patientId, OnPatientLoadedCallback callback) {
+        executorService.execute(() -> {
+            PatientEntity patient = patientDao.getPatientById(patientId);
+            callback.onPatientLoaded(patient);
+        });
+    }
+
+    // Callback interfaces
     public interface OnPatientsLoadedCallback {
         void onPatientsLoaded(List<PatientEntity> patients);
+    }
+
+    public interface OnPatientLoadedCallback {
+        void onPatientLoaded(PatientEntity patient);
     }
 }

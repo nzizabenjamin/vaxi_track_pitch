@@ -17,6 +17,9 @@ import java.util.Set;
 public class AuthManager {
 
     public static final String ROLE_ADMIN = "admin";
+    public static final String ROLE_CHW = "chw";
+    public static final String ROLE_PARENT = "parent";
+    // Keep ROLE_USER for backward compatibility (maps to CHW)
     public static final String ROLE_USER = "user";
 
     private static final String PREFS_NAME = "immunization_auth_prefs";
@@ -29,16 +32,16 @@ public class AuthManager {
 
     private static final UserSeed[] DEFAULT_USERS = new UserSeed[]{
             new UserSeed("Program Admin", "admin", "admin123", ROLE_ADMIN),
-            new UserSeed("Ruth Gwiza", "ruth.gwiza", "26082", ROLE_USER),
-            new UserSeed("Nziza Benjamin", "nzizabenjamin", "26240", ROLE_USER),
-            new UserSeed("Cyubahiro Eddy Prince", "cyubahiroeddyprince", "24881", ROLE_USER),
-            new UserSeed("Baraka Johnson Bright", "barakajohnsonbright", "25583", ROLE_USER),
-            new UserSeed("Tonkuba Decon", "tonkubadecon", "25713", ROLE_USER),
-            new UserSeed("Manira Theoneste", "maniratheoneste728", "26078", ROLE_USER),
-            new UserSeed("Kidda Vinah", "kiddavinah", "25231", ROLE_USER),
-            new UserSeed("Munezero Eugene", "munezeroeugene", "26506", ROLE_USER),
-            new UserSeed("Serge Dukuziyaremye", "sergedukuziyaremye", "26084", ROLE_USER),
-            new UserSeed("Ineza 74", "ineza74", "25948", ROLE_USER)
+            new UserSeed("Ruth Gwiza", "ruth.gwiza", "26082", ROLE_CHW),
+            new UserSeed("Nziza Benjamin", "nzizabenjamin", "26240", ROLE_CHW),
+            new UserSeed("Cyubahiro Eddy Prince", "cyubahiroeddyprince", "24881", ROLE_CHW),
+            new UserSeed("Baraka Johnson Bright", "barakajohnsonbright", "25583", ROLE_CHW),
+            new UserSeed("Tonkuba Decon", "tonkubadecon", "25713", ROLE_CHW),
+            new UserSeed("Manira Theoneste", "maniratheoneste728", "26078", ROLE_CHW),
+            new UserSeed("Kidda Vinah", "kiddavinah", "25231", ROLE_CHW),
+            new UserSeed("Munezero Eugene", "munezeroeugene", "26506", ROLE_CHW),
+            new UserSeed("Serge Dukuziyaremye", "sergedukuziyaremye", "26084", ROLE_CHW),
+            new UserSeed("Ineza 74", "ineza74", "25948", ROLE_CHW)
     };
 
     public AuthManager(@NonNull Context context) {
@@ -68,20 +71,31 @@ public class AuthManager {
 
         String normalizedUsername = normalizeIdentifier(username);
         String normalizedRole = normalizeRole(role);
+        
+        // Map ROLE_USER to ROLE_CHW for backward compatibility
+        if (ROLE_USER.equals(normalizedRole)) {
+            normalizedRole = ROLE_CHW;
+        }
 
         for (String entry : getUsers()) {
             UserRecord record = UserRecord.parse(entry);
             if (record == null) {
                 continue;
             }
+            String recordRole = record.role;
+            // Map ROLE_USER to ROLE_CHW for backward compatibility
+            if (ROLE_USER.equals(recordRole)) {
+                recordRole = ROLE_CHW;
+            }
+            
             if (record.username.equals(normalizedUsername)
                     && record.password.equals(password)
-                    && record.role.equals(normalizedRole)) {
+                    && recordRole.equals(normalizedRole)) {
 
                 prefs.edit()
                         .putString(KEY_ACTIVE_USERNAME, record.username)
                         .putString(KEY_ACTIVE_NAME, record.name)
-                        .putString(KEY_ACTIVE_ROLE, record.role)
+                        .putString(KEY_ACTIVE_ROLE, recordRole)
                         .apply();
                 return true;
             }
@@ -103,7 +117,57 @@ public class AuthManager {
 
     @Nullable
     public String getActiveRole() {
-        return prefs.getString(KEY_ACTIVE_ROLE, null);
+        String role = prefs.getString(KEY_ACTIVE_ROLE, null);
+        // Map ROLE_USER to ROLE_CHW for backward compatibility
+        if (ROLE_USER.equals(role)) {
+            return ROLE_CHW;
+        }
+        return role;
+    }
+    
+    @Nullable
+    public String getActiveUsername() {
+        return prefs.getString(KEY_ACTIVE_USERNAME, null);
+    }
+    
+    @Nullable
+    public String getActiveName() {
+        return prefs.getString(KEY_ACTIVE_NAME, null);
+    }
+    
+    /**
+     * Create a parent account automatically when a child is registered.
+     * The username will be the guardian's phone number.
+     */
+    public boolean createParentAccount(@NonNull String guardianName,
+                                      @NonNull String guardianPhone) {
+        // Use phone number as username, generate a default password
+        String username = normalizeIdentifier(guardianPhone);
+        String password = generateDefaultPassword(guardianPhone);
+        
+        // Check if parent account already exists
+        for (String entry : getUsers()) {
+            UserRecord record = UserRecord.parse(entry);
+            if (record != null && record.username.equals(username) && ROLE_PARENT.equals(record.role)) {
+                // Account already exists, return true
+                return true;
+            }
+        }
+        
+        return signUpInternal(guardianName, username, password, ROLE_PARENT, false);
+    }
+    
+    /**
+     * Generate a default password for parent accounts based on phone number.
+     * In production, this should be more secure or use SMS verification.
+     */
+    private String generateDefaultPassword(String phoneNumber) {
+        // Simple default password: last 6 digits of phone number
+        String digits = phoneNumber.replaceAll("[^0-9]", "");
+        if (digits.length() >= 6) {
+            return digits.substring(digits.length() - 6);
+        }
+        return "123456"; // Fallback
     }
 
     private boolean signUpInternal(@NonNull String name,
@@ -114,8 +178,16 @@ public class AuthManager {
 
         String normalizedUsername = normalizeIdentifier(username);
         String normalizedRole = normalizeRole(role);
+        
+        // Map ROLE_USER to ROLE_CHW for backward compatibility
+        if (ROLE_USER.equals(normalizedRole)) {
+            normalizedRole = ROLE_CHW;
+        }
+        
+        // Validate role - only Admin, CHW, and Parent are allowed
         if (!TextUtils.equals(normalizedRole, ROLE_ADMIN)
-                && !TextUtils.equals(normalizedRole, ROLE_USER)) {
+                && !TextUtils.equals(normalizedRole, ROLE_CHW)
+                && !TextUtils.equals(normalizedRole, ROLE_PARENT)) {
             return false;
         }
 

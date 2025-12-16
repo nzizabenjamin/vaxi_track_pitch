@@ -10,20 +10,20 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
 
-import com.finalprojectgroupae.immunization.activities.MainActivity;
 import com.finalprojectgroupae.immunization.R;
-import com.finalprojectgroupae.immunization.data.DemoDataProvider;
+import com.finalprojectgroupae.immunization.activities.MainActivity;
 import com.finalprojectgroupae.immunization.data.model.DashboardStat;
 import com.finalprojectgroupae.immunization.databinding.FragmentDashboardBinding;
-
-import java.util.List;
+import com.finalprojectgroupae.immunization.ui.viewmodel.DashboardViewModel;
 
 public class DashboardFragment extends Fragment {
 
     public static final String TAG = "DashboardFragment";
 
     private FragmentDashboardBinding binding;
+    private DashboardViewModel viewModel;
 
     @Nullable
     @Override
@@ -35,23 +35,58 @@ public class DashboardFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        
+        viewModel = new ViewModelProvider(this).get(DashboardViewModel.class);
+        
         setupActions();
         binding.filterToggle.check(binding.btnFilterOutreach.getId());
-        bindStats();
+        observeData();
+        viewModel.refreshStatistics();
+    }
+
+    private void observeData() {
+        // Observe patient count
+        viewModel.getPatientCount().observe(getViewLifecycleOwner(), count -> {
+            if (count != null && count > 0) {
+                binding.textHeroValue.setText(String.valueOf(count));
+                binding.textHeroLabel.setText("Children Registered");
+            }
+        });
+
+        // Observe due count
+        viewModel.getDueCount().observe(getViewLifecycleOwner(), count -> {
+            if (count != null) {
+                binding.statDue.textStatValue.setText(String.valueOf(count));
+                binding.statDue.textStatLabel.setText("Due Today");
+            }
+        });
+
+        // Observe overdue count
+        viewModel.getOverdueCount().observe(getViewLifecycleOwner(), count -> {
+            if (count != null) {
+                binding.statOverdue.textStatValue.setText(String.valueOf(count));
+                binding.statOverdue.textStatLabel.setText("Overdue");
+                if (count > 0) {
+                    binding.statOverdue.textStatValue.setTextColor(
+                            ContextCompat.getColor(requireContext(), android.R.color.holo_red_dark));
+                }
+            }
+        });
+
+        // Observe completed count
+        viewModel.getCompletedCount().observe(getViewLifecycleOwner(), count -> {
+            if (count != null) {
+                binding.statCompleted.textStatValue.setText(String.valueOf(count));
+                binding.statCompleted.textStatLabel.setText("Completed");
+            }
+        });
+        
+        // Due count is already observed above via getDueCount()
+        // No need to observe dueDoses separately
     }
 
     private void bindStats() {
-        List<DashboardStat> stats = DemoDataProvider.getDashboardStats();
-        if (stats.isEmpty()) {
-            return;
-        }
-        bindHero(stats.get(0));
-        if (stats.size() >= 4) {
-            bindSingleStat(binding.statDue, stats.get(0));
-            bindSingleStat(binding.statOverdue, stats.get(1));
-            bindSingleStat(binding.statCompleted, stats.get(2));
-            bindSingleStat(binding.statSessions, stats.get(3));
-        }
+        // This method is no longer needed - using observeData instead
     }
 
     private void bindSingleStat(com.finalprojectgroupae.immunization.databinding.ItemDashboardStatBinding statBinding,

@@ -60,6 +60,7 @@ public class NotificationRepository {
         return notificationDao.getNotificationsByStatus(status);
     }
 
+
     // Get by scheduled dose
     public void getNotificationsByScheduledDose(String scheduledDoseId, OnNotificationsLoadedCallback callback) {
         executorService.execute(() -> {

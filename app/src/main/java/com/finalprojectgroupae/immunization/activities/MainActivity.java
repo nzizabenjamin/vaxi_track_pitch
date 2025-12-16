@@ -75,6 +75,33 @@ public class MainActivity extends AppCompatActivity {
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu_main, menu);
+        
+        // Show/hide menu items based on user role
+        String role = authManager.getActiveRole();
+        MenuItem manageCHWItem = menu.findItem(R.id.action_manage_chw);
+        MenuItem registerPatientItem = menu.findItem(R.id.action_register_patient);
+        MenuItem recordVaccinationItem = menu.findItem(R.id.action_record_vaccination);
+        MenuItem populateDataItem = menu.findItem(R.id.action_populate_sample_data);
+        
+        // Only Admin can manage CHW accounts
+        if (manageCHWItem != null) {
+            manageCHWItem.setVisible(AuthManager.ROLE_ADMIN.equals(role));
+        }
+        
+        // Only Admin and CHW can register patients and record vaccinations
+        if (registerPatientItem != null) {
+            registerPatientItem.setVisible(AuthManager.ROLE_ADMIN.equals(role) || AuthManager.ROLE_CHW.equals(role));
+        }
+        
+        if (recordVaccinationItem != null) {
+            recordVaccinationItem.setVisible(AuthManager.ROLE_ADMIN.equals(role) || AuthManager.ROLE_CHW.equals(role));
+        }
+        
+        // Only Admin can populate sample data
+        if (populateDataItem != null) {
+            populateDataItem.setVisible(AuthManager.ROLE_ADMIN.equals(role));
+        }
+        
         return true;
     }
 
@@ -85,29 +112,52 @@ public class MainActivity extends AppCompatActivity {
             navigateToLogin();
             return true;
         } else if (item.getItemId() == R.id.action_populate_sample_data) {
-            new SampleDataPopulator(getApplication()).populateSampleData();
-            Toast.makeText(this, "Populating sample data...", Toast.LENGTH_SHORT).show();
+            // Use enhanced demo setup helper
+            com.finalprojectgroupae.immunization.utils.DemoSetupHelper demoHelper = 
+                    new com.finalprojectgroupae.immunization.utils.DemoSetupHelper(getApplication());
+            
+            Toast.makeText(this, "Loading demo data...", Toast.LENGTH_SHORT).show();
+            
+            demoHelper.setupCompleteDemo((success, message) -> {
+                runOnUiThread(() -> {
+                    if (success) {
+                        Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+                    } else {
+                        Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+                    }
+                });
+            });
             return true;
         } else if (item.getItemId() == R.id.action_register_patient) {
-            // Check if user is CHW or Admin
-            String role = authManager.getActiveRole();
-            if (AuthManager.ROLE_ADMIN.equals(role) || AuthManager.ROLE_USER.equals(role)) {
-                Intent intent = new Intent(this, PatientRegistrationActivity.class);
-                startActivity(intent);
-            } else {
-                Toast.makeText(this, "Only CHWs and Admins can register patients", Toast.LENGTH_SHORT).show();
-            }
+        // Check if user is CHW or Admin
+        String role = authManager.getActiveRole();
+        if (AuthManager.ROLE_ADMIN.equals(role) || AuthManager.ROLE_CHW.equals(role)) {
+            Intent intent = new Intent(this, PatientRegistrationActivity.class);
+            startActivity(intent);
+        } else {
+            Toast.makeText(this, "Only CHWs and Admins can register patients", Toast.LENGTH_SHORT).show();
+        }
             return true;
         } else if (item.getItemId() == R.id.action_record_vaccination) {
-            // Check if user is CHW or Admin
-            String role = authManager.getActiveRole();
-            if (AuthManager.ROLE_ADMIN.equals(role) || AuthManager.ROLE_USER.equals(role)) {
-                Intent intent = new Intent(this, RecordVaccinationActivity.class);
-                startActivity(intent);
-            } else {
-                Toast.makeText(this, "Only CHWs and Admins can record vaccinations", Toast.LENGTH_SHORT).show();
-            }
-            return true;
+        // Check if user is CHW or Admin
+        String role = authManager.getActiveRole();
+        if (AuthManager.ROLE_ADMIN.equals(role) || AuthManager.ROLE_CHW.equals(role)) {
+            Intent intent = new Intent(this, RecordVaccinationActivity.class);
+            startActivity(intent);
+        } else {
+            Toast.makeText(this, "Only CHWs and Admins can record vaccinations", Toast.LENGTH_SHORT).show();
+        }
+        return true;
+    } else if (item.getItemId() == R.id.action_manage_chw) {
+        // Only Admin can manage CHW accounts
+        String role = authManager.getActiveRole();
+        if (AuthManager.ROLE_ADMIN.equals(role)) {
+            Intent intent = new Intent(this, AdminManageCHWActivity.class);
+            startActivity(intent);
+        } else {
+            Toast.makeText(this, "Only admins can manage CHW accounts", Toast.LENGTH_SHORT).show();
+        }
+        return true;
         }
         return super.onOptionsItemSelected(item);
     }

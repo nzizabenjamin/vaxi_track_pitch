@@ -30,13 +30,11 @@ public class LoginActivity extends AppCompatActivity {
         authManager.logout(); // force re-authentication on every fresh app launch
 
         binding.roleToggle.addOnButtonCheckedListener(this::handleRoleToggleState);
-        binding.roleToggle.check(binding.roleUser.getId());
+        binding.roleToggle.check(binding.roleChw.getId());
 
         binding.btnLogin.setOnClickListener(v -> attemptLogin());
-        binding.btnSignUp.setOnClickListener(v -> {
-            Intent intent = new Intent(this, SignUpActivity.class);
-            startActivity(intent);
-        });
+        // Remove sign up button - only Admin can create CHW accounts
+        binding.btnSignUp.setVisibility(View.GONE);
     }
 
     @Override
@@ -49,7 +47,7 @@ public class LoginActivity extends AppCompatActivity {
         if (!isChecked) {
             // Ensure at least one role stays selected.
             if (group.getCheckedButtonId() == View.NO_ID) {
-                group.check(binding.roleUser.getId());
+                group.check(binding.roleChw.getId());
             }
         }
     }
@@ -89,8 +87,12 @@ public class LoginActivity extends AppCompatActivity {
         int checkedId = binding.roleToggle.getCheckedButtonId();
         if (checkedId == binding.roleAdmin.getId()) {
             return AuthManager.ROLE_ADMIN;
+        } else if (checkedId == binding.roleChw.getId()) {
+            return AuthManager.ROLE_CHW;
+        } else if (checkedId == binding.roleParent.getId()) {
+            return AuthManager.ROLE_PARENT;
         }
-        return AuthManager.ROLE_USER;
+        return AuthManager.ROLE_CHW; // Default
     }
 
     private void clearErrors() {

@@ -1,0 +1,68 @@
+═══════════════════════════════════════════════════════════════
+   🚀 VAXITRACK - QUICK DEMO START GUIDE
+═══════════════════════════════════════════════════════════════
+
+📱 STEP 1: BUILD THE APP
+───────────────────────────────────────────────────────────────
+   Option A: Android Studio
+   → Open project → Click Run (▶) → Select device
+
+   Option B: Command Line
+   → gradlew assembleDebug
+   → APK: app/build/outputs/apk/debug/app-debug.apk
+
+🔐 STEP 2: LOGIN
+───────────────────────────────────────────────────────────────
+   Username: admin
+   Password: admin123
+   Role: Admin
+
+   OR
+
+   Username: ruth.gwiza
+   Password: 26082
+   Role: User (CHW)
+
+📦 STEP 3: LOAD DEMO DATA
+───────────────────────────────────────────────────────────────
+   1. Tap menu (⋮) in top-right
+   2. Select "🚀 Load Demo Data"
+   3. Wait 2-3 seconds
+   4. ✅ 5 sample children loaded with schedules!
+
+🎯 STEP 4: TEST FEATURES
+───────────────────────────────────────────────────────────────
+   ✅ Register New Child
+      Menu → Register New Child → Fill form → Register
+
+   ✅ Record Vaccination
+      Menu → Record Vaccination → Select patient → Record
+
+   ✅ View Schedule
+      Bottom nav → Schedule tab → See upcoming vaccinations
+
+   ✅ View Dashboard
+      Bottom nav → Dashboard tab → See statistics
+
+═══════════════════════════════════════════════════════════════
+   ⚡ TOTAL SETUP TIME: ~5 MINUTES
+═══════════════════════════════════════════════════════════════
+
+📋 DEMO DATA INCLUDED:
+   • 5 Sample Children (various ages)
+   • Complete Vaccination Schedules
+   • Vaccine Definitions (BCG, DTP, Polio, etc.)
+   • Pre-configured User Accounts
+
+🎓 PRESENTATION TIPS:
+   1. Start with empty app → Load demo data
+   2. Register a new child → Show auto-schedule
+   3. Record a vaccination → Show status update
+   4. View schedule → Show upcoming appointments
+   5. Highlight offline capability
+
+═══════════════════════════════════════════════════════════════
+   Need help? Check QUICK_DEMO_SETUP.md
+═══════════════════════════════════════════════════════════════
+
+

@@ -54,9 +54,29 @@ public class ScheduleViewModel extends AndroidViewModel {
 
             List<Appointment> appointments = new ArrayList<>();
             
-            // Get all patients for lookup
-            patientRepository.getAllPatients().observeForever(patients -> {
-                if (patients == null) return;
+            // Get all patients synchronously for lookup
+            patientRepository.getUnsyncedPatients(patients -> {
+                // This callback runs on background thread, so we can access database
+                if (patients == null) {
+                    // If no unsynced patients, get all patients from database directly
+                    com.finalprojectgroupae.immunization.data.local.AppDatabase database = 
+                            com.finalprojectgroupae.immunization.data.local.AppDatabase.getInstance(getApplication());
+                    patients = database.patientDao().getAllPatients();
+                }
+                
+                if (patients == null || patients.isEmpty()) {
+                    upcomingAppointments.postValue(new ArrayList<>());
+                    return;
+                }
+                
+                // Process each scheduled dose
+                final int[] processedCount = {0};
+                final int totalDoses = scheduledDoses.size();
+                
+                if (totalDoses == 0) {
+                    upcomingAppointments.postValue(new ArrayList<>());
+                    return;
+                }
                 
                 for (ScheduledDoseEntity scheduledDose : scheduledDoses) {
                     // Find patient
@@ -68,7 +88,13 @@ public class ScheduleViewModel extends AndroidViewModel {
                         }
                     }
                     
-                    if (patient == null) continue;
+                    if (patient == null) {
+                        processedCount[0]++;
+                        if (processedCount[0] == totalDoses) {
+                            upcomingAppointments.postValue(appointments);
+                        }
+                        continue;
+                    }
                     
                     // Create final copies for use in lambda
                     final PatientEntity finalPatient = patient;
@@ -76,7 +102,13 @@ public class ScheduleViewModel extends AndroidViewModel {
                     
                     // Get vaccine dose info
                     vaccineDoseRepository.getDoseById(finalScheduledDose.getDoseId(), vaccineDose -> {
-                        if (vaccineDose == null) return;
+                        if (vaccineDose == null) {
+                            processedCount[0]++;
+                            if (processedCount[0] == totalDoses) {
+                                upcomingAppointments.postValue(appointments);
+                            }
+                            return;
+                        }
                         
                         String patientName = finalPatient.getFirstName() + " " + finalPatient.getLastName();
                         String vaccineName = vaccineDose.getVaccineDefId() + " - Dose " + vaccineDose.getDoseNumber();
@@ -104,11 +136,14 @@ public class ScheduleViewModel extends AndroidViewModel {
                                 modeColorRes
                         );
                         
-                        appointments.add(appointment);
-                        
-                        // Post when all appointments are created
-                        if (appointments.size() == scheduledDoses.size()) {
-                            upcomingAppointments.postValue(appointments);
+                        synchronized (appointments) {
+                            appointments.add(appointment);
+                            processedCount[0]++;
+                            
+                            // Post when all appointments are created
+                            if (processedCount[0] == totalDoses) {
+                                upcomingAppointments.postValue(appointments);
+                            }
                         }
                     });
                 }

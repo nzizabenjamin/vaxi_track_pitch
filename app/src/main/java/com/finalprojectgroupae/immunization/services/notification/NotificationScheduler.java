@@ -58,8 +58,8 @@ public class NotificationScheduler {
                 return;
             }
 
-            // Get patient info for notification
-            patientRepository.getPatientById(scheduledDose.getPatientId()).observeForever(patient -> {
+            // Get patient info for notification (using synchronous method for background thread)
+            patientRepository.getPatientByIdSync(scheduledDose.getPatientId(), patient -> {
                 if (patient == null) {
                     Log.e(TAG, "Patient not found: " + scheduledDose.getPatientId());
                     return;

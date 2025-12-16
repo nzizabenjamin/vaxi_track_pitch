@@ -44,12 +44,17 @@ public class VaccineDoseRepository {
         });
     }
 
-    // Get dose by ID
+    // Get dose by ID (async)
     public void getDoseById(String doseId, OnDoseLoadedCallback callback) {
         executorService.execute(() -> {
             VaccineDoseEntity dose = vaccineDoseDao.getDoseById(doseId);
             callback.onDoseLoaded(dose);
         });
+    }
+
+    // Get dose by ID (synchronous) - NEW METHOD
+    public VaccineDoseEntity getDoseByIdSync(String doseId) {
+        return vaccineDoseDao.getDoseById(doseId);
     }
 
     // Callback interfaces

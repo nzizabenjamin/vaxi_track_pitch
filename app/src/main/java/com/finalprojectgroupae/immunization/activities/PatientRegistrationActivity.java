@@ -53,7 +53,7 @@ public class PatientRegistrationActivity extends AppCompatActivity {
 
         // Check if user is CHW or Admin
         String role = authManager.getActiveRole();
-        if (!AuthManager.ROLE_ADMIN.equals(role) && !AuthManager.ROLE_USER.equals(role)) {
+        if (!AuthManager.ROLE_ADMIN.equals(role) && !AuthManager.ROLE_CHW.equals(role)) {
             Toast.makeText(this, "Only CHWs and Admins can register patients", Toast.LENGTH_SHORT).show();
             finish();
             return;
@@ -141,10 +141,21 @@ public class PatientRegistrationActivity extends AppCompatActivity {
         // Save patient
         patientRepository.insert(patient);
 
+        // Auto-create Parent account if it doesn't exist
+        String guardianPhone = patient.getGuardianPhone();
+        String guardianName = patient.getGuardianName();
+        if (!TextUtils.isEmpty(guardianPhone) && !TextUtils.isEmpty(guardianName)) {
+            boolean parentCreated = authManager.createParentAccount(guardianName, guardianPhone);
+            if (parentCreated) {
+                // Parent account created or already exists
+                // In production, you might want to send SMS with login credentials
+            }
+        }
+
         // Generate vaccination schedule
         generateVaccinationSchedule(patient.getPatientId(), selectedDateOfBirth);
 
-        Toast.makeText(this, "Child registered successfully!", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, "Child registered successfully! Parent account created.", Toast.LENGTH_SHORT).show();
         finish();
     }
 

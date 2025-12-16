@@ -9,7 +9,7 @@
 
     <item
         android:id="@+id/action_populate_sample_data"
-        android:title="Load Sample Data"
+        android:title="🚀 Load Demo Data"
         app:showAsAction="never" />
 
     <item
@@ -21,6 +21,11 @@
         android:id="@+id/action_record_vaccination"
         android:title="Record Vaccination"
         app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/action_manage_chw"
+        android:title="Manage CHW"
+        app:showAsAction="never" />
 
 </menu>
 

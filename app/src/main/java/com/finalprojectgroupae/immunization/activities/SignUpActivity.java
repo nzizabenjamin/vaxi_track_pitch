@@ -29,8 +29,17 @@ public class SignUpActivity extends AppCompatActivity {
 
         authManager = new AuthManager(this);
 
-        binding.roleToggle.addOnButtonCheckedListener(this::ensureRoleSelected);
-        binding.roleToggle.check(binding.roleUser.getId());
+        // Check if user is Admin - only Admin can create CHW accounts
+        String role = authManager.getActiveRole();
+        if (!AuthManager.ROLE_ADMIN.equals(role)) {
+            Toast.makeText(this, "Only admins can create CHW accounts. Use 'Manage CHW' from the menu.", Toast.LENGTH_LONG).show();
+            finish();
+            return;
+        }
+
+        // Hide role toggle - only CHW accounts can be created here
+        binding.roleToggle.setVisibility(android.view.View.GONE);
+        binding.roleLabel.setVisibility(android.view.View.GONE);
 
         binding.btnCreateAccount.setOnClickListener(v -> attemptSignUp());
     }
@@ -83,11 +92,8 @@ public class SignUpActivity extends AppCompatActivity {
     }
 
     private String getSelectedRole() {
-        int checkedId = binding.roleToggle.getCheckedButtonId();
-        if (checkedId == binding.roleAdmin.getId()) {
-            return AuthManager.ROLE_ADMIN;
-        }
-        return AuthManager.ROLE_USER;
+        // Only CHW accounts can be created from SignUpActivity (now restricted to Admin)
+        return AuthManager.ROLE_CHW;
     }
 
     private String getInputText(TextInputEditText editText) {

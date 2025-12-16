@@ -100,12 +100,20 @@
                     android:text="@string/role_admin" />
 
                 <com.google.android.material.button.MaterialButton
-                    android:id="@+id/roleUser"
+                    android:id="@+id/roleChw"
                     style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="@string/role_user" />
+                    android:text="@string/role_chw" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/roleParent"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/role_parent" />
             </com.google.android.material.button.MaterialButtonToggleGroup>
 
             <com.google.android.material.button.MaterialButton
