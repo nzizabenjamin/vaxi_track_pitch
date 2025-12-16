@@ -15,6 +15,12 @@ public class CarePlan {
     private Date createdDate;
     private Date updatedDate;
     private List<ScheduledDose> scheduledDoses;
+    
+    // Additional fields for UI display
+    private String patientName;  // Patient name for display purposes
+    private String nextDueVaccine;  // Next vaccine due
+    private String nextDueDate;  // Formatted next due date
+    private String notes;  // Additional notes about the care plan
 
     public CarePlan() {
         this.scheduledDoses = new ArrayList<>();
@@ -134,6 +140,39 @@ public class CarePlan {
 
     public void setScheduledDoses(List<ScheduledDose> scheduledDoses) {
         this.scheduledDoses = scheduledDoses;
+    }
+
+    // Additional getters and setters for UI display fields
+    public String getPatientName() {
+        return patientName;
+    }
+
+    public void setPatientName(String patientName) {
+        this.patientName = patientName;
+    }
+
+    public String getNextDueVaccine() {
+        return nextDueVaccine;
+    }
+
+    public void setNextDueVaccine(String nextDueVaccine) {
+        this.nextDueVaccine = nextDueVaccine;
+    }
+
+    public String getNextDueDate() {
+        return nextDueDate;
+    }
+
+    public void setNextDueDate(String nextDueDate) {
+        this.nextDueDate = nextDueDate;
+    }
+
+    public String getNotes() {
+        return notes;
+    }
+
+    public void setNotes(String notes) {
+        this.notes = notes;
     }
 }
 

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vector drawable for login page - doctor and child scene -->
+<!-- To replace with actual image: Add login_doctor_child.png or login_doctor_child.jpg to app/src/main/res/drawable/ -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="400dp"
+    android:height="300dp"
+    android:viewportWidth="400"
+    android:viewportHeight="300">
+    
+    <!-- Background with gradient effect -->
+    <path
+        android:fillColor="#E3F2FD"
+        android:pathData="M0,0h400v300h-400z" />
+    
+    <!-- Doctor figure -->
+    <!-- Doctor's white coat body -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M100,80 L100,250 L80,250 L80,230 L70,230 L70,210 L60,210 L60,190 L70,190 L70,170 L60,170 L60,150 L70,150 L70,130 L60,130 L60,110 L70,110 L70,90 L80,90 L80,80 L180,80 L180,90 L190,90 L190,110 L200,110 L200,130 L190,130 L190,150 L200,150 L200,170 L190,170 L190,190 L200,190 L200,250 L180,250 L180,80 Z" />
+    
+    <!-- Doctor's blue medical uniform -->
+    <path
+        android:fillColor="#1976D2"
+        android:pathData="M110,120 L110,210 L170,210 L170,120 Z" />
+    
+    <!-- Doctor's head -->
+    <path
+        android:fillColor="#FFDBAC"
+        android:pathData="M120,30 a40,40 0 1,0 80,0 a40,40 0 1,0 -80,0" />
+    
+    <!-- Stethoscope -->
+    <path
+        android:strokeWidth="5"
+        android:strokeColor="#1976D2"
+        android:fillColor="#00000000"
+        android:pathData="M160,70 Q160,90 200,90 Q240,90 280,75" />
+    <path
+        android:fillColor="#1976D2"
+        android:pathData="M280,75 a15,15 0 1,0 30,0 a15,15 0 1,0 -30,0" />
+    
+    <!-- Child figure sitting -->
+    <!-- Child's body -->
+    <path
+        android:fillColor="#E0E0E0"
+        android:pathData="M250,170 L250,270 L230,270 L230,250 L220,250 L220,230 L210,230 L210,210 L220,210 L220,190 L230,190 L230,170 L250,170 Z" />
+    
+    <!-- Child's head -->
+    <path
+        android:fillColor="#FFDBAC"
+        android:pathData="M220,130 a30,30 0 1,0 60,0 a30,30 0 1,0 -60,0" />
+    
+    <!-- Teddy bear -->
+    <path
+        android:fillColor="#9E9E9E"
+        android:pathData="M280,220 a15,15 0 1,0 30,0 a15,15 0 1,0 -30,0" />
+    
+    <!-- Medical cross icon (top right) -->
+    <path
+        android:fillColor="#4CAF50"
+        android:pathData="M320,30 L320,60 L340,60 L340,80 L320,80 L320,110 L300,110 L300,80 L280,80 L280,60 L300,60 L300,30 Z" />
+    
+    <!-- Heart icon (bottom right) -->
+    <path
+        android:fillColor="#F44336"
+        android:pathData="M340,210 C340,210 350,200 360,210 C370,200 380,210 380,220 C380,230 360,250 350,260 C340,250 340,230 340,220 Z" />
+</vector>
