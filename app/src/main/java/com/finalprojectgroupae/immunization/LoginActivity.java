@@ -1,0 +1,144 @@
+package com.finalprojectgroupae.immunization;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.Toast;
+
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.finalprojectgroupae.immunization.data.AuthManager;
+import com.finalprojectgroupae.immunization.databinding.ActivityLoginBinding;
+import com.google.android.material.button.MaterialButtonToggleGroup;
+
+public class LoginActivity extends AppCompatActivity {
+
+    private ActivityLoginBinding binding;
+    private AuthManager authManager;
+
+    @Override
+    protected void onCreate(@Nullable Bundle savedInstanceState) {
+        com.finalprojectgroupae.immunization.utils.ThemeManager.applyTheme(this);
+        com.finalprojectgroupae.immunization.utils.LanguageManager.applyLanguage(this);
+        super.onCreate(savedInstanceState);
+        binding = ActivityLoginBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
+
+        authManager = new AuthManager(this);
+        authManager.ensureSeedUsers();
+        authManager.logout(); // force re-authentication on every fresh app launch
+
+        binding.roleToggle.addOnButtonCheckedListener(this::handleRoleToggleState);
+        binding.roleToggle.check(binding.roleParent.getId());
+
+        binding.btnLogin.setOnClickListener(v -> attemptLogin());
+        binding.btnSignUp.setOnClickListener(v -> {
+            Intent intent = new Intent(this, SignUpActivity.class);
+            startActivity(intent);
+        });
+        binding.btnForgotPassword.setOnClickListener(v -> {
+            Intent intent = new Intent(this, ForgotPasswordActivity.class);
+            startActivity(intent);
+        });
+        
+        // Handle abort on back button or cancel
+        binding.inputPassword.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == android.view.inputmethod.EditorInfo.IME_ACTION_DONE) {
+                attemptLogin();
+                return true;
+            }
+            return false;
+        });
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        binding = null;
+    }
+
+    private void handleRoleToggleState(MaterialButtonToggleGroup group, int checkedId, boolean isChecked) {
+        if (!isChecked) {
+            // Ensure at least one role stays selected.
+            if (group.getCheckedButtonId() == View.NO_ID) {
+                group.check(binding.roleParent.getId());
+            }
+        }
+    }
+
+    private void attemptLogin() {
+        clearErrors();
+        String username = binding.inputUsername.getText() != null ? binding.inputUsername.getText().toString().trim() : "";
+        String password = binding.inputPassword.getText() != null ? binding.inputPassword.getText().toString() : "";
+        String role = getSelectedRole();
+
+        if (TextUtils.isEmpty(username)) {
+            binding.usernameLayout.setError(getString(R.string.error_empty_username));
+            return;
+        }
+        if (TextUtils.isEmpty(password)) {
+            binding.passwordLayout.setError(getString(R.string.error_empty_password));
+            return;
+        }
+
+        // Handle Invalid Password - extended use case
+        if (password.length() < 3) {
+            handleInvalidPassword("Password is too short");
+            return;
+        }
+
+        boolean success = authManager.login(username, password, role);
+        if (success) {
+            Toast.makeText(this, R.string.msg_login_success, Toast.LENGTH_SHORT).show();
+            navigateToDashboard();
+        } else {
+            handleInvalidPassword("Invalid username or password");
+        }
+    }
+
+    /**
+     * Handles invalid password scenario - extends Login use case.
+     * Implements "Handle Invalid Password" use case.
+     */
+    private void handleInvalidPassword(String message) {
+        binding.passwordLayout.setError(message);
+        binding.inputPassword.setText("");
+        binding.inputPassword.requestFocus();
+        Toast.makeText(this, "Invalid credentials. Please try again.", Toast.LENGTH_SHORT).show();
+    }
+
+    /**
+     * Handles abort scenario - extends Login use case.
+     * Implements "Handle Abort" use case.
+     */
+    private void handleAbort() {
+        clearErrors();
+        binding.inputUsername.setText("");
+        binding.inputPassword.setText("");
+        binding.inputUsername.requestFocus();
+    }
+
+    private void navigateToDashboard() {
+        Intent intent = new Intent(this, MainActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finish();
+    }
+
+    private String getSelectedRole() {
+        int checkedId = binding.roleToggle.getCheckedButtonId();
+        if (checkedId == binding.roleChw.getId()) {
+            return AuthManager.ROLE_CHW;
+        }
+        return AuthManager.ROLE_PARENT;
+    }
+
+    private void clearErrors() {
+        binding.usernameLayout.setError(null);
+        binding.passwordLayout.setError(null);
+    }
+}
+
+
