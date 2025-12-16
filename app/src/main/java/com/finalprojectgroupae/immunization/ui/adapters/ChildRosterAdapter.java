@@ -16,6 +16,7 @@ import com.finalprojectgroupae.immunization.ViewImmunizationHistoryActivity;
 import com.finalprojectgroupae.immunization.data.AuthManager;
 import com.finalprojectgroupae.immunization.data.model.Child;
 import com.finalprojectgroupae.immunization.databinding.ItemChildCardBinding;
+import com.finalprojectgroupae.immunization.utils.ImageLoader;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -82,6 +83,15 @@ public class ChildRosterAdapter extends RecyclerView.Adapter<ChildRosterAdapter.
 
             int color = ContextCompat.getColor(context, child.getStatusColorRes());
             ViewCompat.setBackgroundTintList(binding.textStatus, ColorStateList.valueOf(color));
+
+            // Load child photo with exception handling
+            try {
+                String photoPath = child.getPhotoPath();
+                ImageLoader.loadPhoto(context, binding.imageChildPhoto, photoPath);
+            } catch (Exception e) {
+                // Exception already handled in ImageLoader
+                android.util.Log.e("ChildRosterAdapter", "Error loading photo for child: " + child.getName(), e);
+            }
         }
     }
 }

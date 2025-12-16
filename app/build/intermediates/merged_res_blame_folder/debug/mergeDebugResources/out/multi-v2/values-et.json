@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.finalprojectgroupae.immunization.app-mergeDebugResources-42:/values-et/values-et.xml",
+            "outputFile": "com.finalprojectgroupae.immunization.app-mergeDebugResources-43:/values-et/values-et.xml",
             "map": [
                 {
                     "source": "C:\\Users\\cyuba\\.gradle\\caches\\8.9\\transforms\\af5dc7c8ec29ff9cd569a873c14b0956\\transformed\\core-1.13.1\\res\\values-et\\values-et.xml",

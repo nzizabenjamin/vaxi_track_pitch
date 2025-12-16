@@ -36,9 +36,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Register New Child"
-                android:textAppearance="@style/TextAppearance.MaterialComponents.Headline5"
+                android:textAppearance="@style/TextAppearance.App.Headline"
                 android:textColor="@color/colorOnSurface"
-                android:textStyle="bold"
                 android:layout_marginBottom="8dp" />
 
             <TextView
@@ -53,9 +52,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Child Information"
-                android:textAppearance="@style/TextAppearance.MaterialComponents.Subtitle1"
+                android:textAppearance="@style/TextAppearance.App.Title"
                 android:textColor="@color/colorOnSurface"
-                android:textStyle="bold"
                 android:layout_marginBottom="16dp" />
 
             <com.google.android.material.textfield.TextInputLayout
@@ -144,9 +142,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Guardian/Parent Information"
-                android:textAppearance="@style/TextAppearance.MaterialComponents.Subtitle1"
+                android:textAppearance="@style/TextAppearance.App.Title"
                 android:textColor="@color/colorOnSurface"
-                android:textStyle="bold"
                 android:layout_marginBottom="16dp" />
 
             <com.google.android.material.textfield.TextInputLayout
@@ -253,9 +250,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Create Guardian Login Account"
-                android:textAppearance="@style/TextAppearance.MaterialComponents.Subtitle1"
+                android:textAppearance="@style/TextAppearance.App.Title"
                 android:textColor="@color/colorOnSurface"
-                android:textStyle="bold"
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="16dp" />
 
@@ -325,7 +321,7 @@
                 app:icon="@android:drawable/ic_menu_add"
                 app:iconGravity="textStart"
                 app:cornerRadius="12dp"
-                android:elevation="4dp" />
+                android:elevation="2dp" />
 
         </LinearLayout>
 

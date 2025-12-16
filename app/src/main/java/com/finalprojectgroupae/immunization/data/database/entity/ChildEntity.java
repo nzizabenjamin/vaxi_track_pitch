@@ -21,6 +21,7 @@ public class ChildEntity {
     public String birthDate;
     public String locationCode;
     public String fhirPatientId; // FHIR Patient resource ID
+    public String photoPath; // Path to child's photo in photos folder
     public long createdAt;
     public long updatedAt;
     public boolean synced; // Whether synced to FHIR server

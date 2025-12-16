@@ -35,8 +35,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/dashboard_snapshot_title"
                     android:textColor="@color/colorOnSurface"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                    android:textSize="16sp" />
 
                 <TextView
                     android:id="@+id/textHeroValue"
@@ -45,8 +44,7 @@
                     android:layout_marginTop="12dp"
                     android:text="12"
                     android:textColor="@color/colorPrimary"
-                    android:textSize="42sp"
-                    android:textStyle="bold" />
+                    android:textSize="42sp" />
 
                 <TextView
                     android:id="@+id/textHeroLabel"
@@ -90,8 +88,7 @@
             android:layout_marginTop="24dp"
             android:text="@string/dashboard_filters_title"
             android:textColor="@color/colorOnSurface"
-            android:textSize="14sp"
-            android:textStyle="bold" />
+            android:textSize="14sp" />
 
         <com.google.android.material.button.MaterialButtonToggleGroup
             android:id="@+id/filterToggle"
@@ -124,8 +121,7 @@
             android:layout_marginTop="24dp"
             android:text="@string/section_dashboard"
             android:textColor="@color/colorOnSurface"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:textSize="18sp" />
 
         <GridLayout
             android:id="@+id/gridStats"
@@ -160,8 +156,7 @@
             android:layout_marginTop="24dp"
             android:text="@string/dashboard_reminders_title"
             android:textColor="@color/colorOnSurface"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+            android:textSize="16sp" />
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardReminders"

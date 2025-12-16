@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Use Case Diagram - Immunization Planner & Tracker</title>
+    <style>
+        @media print {
+            body { margin: 0; }
+            .page-break { page-break-before: always; }
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+            color: #333;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #1976D2;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            color: #1976D2;
+            margin: 0;
+            font-size: 28px;
+        }
+        .header h2 {
+            color: #666;
+            margin: 10px 0 0 0;
+            font-size: 18px;
+            font-weight: normal;
+        }
+        .section {
+            margin-bottom: 40px;
+            page-break-inside: avoid;
+        }
+        .section h3 {
+            color: #1976D2;
+            border-left: 5px solid #1976D2;
+            padding-left: 15px;
+            margin-bottom: 20px;
+        }
+        .actors {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .actor-card {
+            border: 2px solid #F57F17;
+            background-color: #FFF9C4;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        .actor-card h4 {
+            margin: 0 0 10px 0;
+            color: #F57F17;
+            font-size: 16px;
+        }
+        .usecase-package {
+            border: 2px solid #7B1FA2;
+            background-color: #F3E5F5;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            page-break-inside: avoid;
+        }
+        .usecase-package h4 {
+            color: #7B1FA2;
+            margin-top: 0;
+            font-size: 18px;
+            border-bottom: 2px solid #7B1FA2;
+            padding-bottom: 10px;
+        }
+        .usecase-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .usecase-item {
+            background-color: #E3F2FD;
+            border: 1px solid #1976D2;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+        .relationships {
+            background-color: #F5F5F5;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+        .relationships h4 {
+            color: #424242;
+            margin-top: 0;
+        }
+        .relationship-item {
+            margin: 10px 0;
+            padding: 8px;
+            background-color: white;
+            border-left: 4px solid #1976D2;
+        }
+        .note-box {
+            background-color: #FFF9C4;
+            border-left: 4px solid #F57F17;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .note-box strong {
+            color: #F57F17;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        table th, table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        table th {
+            background-color: #1976D2;
+            color: white;
+        }
+        table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 2px solid #ddd;
+            color: #666;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Use Case Diagram</h1>
+        <h2>Immunization Planner & Tracker System</h2>
+        <p><strong>Version:</strong> 1.0 | <strong>Date:</strong> December 2024</p>
+    </div>
+
+    <div class="section">
+        <h3>System Overview</h3>
+        <p>The Immunization Planner & Tracker is a comprehensive mobile-first system for managing child immunization schedules, tracking vaccine administration, and coordinating outreach activities through HL7® FHIR® integration. The system supports multiple user roles with different access levels and functionalities.</p>
+    </div>
+
+    <div class="section">
+        <h3>Actors</h3>
+        <div class="actors">
+            <div class="actor-card">
+                <h4>System Admin</h4>
+                <p>Has full access to all system functionalities including user management, system configuration, and viewing all data across the system.</p>
+            </div>
+            <div class="actor-card">
+                <h4>Community Health Worker (CHW)</h4>
+                <p>Primary user for field operations. Registers children, records immunizations, manages appointments, and sends reminders.</p>
+            </div>
+            <div class="actor-card">
+                <h4>Parent/Guardian</h4>
+                <p>Limited access to view their child's immunization history, schedule, and receive reminders. Cannot modify data.</p>
+            </div>
+            <div class="actor-card">
+                <h4>Health Officer</h4>
+                <p>Views reports, analytics, and coverage statistics. Can export reports for analysis and monitoring.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>Use Cases by Package</h3>
+
+        <div class="usecase-package">
+            <h4>1. Authentication & User Management</h4>
+            <div class="usecase-list">
+                <div class="usecase-item">Login</div>
+                <div class="usecase-item">Sign Up</div>
+                <div class="usecase-item">Forgot Password</div>
+                <div class="usecase-item">Change Language (EN/RW/FR)</div>
+                <div class="usecase-item">Change Theme (Light/Dark)</div>
+                <div class="usecase-item">Logout</div>
+            </div>
+        </div>
+
+        <div class="usecase-package">
+            <h4>2. Child Management</h4>
+            <div class="usecase-list">
+                <div class="usecase-item">Register Child</div>
+                <div class="usecase-item">Create Guardian Account</div>
+                <div class="usecase-item">View Child Roster</div>
+                <div class="usecase-item">View Child Details</div>
+                <div class="usecase-item">Update Child Info</div>
+            </div>
+        </div>
+
+        <div class="usecase-package">
+            <h4>3. Immunization Management</h4>
+            <div class="usecase-list">
+                <div class="usecase-item">Record Immunization</div>
+                <div class="usecase-item">View Immunization History</div>
+                <div class="usecase-item">Create Care Plan</div>
+                <div class="usecase-item">View Care Plan</div>
+                <div class="usecase-item">Update Care Plan</div>
+            </div>
+        </div>
+
+        <div class="usecase-package">
+            <h4>4. Scheduling & Appointments</h4>
+            <div class="usecase-list">
+                <div class="usecase-item">Manage Appointments</div>
+                <div class="usecase-item">View Schedule</div>
+                <div class="usecase-item">Generate Schedule</div>
+                <div class="usecase-item">Sync Schedule with FHIR</div>
+                <div class="usecase-item">Create Appointment</div>
+            </div>
+        </div>
+
+        <div class="usecase-package">
+            <h4>5. Communication</h4>
+            <div class="usecase-list">
+                <div class="usecase-item">Send Communication</div>
+                <div class="usecase-item">Send Reminder</div>
+                <div class="usecase-item">Receive Reminder</div>
+                <div class="usecase-item">View Reminders</div>
+                <div class="usecase-item">View Communication History</div>
+            </div>
+        </div>
+
+        <div class="usecase-package">
+            <h4>6. Reporting & Analytics</h4>
+            <div class="usecase-list">
+                <div class="usecase-item">View Coverage Reports</div>
+                <div class="usecase-item">View Dashboard</div>
+                <div class="usecase-item">Generate Analytics</div>
+                <div class="usecase-item">Export Reports</div>
+                <div class="usecase-item">Filter by Status</div>
+                <div class="usecase-item">View Statistics</div>
+            </div>
+        </div>
+
+        <div class="usecase-package">
+            <h4>7. System Administration</h4>
+            <div class="usecase-list">
+                <div class="usecase-item">Manage Users</div>
+                <div class="usecase-item">System Configuration</div>
+                <div class="usecase-item">View All Data</div>
+                <div class="usecase-item">Data Synchronization</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>Actor-Use Case Mapping</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Actor</th>
+                    <th>Use Cases</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>System Admin</strong></td>
+                    <td>All use cases (40+ use cases) - Full system access</td>
+                </tr>
+                <tr>
+                    <td><strong>CHW</strong></td>
+                    <td>Authentication, Child Management (All), Immunization Management (All), Scheduling (All), Communication (Send/View), Reporting (Dashboard/Statistics)</td>
+                </tr>
+                <tr>
+                    <td><strong>Parent/Guardian</strong></td>
+                    <td>Authentication (Login/SignUp/ForgotPassword), View Child Details, View Immunization History, View Schedule, Receive/View Reminders</td>
+                </tr>
+                <tr>
+                    <td><strong>Health Officer</strong></td>
+                    <td>Authentication, View Roster/Child Details, View History, All Reporting & Analytics use cases</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section">
+        <h3>Use Case Relationships</h3>
+        <div class="relationships">
+            <h4>Include Relationships (Required):</h4>
+            <div class="relationship-item"><strong>Register Child</strong> includes <strong>Create Guardian Account</strong></div>
+            <div class="relationship-item"><strong>Register Child</strong> includes <strong>Generate Schedule</strong></div>
+            <div class="relationship-item"><strong>Record Immunization</strong> includes <strong>Sync Schedule</strong></div>
+            <div class="relationship-item"><strong>Record Immunization</strong> includes <strong>Update Care Plan</strong></div>
+            <div class="relationship-item"><strong>Generate Schedule</strong> includes <strong>Sync Schedule</strong></div>
+            <div class="relationship-item"><strong>View Reports</strong> includes <strong>Generate Analytics</strong></div>
+            <div class="relationship-item"><strong>View Dashboard</strong> includes <strong>View Statistics</strong></div>
+            <div class="relationship-item"><strong>View Reports</strong> includes <strong>Filter by Status</strong></div>
+
+            <h4 style="margin-top: 30px;">Extend Relationships (Optional):</h4>
+            <div class="relationship-item"><strong>Send Reminder</strong> extends <strong>Send Communication</strong></div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>Key Use Case Descriptions</h3>
+        
+        <div class="note-box">
+            <strong>Register Child:</strong> CHW registers a child with all information (name, birth date, village, guardian details) and creates a guardian account with username and password. The system automatically generates an immunization schedule.
+        </div>
+
+        <div class="note-box">
+            <strong>Record Immunization:</strong> CHW records vaccine details including vaccine type, lot number, administration date, location, and any adverse events. The system automatically updates the Care Plan and syncs with FHIR server.
+        </div>
+
+        <div class="note-box">
+            <strong>Sync Schedule:</strong> System synchronizes with FHIR server to update CarePlan, Appointment, and Communication resources. Works offline-first, syncing when connectivity is available.
+        </div>
+
+        <div class="note-box">
+            <strong>View Immunization History:</strong> Parents/Guardians can view complete immunization history for their child, including all administered vaccines, dates, and status.
+        </div>
+
+        <div class="note-box">
+            <strong>Send Reminder:</strong> CHW or system can send reminders via SMS, Push notification, or WhatsApp to parents/guardians about upcoming vaccinations or overdue doses.
+        </div>
+    </div>
+
+    <div class="footer">
+        <p><strong>Immunization Planner & Tracker System</strong></p>
+        <p>Use Case Diagram Documentation | Generated: December 2024</p>
+        <p><em>To convert this HTML to PDF: Use browser's Print function (Ctrl+P) and select "Save as PDF"</em></p>
+    </div>
+</body>
+</html>
+

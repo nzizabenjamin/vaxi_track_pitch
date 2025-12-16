@@ -230,6 +230,7 @@ id guardianUsernameLayout
 id heroCta
 id heroSubtitle
 id heroTitle
+id imageChildPhoto
 id inputAdverseEventDescription
 id inputChildName
 id inputConfirmPassword
@@ -388,6 +389,7 @@ string action_view_roster
 string app_name
 string back
 string child_information
+string child_photo
 string dashboard_filter_facility
 string dashboard_filter_outreach
 string dashboard_filters_title
@@ -489,6 +491,10 @@ string settings_system_theme_summary
 string settings_title
 string signup_subtitle
 string signup_title
+style TextAppearance.App.Body
+style TextAppearance.App.Caption
+style TextAppearance.App.Headline
+style TextAppearance.App.Title
 style ThemeOverlay.AppTheme.HighContrast
 style ThemeOverlay.AppTheme.MediumContrast
 style Theme.FinalProjectGroupAe

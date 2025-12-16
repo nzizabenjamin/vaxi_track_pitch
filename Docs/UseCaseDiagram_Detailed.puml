@@ -1,0 +1,244 @@
+@startuml Use Case Diagram - Immunization Planner & Tracker (Detailed)
+
+!theme plain
+skinparam backgroundColor #FFFFFF
+skinparam handwritten false
+
+skinparam usecase {
+    BackgroundColor #E3F2FD
+    BorderColor #1976D2
+    FontSize 11
+    FontStyle bold
+}
+
+skinparam actor {
+    BackgroundColor #FFF9C4
+    BorderColor #F57F17
+    FontSize 12
+    FontStyle bold
+}
+
+skinparam package {
+    BackgroundColor #F3E5F5
+    BorderColor #7B1FA2
+    FontSize 12
+    FontStyle bold
+}
+
+skinparam arrow {
+    Color #424242
+    Thickness 2
+}
+
+title <size:18><b>Use Case Diagram\nImmunization Planner & Tracker System</b></size>
+
+actor "<size:12><b>System Admin</b></size>" as Admin #FFE082
+actor "<size:12><b>Community Health\nWorker (CHW)</b></size>" as CHW #C5E1A5
+actor "<size:12><b>Parent/Guardian</b></size>" as Parent #90CAF9
+actor "<size:12><b>Health Officer</b></size>" as HealthOfficer #CE93D8
+
+rectangle "Authentication & User Management" #E1F5FE {
+    usecase "<size:10>Login</size>" as UC_Login
+    usecase "<size:10>Sign Up</size>" as UC_SignUp
+    usecase "<size:10>Forgot Password</size>" as UC_ForgotPassword
+    usecase "<size:10>Change Language\n(EN/RW/FR)</size>" as UC_ChangeLanguage
+    usecase "<size:10>Change Theme\n(Light/Dark)</size>" as UC_ChangeTheme
+    usecase "<size:10>Logout</size>" as UC_Logout
+}
+
+rectangle "Child Management" #E8F5E9 {
+    usecase "<size:10>Register Child</size>" as UC_RegisterChild
+    usecase "<size:10>Create Guardian\nAccount</size>" as UC_CreateGuardianAccount
+    usecase "<size:10>View Child Roster</size>" as UC_ViewRoster
+    usecase "<size:10>View Child Details</size>" as UC_ViewChildDetails
+    usecase "<size:10>Update Child Info</size>" as UC_UpdateChild
+}
+
+rectangle "Immunization Management" #FFF3E0 {
+    usecase "<size:10>Record Immunization</size>" as UC_RecordImmunization
+    usecase "<size:10>View Immunization\nHistory</size>" as UC_ViewHistory
+    usecase "<size:10>Create Care Plan</size>" as UC_CreateCarePlan
+    usecase "<size:10>View Care Plan</size>" as UC_ViewCarePlan
+    usecase "<size:10>Update Care Plan</size>" as UC_UpdateCarePlan
+}
+
+rectangle "Scheduling & Appointments" #F1F8E9 {
+    usecase "<size:10>Manage Appointments</size>" as UC_ManageAppointments
+    usecase "<size:10>View Schedule</size>" as UC_ViewSchedule
+    usecase "<size:10>Generate Schedule</size>" as UC_GenerateSchedule
+    usecase "<size:10>Sync Schedule\nwith FHIR</size>" as UC_SyncSchedule
+    usecase "<size:10>Create Appointment</size>" as UC_CreateAppointment
+}
+
+rectangle "Communication" #FCE4EC {
+    usecase "<size:10>Send Communication</size>" as UC_SendCommunication
+    usecase "<size:10>Send Reminder</size>" as UC_SendReminder
+    usecase "<size:10>Receive Reminder</size>" as UC_ReceiveReminder
+    usecase "<size:10>View Reminders</size>" as UC_ViewReminders
+    usecase "<size:10>View Communication\nHistory</size>" as UC_ViewCommHistory
+}
+
+rectangle "Reporting & Analytics" #E0F2F1 {
+    usecase "<size:10>View Coverage Reports</size>" as UC_ViewReports
+    usecase "<size:10>View Dashboard</size>" as UC_ViewDashboard
+    usecase "<size:10>Generate Analytics</size>" as UC_GenerateAnalytics
+    usecase "<size:10>Export Reports</size>" as UC_ExportReports
+    usecase "<size:10>Filter by Status</size>" as UC_FilterStatus
+    usecase "<size:10>View Statistics</size>" as UC_ViewStats
+}
+
+rectangle "System Administration" #F3E5F5 {
+    usecase "<size:10>Manage Users</size>" as UC_ManageUsers
+    usecase "<size:10>System Configuration</size>" as UC_SystemConfig
+    usecase "<size:10>View All Data</size>" as UC_ViewAllData
+    usecase "<size:10>Data Synchronization</size>" as UC_DataSync
+}
+
+' System Admin relationships
+Admin --> UC_Login
+Admin --> UC_Logout
+Admin --> UC_ChangeLanguage
+Admin --> UC_ChangeTheme
+Admin --> UC_RegisterChild
+Admin --> UC_ViewRoster
+Admin --> UC_ViewChildDetails
+Admin --> UC_UpdateChild
+Admin --> UC_RecordImmunization
+Admin --> UC_ViewHistory
+Admin --> UC_CreateCarePlan
+Admin --> UC_ViewCarePlan
+Admin --> UC_UpdateCarePlan
+Admin --> UC_ManageAppointments
+Admin --> UC_ViewSchedule
+Admin --> UC_CreateAppointment
+Admin --> UC_SendCommunication
+Admin --> UC_ViewReminders
+Admin --> UC_ViewCommHistory
+Admin --> UC_ViewReports
+Admin --> UC_ViewDashboard
+Admin --> UC_ViewStats
+Admin --> UC_ManageUsers
+Admin --> UC_SystemConfig
+Admin --> UC_ViewAllData
+Admin --> UC_DataSync
+
+' CHW relationships
+CHW --> UC_Login
+CHW --> UC_Logout
+CHW --> UC_ChangeLanguage
+CHW --> UC_ChangeTheme
+CHW --> UC_RegisterChild
+CHW --> UC_CreateGuardianAccount
+CHW --> UC_ViewRoster
+CHW --> UC_ViewChildDetails
+CHW --> UC_UpdateChild
+CHW --> UC_RecordImmunization
+CHW --> UC_ViewHistory
+CHW --> UC_CreateCarePlan
+CHW --> UC_ViewCarePlan
+CHW --> UC_UpdateCarePlan
+CHW --> UC_ManageAppointments
+CHW --> UC_ViewSchedule
+CHW --> UC_GenerateSchedule
+CHW --> UC_SyncSchedule
+CHW --> UC_CreateAppointment
+CHW --> UC_SendCommunication
+CHW --> UC_SendReminder
+CHW --> UC_ViewReminders
+CHW --> UC_ViewCommHistory
+CHW --> UC_ViewDashboard
+CHW --> UC_ViewStats
+
+' Parent/Guardian relationships
+Parent --> UC_Login
+Parent --> UC_SignUp
+Parent --> UC_ForgotPassword
+Parent --> UC_Logout
+Parent --> UC_ChangeLanguage
+Parent --> UC_ChangeTheme
+Parent --> UC_ViewChildDetails
+Parent --> UC_ViewHistory
+Parent --> UC_ViewSchedule
+Parent --> UC_ReceiveReminder
+Parent --> UC_ViewReminders
+
+' Health Officer relationships
+HealthOfficer --> UC_Login
+HealthOfficer --> UC_Logout
+HealthOfficer --> UC_ChangeLanguage
+HealthOfficer --> UC_ChangeTheme
+HealthOfficer --> UC_ViewRoster
+HealthOfficer --> UC_ViewChildDetails
+HealthOfficer --> UC_ViewHistory
+HealthOfficer --> UC_ViewReports
+HealthOfficer --> UC_ViewDashboard
+HealthOfficer --> UC_GenerateAnalytics
+HealthOfficer --> UC_ExportReports
+HealthOfficer --> UC_FilterStatus
+HealthOfficer --> UC_ViewStats
+
+' Use case relationships (include/extend)
+UC_RegisterChild ..> UC_CreateGuardianAccount : <<include>>
+UC_RegisterChild ..> UC_GenerateSchedule : <<include>>
+UC_RecordImmunization ..> UC_SyncSchedule : <<include>>
+UC_RecordImmunization ..> UC_UpdateCarePlan : <<include>>
+UC_SendReminder ..> UC_SendCommunication : <<extend>>
+UC_GenerateSchedule ..> UC_SyncSchedule : <<include>>
+UC_ViewReports ..> UC_GenerateAnalytics : <<include>>
+UC_ViewDashboard ..> UC_ViewStats : <<include>>
+UC_ViewReports ..> UC_FilterStatus : <<include>>
+
+note right of UC_RegisterChild
+  <b>Register Child Use Case:</b>
+  CHW registers a child with
+  all information and creates
+  guardian account with
+  username and password
+end note
+
+note right of UC_RecordImmunization
+  <b>Record Immunization:</b>
+  Records vaccine details,
+  lot number, date, location,
+  and adverse events if any.
+  Updates CarePlan automatically.
+end note
+
+note right of UC_SyncSchedule
+  <b>Sync with FHIR:</b>
+  Synchronizes with FHIR server
+  to update CarePlan, Appointment,
+  and Communication resources.
+  Works offline-first.
+end note
+
+note bottom of Admin
+  <b>System Admin:</b>
+  Has access to all functionalities
+  in the system. Can manage users,
+  configure system, and view all data.
+end note
+
+note bottom of CHW
+  <b>Community Health Worker:</b>
+  Primary user who registers children,
+  records immunizations, manages
+  appointments, and sends reminders.
+end note
+
+note bottom of Parent
+  <b>Parent/Guardian:</b>
+  Can view their child's immunization
+  history, schedule, and receive
+  reminders. Limited access.
+end note
+
+note bottom of HealthOfficer
+  <b>Health Officer:</b>
+  Views reports, analytics, and
+  coverage statistics. Can export
+  reports for analysis.
+end note
+
+@enduml
+

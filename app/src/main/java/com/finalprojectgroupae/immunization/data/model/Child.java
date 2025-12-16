@@ -13,6 +13,7 @@ public class Child {
     private final int months;
     @ColorRes
     private final int statusColorRes;
+    private final String photoPath;
 
     public Child(String id,
                  String name,
@@ -23,6 +24,19 @@ public class Child {
                  String status,
                  int months,
                  @ColorRes int statusColorRes) {
+        this(id, name, caregiver, village, dueVaccine, dueDate, status, months, statusColorRes, null);
+    }
+
+    public Child(String id,
+                 String name,
+                 String caregiver,
+                 String village,
+                 String dueVaccine,
+                 String dueDate,
+                 String status,
+                 int months,
+                 @ColorRes int statusColorRes,
+                 String photoPath) {
         this.id = id;
         this.name = name;
         this.caregiver = caregiver;
@@ -32,6 +46,7 @@ public class Child {
         this.status = status;
         this.months = months;
         this.statusColorRes = statusColorRes;
+        this.photoPath = photoPath;
     }
 
     public String getId() {
@@ -69,6 +84,10 @@ public class Child {
     @ColorRes
     public int getStatusColorRes() {
         return statusColorRes;
+    }
+
+    public String getPhotoPath() {
+        return photoPath;
     }
 }
 

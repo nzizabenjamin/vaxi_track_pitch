@@ -36,9 +36,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Send Communication"
-                android:textAppearance="@style/TextAppearance.MaterialComponents.Headline5"
+                android:textAppearance="@style/TextAppearance.App.Headline"
                 android:textColor="@color/colorOnSurface"
-                android:textStyle="bold"
                 android:layout_marginBottom="8dp" />
 
             <TextView

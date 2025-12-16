@@ -4,6 +4,7 @@ package com.finalprojectgroupae.immunization.databinding;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -20,6 +21,9 @@ public final class ItemChildCardBinding implements ViewBinding {
   private final MaterialCardView rootView;
 
   @NonNull
+  public final ImageView imageChildPhoto;
+
+  @NonNull
   public final TextView textCaregiver;
 
   @NonNull
@@ -34,10 +38,12 @@ public final class ItemChildCardBinding implements ViewBinding {
   @NonNull
   public final TextView textVillage;
 
-  private ItemChildCardBinding(@NonNull MaterialCardView rootView, @NonNull TextView textCaregiver,
+  private ItemChildCardBinding(@NonNull MaterialCardView rootView,
+      @NonNull ImageView imageChildPhoto, @NonNull TextView textCaregiver,
       @NonNull TextView textChildName, @NonNull TextView textDueInfo, @NonNull TextView textStatus,
       @NonNull TextView textVillage) {
     this.rootView = rootView;
+    this.imageChildPhoto = imageChildPhoto;
     this.textCaregiver = textCaregiver;
     this.textChildName = textChildName;
     this.textDueInfo = textDueInfo;
@@ -72,6 +78,12 @@ public final class ItemChildCardBinding implements ViewBinding {
     // This is done to optimize the compiled bytecode for size and performance.
     int id;
     missingId: {
+      id = R.id.imageChildPhoto;
+      ImageView imageChildPhoto = ViewBindings.findChildViewById(rootView, id);
+      if (imageChildPhoto == null) {
+        break missingId;
+      }
+
       id = R.id.textCaregiver;
       TextView textCaregiver = ViewBindings.findChildViewById(rootView, id);
       if (textCaregiver == null) {
@@ -102,8 +114,8 @@ public final class ItemChildCardBinding implements ViewBinding {
         break missingId;
       }
 
-      return new ItemChildCardBinding((MaterialCardView) rootView, textCaregiver, textChildName,
-          textDueInfo, textStatus, textVillage);
+      return new ItemChildCardBinding((MaterialCardView) rootView, imageChildPhoto, textCaregiver,
+          textChildName, textDueInfo, textStatus, textVillage);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

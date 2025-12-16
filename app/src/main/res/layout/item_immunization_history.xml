@@ -17,9 +17,8 @@
             android:id="@+id/textVaccineName"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textAppearance="@style/TextAppearance.MaterialComponents.Subtitle1"
-            android:textColor="@color/colorOnSurface"
-            android:textStyle="bold" />
+            android:textAppearance="@style/TextAppearance.App.Title"
+            android:textColor="@color/colorOnSurface" />
 
         <TextView
             android:id="@+id/textDate"

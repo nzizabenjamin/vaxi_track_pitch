@@ -33,6 +33,7 @@ public class LanguageManager {
         SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
         prefs.edit().putString(KEY_LANGUAGE, languageCode).apply();
         // Set default locale for the app
+        @SuppressWarnings("deprecation")
         Locale locale = new Locale(languageCode);
         Locale.setDefault(locale);
     }
@@ -48,6 +49,7 @@ public class LanguageManager {
     /**
      * Sets the locale for the given context.
      */
+    @SuppressWarnings("deprecation")
     private static void setLocale(Context context, String languageCode) {
         Locale locale = new Locale(languageCode);
         Locale.setDefault(locale);
@@ -58,6 +60,7 @@ public class LanguageManager {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             configuration.setLocale(locale);
         } else {
+            // For API < 24, use deprecated method as fallback
             configuration.locale = locale;
             resources.updateConfiguration(configuration, resources.getDisplayMetrics());
         }
@@ -67,21 +70,42 @@ public class LanguageManager {
      * Updates the configuration context with the selected language.
      * This should be called before setContentView in activities.
      */
+    @SuppressWarnings("deprecation")
     public static Context updateContext(Context context) {
-        String language = getLanguage(context);
-        Locale locale = new Locale(language);
-        Locale.setDefault(locale);
+        if (context == null) {
+            android.util.Log.e("LanguageManager", "Context is null in updateContext");
+            return null;
+        }
         
-        Resources resources = context.getResources();
-        Configuration configuration = resources.getConfiguration();
-        
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            configuration.setLocale(locale);
-            return context.createConfigurationContext(configuration);
-        } else {
-            configuration.locale = locale;
-            resources.updateConfiguration(configuration, resources.getDisplayMetrics());
-            return context;
+        try {
+            String language = getLanguage(context);
+            Locale locale = new Locale(language);
+            Locale.setDefault(locale);
+            
+            Resources resources = context.getResources();
+            if (resources == null) {
+                android.util.Log.e("LanguageManager", "Resources is null");
+                return context;
+            }
+            
+            Configuration configuration = resources.getConfiguration();
+            if (configuration == null) {
+                android.util.Log.e("LanguageManager", "Configuration is null");
+                return context;
+            }
+            
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                configuration.setLocale(locale);
+                return context.createConfigurationContext(configuration);
+            } else {
+                // For API < 24, use deprecated method as fallback
+                configuration.locale = locale;
+                resources.updateConfiguration(configuration, resources.getDisplayMetrics());
+                return context;
+            }
+        } catch (Exception e) {
+            android.util.Log.e("LanguageManager", "Error in updateContext", e);
+            return context; // Return original context on error
         }
     }
     

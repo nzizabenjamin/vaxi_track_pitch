@@ -48,13 +48,22 @@ public abstract class AppDatabase extends RoomDatabase {
         if (INSTANCE == null) {
             synchronized (AppDatabase.class) {
                 if (INSTANCE == null) {
-                    INSTANCE = Room.databaseBuilder(
-                        context.getApplicationContext(),
-                        AppDatabase.class,
-                        DATABASE_NAME
-                    )
-                    .fallbackToDestructiveMigration()
-                    .build();
+                    try {
+                        Context appContext = context.getApplicationContext();
+                        if (appContext == null) {
+                            throw new IllegalStateException("Application context is null");
+                        }
+                        INSTANCE = Room.databaseBuilder(
+                            appContext,
+                            AppDatabase.class,
+                            DATABASE_NAME
+                        )
+                        .fallbackToDestructiveMigration()
+                        .build();
+                    } catch (Exception e) {
+                        android.util.Log.e("AppDatabase", "Failed to initialize database", e);
+                        throw new RuntimeException("Database initialization failed: " + e.getMessage(), e);
+                    }
                 }
             }
         }

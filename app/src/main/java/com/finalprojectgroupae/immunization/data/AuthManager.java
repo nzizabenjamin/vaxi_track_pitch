@@ -36,19 +36,33 @@ public class AuthManager {
     private final UserDao userDao;
 
     private static final UserSeed[] DEFAULT_USERS = new UserSeed[]{
+            // System Admin - Full access
             new UserSeed("System Admin", "admin", "admin123", ROLE_ADMIN),
-            new UserSeed("CHW - Ruth Gwiza", "chw.ruth", "chw123", ROLE_CHW),
-            new UserSeed("CHW - Nziza Benjamin", "chw.nziza", "chw123", ROLE_CHW),
-            new UserSeed("Parent - Ruth Gwiza", "ruth.gwiza", "26082", ROLE_PARENT),
-            new UserSeed("Parent - Nziza Benjamin", "nzizabenjamin", "26240", ROLE_PARENT),
-            new UserSeed("Parent - Cyubahiro Eddy Prince", "cyubahiroeddyprince", "24881", ROLE_PARENT),
-            new UserSeed("Parent - Baraka Johnson Bright", "barakajohnsonbright", "25583", ROLE_PARENT),
-            new UserSeed("Parent - Tonkuba Decon", "tonkubadecon", "25713", ROLE_PARENT),
-            new UserSeed("Parent - Manira Theoneste", "maniratheoneste728", "26078", ROLE_PARENT),
-            new UserSeed("Parent - Kidda Vinah", "kiddavinah", "25231", ROLE_PARENT),
-            new UserSeed("Parent - Munezero Eugene", "munezeroeugene", "26506", ROLE_PARENT),
-            new UserSeed("Parent - Serge Dukuziyaremye", "sergedukuziyaremye", "26084", ROLE_PARENT),
-            new UserSeed("Parent - Ineza 74", "ineza74", "25948", ROLE_PARENT)
+            
+            // Community Health Workers
+            new UserSeed("CHW - Ruth Gwiza", "chwruth", "chw123", ROLE_CHW),
+            new UserSeed("CHW - Nziza Benjamin", "chwnziza", "chw123", ROLE_CHW),
+            new UserSeed("CHW - Test User", "chwtest", "chw123", ROLE_CHW),
+            
+            // Health Officer
+            new UserSeed("Health Officer", "healthofficer", "health123", ROLE_HEALTH_OFFICER),
+            new UserSeed("Health Officer - Supervisor", "supervisor", "super123", ROLE_HEALTH_OFFICER),
+            
+            // Parents/Guardians - Simple usernames and passwords
+            new UserSeed("Parent - Ruth Gwiza", "ruthgwiza", "parent123", ROLE_PARENT),
+            new UserSeed("Parent - Nziza Benjamin", "nzizabenjamin", "parent123", ROLE_PARENT),
+            new UserSeed("Parent - Cyubahiro Eddy", "cyubahiro", "parent123", ROLE_PARENT),
+            new UserSeed("Parent - Baraka Johnson", "barakajohnson", "parent123", ROLE_PARENT),
+            new UserSeed("Parent - Tonkuba Decon", "tonkubadecon", "parent123", ROLE_PARENT),
+            new UserSeed("Parent - Manira Theoneste", "maniratheoneste", "parent123", ROLE_PARENT),
+            new UserSeed("Parent - Kidda Vinah", "kiddavinah", "parent123", ROLE_PARENT),
+            new UserSeed("Parent - Munezero Eugene", "munezeroeugene", "parent123", ROLE_PARENT),
+            new UserSeed("Parent - Serge Dukuziyaremye", "sergedukuziyaremye", "parent123", ROLE_PARENT),
+            new UserSeed("Parent - Ineza", "ineza74", "parent123", ROLE_PARENT),
+            
+            // Test accounts for easy access
+            new UserSeed("Test CHW", "testchw", "test123", ROLE_CHW),
+            new UserSeed("Test Parent", "testparent", "test123", ROLE_PARENT)
     };
 
     public AuthManager(@NonNull Context context) {
@@ -59,20 +73,45 @@ public class AuthManager {
 
     /**
      * Seeds the database with curated demo accounts so first-time users can log in.
+     * This method ensures all default users are created with normalized usernames.
      */
     public void ensureSeedUsers() {
         new Thread(() -> {
-            for (UserSeed seed : DEFAULT_USERS) {
-                UserEntity existing = userDao.getUserByUsername(seed.username);
-                if (existing == null) {
-                    UserEntity user = new UserEntity(
-                        seed.username,
-                        seed.displayName,
-                        seed.password,
-                        seed.role
-                    );
-                    userDao.insertUser(user);
+            try {
+                // Wait a bit for database to be ready
+                Thread.sleep(500);
+                
+                for (UserSeed seed : DEFAULT_USERS) {
+                    try {
+                        // Normalize username to match login behavior
+                        String normalizedUsername = normalizeIdentifier(seed.username);
+                        String normalizedRole = normalizeRole(seed.role);
+                        
+                        UserEntity existing = userDao.getUserByUsername(normalizedUsername);
+                        if (existing == null) {
+                            UserEntity user = new UserEntity(
+                                normalizedUsername,
+                                seed.displayName,
+                                seed.password, // Password is stored as-is (not normalized)
+                                normalizedRole
+                            );
+                            userDao.insertUser(user);
+                            android.util.Log.d("AuthManager", "Seeded user: " + normalizedUsername + " (" + normalizedRole + ")");
+                        } else {
+                            // Update existing user to ensure correct role and password
+                            existing.name = seed.displayName;
+                            existing.password = seed.password;
+                            existing.role = normalizedRole;
+                            userDao.updateUser(existing);
+                            android.util.Log.d("AuthManager", "Updated user: " + normalizedUsername);
+                        }
+                    } catch (Exception e) {
+                        android.util.Log.e("AuthManager", "Error seeding user: " + seed.username, e);
+                    }
                 }
+                android.util.Log.d("AuthManager", "Finished seeding users");
+            } catch (Exception e) {
+                android.util.Log.e("AuthManager", "Error in ensureSeedUsers", e);
             }
         }).start();
     }

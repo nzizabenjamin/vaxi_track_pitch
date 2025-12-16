@@ -4,6 +4,7 @@ package com.finalprojectgroupae.immunization.databinding;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
@@ -24,6 +25,9 @@ public final class FragmentChildDetailBinding implements ViewBinding {
   public final LinearLayout containerTimeline;
 
   @NonNull
+  public final ImageView imageChildPhoto;
+
+  @NonNull
   public final TextView textCaregiver;
 
   @NonNull
@@ -42,12 +46,13 @@ public final class FragmentChildDetailBinding implements ViewBinding {
   public final TextView textVillage;
 
   private FragmentChildDetailBinding(@NonNull NestedScrollView rootView,
-      @NonNull LinearLayout containerTimeline, @NonNull TextView textCaregiver,
-      @NonNull TextView textChildName, @NonNull TextView textNextDue,
-      @NonNull TextView textNextVaccine, @NonNull TextView textTimelineHeader,
-      @NonNull TextView textVillage) {
+      @NonNull LinearLayout containerTimeline, @NonNull ImageView imageChildPhoto,
+      @NonNull TextView textCaregiver, @NonNull TextView textChildName,
+      @NonNull TextView textNextDue, @NonNull TextView textNextVaccine,
+      @NonNull TextView textTimelineHeader, @NonNull TextView textVillage) {
     this.rootView = rootView;
     this.containerTimeline = containerTimeline;
+    this.imageChildPhoto = imageChildPhoto;
     this.textCaregiver = textCaregiver;
     this.textChildName = textChildName;
     this.textNextDue = textNextDue;
@@ -89,6 +94,12 @@ public final class FragmentChildDetailBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.imageChildPhoto;
+      ImageView imageChildPhoto = ViewBindings.findChildViewById(rootView, id);
+      if (imageChildPhoto == null) {
+        break missingId;
+      }
+
       id = R.id.textCaregiver;
       TextView textCaregiver = ViewBindings.findChildViewById(rootView, id);
       if (textCaregiver == null) {
@@ -126,8 +137,8 @@ public final class FragmentChildDetailBinding implements ViewBinding {
       }
 
       return new FragmentChildDetailBinding((NestedScrollView) rootView, containerTimeline,
-          textCaregiver, textChildName, textNextDue, textNextVaccine, textTimelineHeader,
-          textVillage);
+          imageChildPhoto, textCaregiver, textChildName, textNextDue, textNextVaccine,
+          textTimelineHeader, textVillage);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

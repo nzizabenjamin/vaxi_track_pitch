@@ -12,7 +12,7 @@
         android:text="@string/section_reminders"
         android:textColor="@color/colorOnSurface"
         android:textSize="18sp"
-        android:textStyle="bold" />
+        android:textAppearance="@style/TextAppearance.App.Title" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerReminders"

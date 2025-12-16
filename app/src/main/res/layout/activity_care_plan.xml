@@ -36,9 +36,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Create Care Plan"
-                android:textAppearance="@style/TextAppearance.MaterialComponents.Headline6"
+                android:textAppearance="@style/TextAppearance.App.Headline"
                 android:textColor="@color/colorOnSurface"
-                android:textStyle="bold"
                 android:layout_marginBottom="16dp" />
 
             <com.google.android.material.textfield.TextInputLayout
@@ -120,9 +119,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Existing Care Plans"
-                android:textAppearance="@style/TextAppearance.MaterialComponents.Headline6"
+                android:textAppearance="@style/TextAppearance.App.Headline"
                 android:textColor="@color/colorOnSurface"
-                android:textStyle="bold"
                 android:layout_marginBottom="16dp" />
 
             <androidx.recyclerview.widget.RecyclerView

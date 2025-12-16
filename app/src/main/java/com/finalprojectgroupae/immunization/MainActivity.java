@@ -1,5 +1,6 @@
 package com.finalprojectgroupae.immunization;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
@@ -32,8 +33,13 @@ public class MainActivity extends AppCompatActivity {
     private AuthManager authManager;
 
     @Override
-    protected void attachBaseContext(android.content.Context newBase) {
-        super.attachBaseContext(com.finalprojectgroupae.immunization.utils.LanguageManager.applyLanguage(newBase));
+    protected void attachBaseContext(Context newBase) {
+        Context context = com.finalprojectgroupae.immunization.utils.LanguageManager.applyLanguage(newBase);
+        if (context != null) {
+            super.attachBaseContext(context);
+        } else {
+            super.attachBaseContext(newBase);
+        }
     }
 
     @Override

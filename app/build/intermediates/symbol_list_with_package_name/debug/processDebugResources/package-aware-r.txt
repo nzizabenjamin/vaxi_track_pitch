@@ -3596,6 +3596,7 @@ id frost
 id fullscreen_header
 id ghost_view
 id ghost_view_holder
+id glide_custom_view_target_tag
 id gone
 id graph
 id graph_wrap
@@ -3626,6 +3627,7 @@ id ifRoom
 id ignore
 id ignoreRequest
 id image
+id imageChildPhoto
 id immediateStop
 id included
 id indeterminate
@@ -4335,6 +4337,7 @@ string character_counter_content_description
 string character_counter_overflowed_content_description
 string character_counter_pattern
 string child_information
+string child_photo
 string clear_text_end_icon_content_description
 string copy
 string dashboard_filter_facility
@@ -4999,6 +5002,10 @@ style ShapeAppearanceOverlay_MaterialComponents_MaterialCalendar_Day
 style ShapeAppearanceOverlay_MaterialComponents_MaterialCalendar_Window_Fullscreen
 style ShapeAppearanceOverlay_MaterialComponents_MaterialCalendar_Year
 style ShapeAppearanceOverlay_MaterialComponents_TextInputLayout_FilledBox
+style TextAppearance_App_Body
+style TextAppearance_App_Caption
+style TextAppearance_App_Headline
+style TextAppearance_App_Title
 style TextAppearance_AppCompat
 style TextAppearance_AppCompat_Body1
 style TextAppearance_AppCompat_Body2

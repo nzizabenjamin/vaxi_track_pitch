@@ -27,7 +27,8 @@ public final class DemoDataProvider {
                         "Due 21 Jul",
                         "Due soon",
                         26,
-                        R.color.colorAccent
+                        R.color.colorAccent,
+                        "article-2419858-040235F2000005DC-868_634x473.jpg"
                 ),
                 new Child(
                         "26240",
@@ -38,7 +39,8 @@ public final class DemoDataProvider {
                         "Overdue since 10 Jul",
                         "Overdue 5 days",
                         30,
-                        R.color.colorWarning
+                        R.color.colorWarning,
+                        "OIP (1).webp"
                 ),
                 new Child(
                         "24881",

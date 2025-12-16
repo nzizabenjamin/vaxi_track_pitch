@@ -17,6 +17,7 @@ import com.finalprojectgroupae.immunization.data.AuthManager;
 import com.finalprojectgroupae.immunization.data.DemoDataProvider;
 import com.finalprojectgroupae.immunization.data.model.Child;
 import com.finalprojectgroupae.immunization.databinding.FragmentChildDetailBinding;
+import com.finalprojectgroupae.immunization.utils.ImageLoader;
 
 import java.util.List;
 
@@ -67,6 +68,15 @@ public class ChildDetailFragment extends Fragment {
         binding.textVillage.setText(getString(R.string.label_village) + ": " + featuredChild.getVillage());
         binding.textNextVaccine.setText("Next vaccine • " + featuredChild.getDueVaccine());
         binding.textNextDue.setText("Due date • " + featuredChild.getDueDate());
+
+        // Load child photo with exception handling
+        try {
+            String photoPath = featuredChild.getPhotoPath();
+            ImageLoader.loadPhoto(requireContext(), binding.imageChildPhoto, photoPath);
+        } catch (Exception e) {
+            // Exception already handled in ImageLoader
+            android.util.Log.e(TAG, "Error loading photo for featured child", e);
+        }
     }
 
     private void populateTimeline() {

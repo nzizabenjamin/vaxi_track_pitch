@@ -36,9 +36,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Coverage Analytics"
-                android:textAppearance="@style/TextAppearance.MaterialComponents.Headline5"
+                android:textAppearance="@style/TextAppearance.App.Headline"
                 android:textColor="@color/colorOnSurface"
-                android:textStyle="bold"
                 android:layout_marginBottom="8dp" />
 
             <TextView
@@ -54,7 +53,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
                 app:cardCornerRadius="8dp"
-                app:cardElevation="4dp">
+                app:cardElevation="2dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -66,9 +65,8 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="Overall Coverage"
-                        android:textAppearance="@style/TextAppearance.MaterialComponents.Headline6"
+                        android:textAppearance="@style/TextAppearance.App.Title"
                         android:textColor="@color/colorOnSurface"
-                        android:textStyle="bold"
                         android:layout_marginBottom="8dp" />
 
                     <TextView
@@ -76,9 +74,9 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="0%"
-                        android:textAppearance="@style/TextAppearance.MaterialComponents.Headline3"
+                        android:textAppearance="@style/TextAppearance.App.Headline"
                         android:textColor="?attr/colorPrimary"
-                        android:textStyle="bold" />
+ />
 
                 </LinearLayout>
 
@@ -89,7 +87,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
                 app:cardCornerRadius="8dp"
-                app:cardElevation="4dp">
+                app:cardElevation="2dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -101,9 +99,8 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="Patient Statistics"
-                        android:textAppearance="@style/TextAppearance.MaterialComponents.Headline6"
+                        android:textAppearance="@style/TextAppearance.App.Title"
                         android:textColor="@color/colorOnSurface"
-                        android:textStyle="bold"
                         android:layout_marginBottom="16dp" />
 
                     <LinearLayout
@@ -127,7 +124,7 @@
                             android:text="0"
                             android:textAppearance="@style/TextAppearance.MaterialComponents.Body1"
                             android:textColor="@color/colorOnSurface"
-                            android:textStyle="bold" />
+ />
 
                     </LinearLayout>
 
@@ -152,7 +149,7 @@
                             android:text="0"
                             android:textAppearance="@style/TextAppearance.MaterialComponents.Body1"
                             android:textColor="@color/colorOnSurface"
-                            android:textStyle="bold" />
+ />
 
                     </LinearLayout>
 
@@ -177,7 +174,7 @@
                             android:text="0"
                             android:textAppearance="@style/TextAppearance.MaterialComponents.Body1"
                             android:textColor="@color/colorOnSurface"
-                            android:textStyle="bold" />
+ />
 
                     </LinearLayout>
 
@@ -201,7 +198,7 @@
                             android:text="0"
                             android:textAppearance="@style/TextAppearance.MaterialComponents.Body1"
                             android:textColor="@color/colorOnSurface"
-                            android:textStyle="bold" />
+ />
 
                     </LinearLayout>
 
@@ -213,7 +210,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:cardCornerRadius="8dp"
-                app:cardElevation="4dp">
+                app:cardElevation="2dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -225,9 +222,8 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="Activity Statistics"
-                        android:textAppearance="@style/TextAppearance.MaterialComponents.Headline6"
+                        android:textAppearance="@style/TextAppearance.App.Title"
                         android:textColor="@color/colorOnSurface"
-                        android:textStyle="bold"
                         android:layout_marginBottom="16dp" />
 
                     <LinearLayout
@@ -251,7 +247,7 @@
                             android:text="0"
                             android:textAppearance="@style/TextAppearance.MaterialComponents.Body1"
                             android:textColor="@color/colorOnSurface"
-                            android:textStyle="bold" />
+ />
 
                     </LinearLayout>
 
@@ -276,7 +272,7 @@
                             android:text="0"
                             android:textAppearance="@style/TextAppearance.MaterialComponents.Body1"
                             android:textColor="@color/colorOnSurface"
-                            android:textStyle="bold" />
+ />
 
                     </LinearLayout>
 
@@ -300,7 +296,7 @@
                             android:text="0"
                             android:textAppearance="@style/TextAppearance.MaterialComponents.Body1"
                             android:textColor="@color/colorOnSurface"
-                            android:textStyle="bold" />
+ />
 
                     </LinearLayout>
 

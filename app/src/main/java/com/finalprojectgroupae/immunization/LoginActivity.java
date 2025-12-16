@@ -21,7 +21,12 @@ public class LoginActivity extends AppCompatActivity {
 
     @Override
     protected void attachBaseContext(Context newBase) {
-        super.attachBaseContext(com.finalprojectgroupae.immunization.utils.LanguageManager.applyLanguage(newBase));
+        Context context = com.finalprojectgroupae.immunization.utils.LanguageManager.applyLanguage(newBase);
+        if (context != null) {
+            super.attachBaseContext(context);
+        } else {
+            super.attachBaseContext(newBase);
+        }
     }
 
     @Override
@@ -31,9 +36,14 @@ public class LoginActivity extends AppCompatActivity {
         binding = ActivityLoginBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        authManager = new AuthManager(this);
-        authManager.ensureSeedUsers();
-        authManager.logout(); // force re-authentication on every fresh app launch
+        try {
+            authManager = new AuthManager(this);
+            authManager.ensureSeedUsers();
+            authManager.logout(); // force re-authentication on every fresh app launch
+        } catch (Exception e) {
+            android.util.Log.e("LoginActivity", "Error initializing AuthManager", e);
+            Toast.makeText(this, "Error initializing app. Please restart.", Toast.LENGTH_LONG).show();
+        }
 
         binding.roleToggle.addOnButtonCheckedListener(this::handleRoleToggleState);
         binding.roleToggle.check(binding.roleParent.getId());
