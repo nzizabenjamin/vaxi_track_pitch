@@ -7,12 +7,12 @@ import java.util.Date;
 
 /**
  * Auto-generated reminders for guardians
- * Enhanced version of Reminder with more functionality
+ * Notifications are sent to guardians, not directly to patients
  */
 public class Notification {
     private String notificationId;
     private String scheduledDoseId;  // Reference to ScheduledDose
-    private String recipientId;  // Guardian ID
+    private String recipientId;  // Guardian ID (not patient ID)
     private NotificationType type;
     private String message;
     private Date scheduledDate;  // When notification should be sent
@@ -45,11 +45,9 @@ public class Notification {
 
     /**
      * Sends the notification
-     * This would typically integrate with SMS, Email, Push, or WhatsApp services
      */
     public void sendNotification() {
         // Implementation would call appropriate notification service based on type
-        // This is a placeholder for actual notification sending logic
         this.sentDate = new Date();
         this.status = NotificationStatus.SENT;
     }
@@ -66,7 +64,6 @@ public class Notification {
 
     /**
      * Checks if notification is due to be sent
-     * @return true if scheduled date has arrived or passed
      */
     public boolean isDue() {
         if (scheduledDate == null) {

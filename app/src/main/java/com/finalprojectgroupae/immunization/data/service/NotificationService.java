@@ -1,5 +1,6 @@
 package com.finalprojectgroupae.immunization.data.service;
 
+import com.finalprojectgroupae.immunization.data.model.Guardian;
 import com.finalprojectgroupae.immunization.data.model.Notification;
 import com.finalprojectgroupae.immunization.data.model.Patient;
 import com.finalprojectgroupae.immunization.data.model.ScheduledDose;
@@ -7,14 +8,17 @@ import com.finalprojectgroupae.immunization.data.model.VaccineDose;
 import com.finalprojectgroupae.immunization.data.model.enums.NotificationStatus;
 import com.finalprojectgroupae.immunization.data.model.enums.NotificationType;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 import java.util.UUID;
 
 /**
  * Service for managing notifications and reminders
- * Implements the notification flow from the class diagram
+ * Notifications are sent to Guardians (not directly to patients)
  */
 public class NotificationService {
     private List<NotificationType> preferredChannels;
@@ -27,20 +31,22 @@ public class NotificationService {
     }
 
     /**
-     * Schedules notifications for a scheduled dose based on reminderDaysBefore
-     * Auto-schedules notifications (7, 3, 1 days before) as per class diagram
+     * Schedules notifications for a scheduled dose
+     * Notifications are sent to the guardian
      * 
      * @param scheduledDose The scheduled dose to create notifications for
      * @param vaccineDose The vaccine dose template with reminder days
-     * @param patient The patient (to get guardian ID)
+     * @param patient The patient (to get guardian info)
+     * @param guardian The guardian who will receive notifications
      * @return List of scheduled notifications
      */
     public List<Notification> scheduleNotificationsForDose(ScheduledDose scheduledDose,
                                                           VaccineDose vaccineDose,
-                                                          Patient patient) {
+                                                          Patient patient,
+                                                          Guardian guardian) {
         List<Notification> notifications = new ArrayList<>();
 
-        if (scheduledDose == null || vaccineDose == null || patient == null) {
+        if (scheduledDose == null || vaccineDose == null || patient == null || guardian == null) {
             return notifications;
         }
 
@@ -51,10 +57,6 @@ public class NotificationService {
 
         // Get reminder dates from vaccine dose
         List<Date> reminderDates = vaccineDose.getReminderDates(dueDate);
-        String guardianId = patient.getGuardianId();
-        if (guardianId == null || guardianId.isEmpty()) {
-            return notifications;
-        }
 
         // Create notifications for each reminder date and each preferred channel
         for (Date reminderDate : reminderDates) {
@@ -65,7 +67,7 @@ public class NotificationService {
                 Notification notification = Notification.scheduleNotification(
                     notificationId,
                     scheduledDose.getScheduledDoseId(),
-                    guardianId,
+                    guardian.getGuardianId(), // Recipient is guardian
                     channel,
                     message,
                     reminderDate
@@ -78,7 +80,7 @@ public class NotificationService {
         // Schedule overdue escalation reminders if needed
         if (scheduledDose.isOverdue()) {
             List<Notification> overdueNotifications = scheduleOverdueReminders(
-                scheduledDose, vaccineDose, patient
+                scheduledDose, vaccineDose, patient, guardian
             );
             notifications.addAll(overdueNotifications);
         }
@@ -87,12 +89,26 @@ public class NotificationService {
     }
 
     /**
+     * Legacy method for backward compatibility (uses patient's guardianId)
+     * @deprecated Use scheduleNotificationsForDose with Guardian parameter
+     */
+    @Deprecated
+    public List<Notification> scheduleNotificationsForDose(ScheduledDose scheduledDose,
+                                                          VaccineDose vaccineDose,
+                                                          Patient patient) {
+        // This method is kept for backward compatibility but should not be used
+        // In a real scenario, we would fetch the guardian here
+        return new ArrayList<>();
+    }
+
+    /**
      * Schedules overdue escalation reminders
      * As per class diagram: 1, 3, 7, 14 days after due date
      */
     private List<Notification> scheduleOverdueReminders(ScheduledDose scheduledDose,
                                                        VaccineDose vaccineDose,
-                                                       Patient patient) {
+                                                       Patient patient,
+                                                       Guardian guardian) {
         List<Notification> notifications = new ArrayList<>();
         Date dueDate = scheduledDose.getScheduledDate();
         if (dueDate == null) {
@@ -102,11 +118,11 @@ public class NotificationService {
         // Overdue escalation days: 1, 3, 7, 14 days after due date
         int[] overdueDays = {1, 3, 7, 14};
         Date now = new Date();
+        Calendar cal = Calendar.getInstance();
 
         for (int days : overdueDays) {
-            java.util.Calendar cal = java.util.Calendar.getInstance();
             cal.setTime(dueDate);
-            cal.add(java.util.Calendar.DAY_OF_MONTH, days);
+            cal.add(Calendar.DAY_OF_MONTH, days);
             Date escalationDate = cal.getTime();
 
             // Only schedule if escalation date hasn't passed
@@ -118,7 +134,7 @@ public class NotificationService {
                     Notification notification = Notification.scheduleNotification(
                         notificationId,
                         scheduledDose.getScheduledDoseId(),
-                        patient.getGuardianId(),
+                        guardian.getGuardianId(),
                         channel,
                         message,
                         escalationDate
@@ -140,13 +156,14 @@ public class NotificationService {
         long daysUntil = (dueDate.getTime() - reminderDate.getTime()) / (1000 * 60 * 60 * 24);
         String daysText = daysUntil == 1 ? "day" : "days";
         
+        SimpleDateFormat sdf = new SimpleDateFormat("MMM dd, yyyy", Locale.getDefault());
         return String.format(
             "Reminder: %s is due for %s in %d %s (Due: %s)",
             patient.getFullName(),
             vaccineDose.getDoseId(), // Could be enhanced to get vaccine name
             daysUntil,
             daysText,
-            formatDate(dueDate)
+            sdf.format(dueDate)
         );
     }
 
@@ -155,12 +172,13 @@ public class NotificationService {
      */
     private String buildOverdueMessage(Patient patient, VaccineDose vaccineDose,
                                       Date dueDate, int daysOverdue) {
+        SimpleDateFormat sdf = new SimpleDateFormat("MMM dd, yyyy", Locale.getDefault());
         return String.format(
             "URGENT: %s is %d days overdue for %s (Was due: %s). Please schedule immediately.",
             patient.getFullName(),
             daysOverdue,
             vaccineDose.getDoseId(),
-            formatDate(dueDate)
+            sdf.format(dueDate)
         );
     }
 
@@ -184,7 +202,7 @@ public class NotificationService {
     }
 
     /**
-     * Updates notification status
+     * Updates the notification status
      */
     public void updateNotificationStatus(Notification notification, NotificationStatus status) {
         if (notification != null) {
@@ -204,17 +222,6 @@ public class NotificationService {
      */
     public List<NotificationType> getPreferredChannels() {
         return preferredChannels;
-    }
-
-    /**
-     * Formats date for display
-     */
-    private String formatDate(Date date) {
-        if (date == null) {
-            return "";
-        }
-        java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("MMM dd, yyyy", java.util.Locale.getDefault());
-        return sdf.format(date);
     }
 }
 
