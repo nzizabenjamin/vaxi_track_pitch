@@ -1,5 +1,6 @@
 package com.finalprojectgroupae.immunization;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -19,9 +20,13 @@ public class LoginActivity extends AppCompatActivity {
     private AuthManager authManager;
 
     @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(com.finalprojectgroupae.immunization.utils.LanguageManager.applyLanguage(newBase));
+    }
+
+    @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         com.finalprojectgroupae.immunization.utils.ThemeManager.applyTheme(this);
-        com.finalprojectgroupae.immunization.utils.LanguageManager.applyLanguage(this);
         super.onCreate(savedInstanceState);
         binding = ActivityLoginBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());

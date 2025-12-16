@@ -35,9 +35,13 @@ public class RecordImmunizationActivity extends AppCompatActivity {
     private List<String> childIds;
 
     @Override
+    protected void attachBaseContext(android.content.Context newBase) {
+        super.attachBaseContext(com.finalprojectgroupae.immunization.utils.LanguageManager.applyLanguage(newBase));
+    }
+
+    @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         com.finalprojectgroupae.immunization.utils.ThemeManager.applyTheme(this);
-        com.finalprojectgroupae.immunization.utils.LanguageManager.applyLanguage(this);
         super.onCreate(savedInstanceState);
         binding = ActivityRecordImmunizationBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());

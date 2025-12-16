@@ -21,9 +21,13 @@ public class ForgotPasswordActivity extends AppCompatActivity {
     private UserRepository userRepository;
 
     @Override
+    protected void attachBaseContext(android.content.Context newBase) {
+        super.attachBaseContext(com.finalprojectgroupae.immunization.utils.LanguageManager.applyLanguage(newBase));
+    }
+
+    @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         com.finalprojectgroupae.immunization.utils.ThemeManager.applyTheme(this);
-        com.finalprojectgroupae.immunization.utils.LanguageManager.applyLanguage(this);
         super.onCreate(savedInstanceState);
         binding = ActivityForgotPasswordBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());

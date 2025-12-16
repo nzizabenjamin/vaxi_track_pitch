@@ -18,20 +18,23 @@ public class LanguageManager {
     
     /**
      * Applies the saved language preference to the context.
+     * This method wraps the context with the selected locale.
+     * Use this in attachBaseContext() of activities.
      */
-    public static void applyLanguage(Context context) {
-        SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        String language = prefs.getString(KEY_LANGUAGE, LANGUAGE_ENGLISH);
-        setLocale(context, language);
+    public static Context applyLanguage(Context context) {
+        return updateContext(context);
     }
     
     /**
      * Sets the language and saves it to preferences.
+     * Note: Activity will be recreated to apply the new language.
      */
     public static void setLanguage(Context context, String languageCode) {
         SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
         prefs.edit().putString(KEY_LANGUAGE, languageCode).apply();
-        setLocale(context, languageCode);
+        // Set default locale for the app
+        Locale locale = new Locale(languageCode);
+        Locale.setDefault(locale);
     }
     
     /**
