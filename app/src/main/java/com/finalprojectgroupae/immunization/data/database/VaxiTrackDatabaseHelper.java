@@ -10,9 +10,11 @@ import android.database.sqlite.SQLiteOpenHelper;
  */
 public class VaxiTrackDatabaseHelper extends SQLiteOpenHelper {
     private static final String DATABASE_NAME = "vaxitrack.db";
-    private static final int DATABASE_VERSION = 1;
+    private static final int DATABASE_VERSION = 2; // Incremented for new tables
 
     // Table names
+    public static final String TABLE_USER = "user";
+    public static final String TABLE_GUARDIAN = "guardian";
     public static final String TABLE_VACCINE_DEFINITION = "vaccine_definition";
     public static final String TABLE_VACCINE_DOSE = "vaccine_dose";
     public static final String TABLE_PATIENT = "patient";
@@ -21,6 +23,38 @@ public class VaxiTrackDatabaseHelper extends SQLiteOpenHelper {
     public static final String TABLE_IMMUNIZATION = "immunization";
     public static final String TABLE_APPOINTMENT = "appointment";
     public static final String TABLE_NOTIFICATION = "notification";
+
+    // User table
+    private static final String CREATE_TABLE_USER = "CREATE TABLE " + TABLE_USER + " (" +
+            "user_id TEXT PRIMARY KEY, " +
+            "username TEXT UNIQUE NOT NULL, " +
+            "password TEXT NOT NULL, " +
+            "first_name TEXT NOT NULL, " +
+            "last_name TEXT NOT NULL, " +
+            "email TEXT, " +
+            "phone_number TEXT, " +
+            "role TEXT NOT NULL, " +
+            "created_by TEXT, " +
+            "created_at INTEGER NOT NULL, " +
+            "is_active INTEGER DEFAULT 1, " +
+            "FOREIGN KEY(created_by) REFERENCES " + TABLE_USER + "(user_id)" +
+            ")";
+
+    // Guardian table
+    private static final String CREATE_TABLE_GUARDIAN = "CREATE TABLE " + TABLE_GUARDIAN + " (" +
+            "guardian_id TEXT PRIMARY KEY, " +
+            "user_id TEXT UNIQUE, " +
+            "first_name TEXT NOT NULL, " +
+            "last_name TEXT NOT NULL, " +
+            "phone_number TEXT, " +
+            "email TEXT, " +
+            "address TEXT, " +
+            "relationship TEXT, " +
+            "created_by TEXT NOT NULL, " +
+            "created_at INTEGER NOT NULL, " +
+            "FOREIGN KEY(user_id) REFERENCES " + TABLE_USER + "(user_id), " +
+            "FOREIGN KEY(created_by) REFERENCES " + TABLE_USER + "(user_id)" +
+            ")";
 
     // VaccineDefinition table
     private static final String CREATE_TABLE_VACCINE_DEFINITION = "CREATE TABLE " + TABLE_VACCINE_DEFINITION + " (" +
@@ -44,13 +78,17 @@ public class VaxiTrackDatabaseHelper extends SQLiteOpenHelper {
             "FOREIGN KEY(vaccine_def_id) REFERENCES " + TABLE_VACCINE_DEFINITION + "(vaccine_def_id)" +
             ")";
 
-    // Patient table
+    // Patient table (updated with created_by)
     private static final String CREATE_TABLE_PATIENT = "CREATE TABLE " + TABLE_PATIENT + " (" +
             "patient_id TEXT PRIMARY KEY, " +
             "first_name TEXT NOT NULL, " +
             "last_name TEXT NOT NULL, " +
             "date_of_birth INTEGER NOT NULL, " + // Stored as timestamp
-            "guardian_id TEXT" +
+            "guardian_id TEXT NOT NULL, " +
+            "created_by TEXT NOT NULL, " +
+            "created_at INTEGER NOT NULL, " +
+            "FOREIGN KEY(guardian_id) REFERENCES " + TABLE_GUARDIAN + "(guardian_id), " +
+            "FOREIGN KEY(created_by) REFERENCES " + TABLE_USER + "(user_id)" +
             ")";
 
     // CarePlan table
@@ -78,7 +116,7 @@ public class VaxiTrackDatabaseHelper extends SQLiteOpenHelper {
             "FOREIGN KEY(patient_id) REFERENCES " + TABLE_PATIENT + "(patient_id)" +
             ")";
 
-    // Immunization table
+    // Immunization table (updated with administered_by as CHW userId)
     private static final String CREATE_TABLE_IMMUNIZATION = "CREATE TABLE " + TABLE_IMMUNIZATION + " (" +
             "immunization_id TEXT PRIMARY KEY, " +
             "patient_id TEXT NOT NULL, " +
@@ -86,10 +124,11 @@ public class VaxiTrackDatabaseHelper extends SQLiteOpenHelper {
             "vaccine_code TEXT NOT NULL, " +
             "administered_date INTEGER NOT NULL, " +
             "lot_number TEXT, " +
-            "administered_by TEXT, " +
+            "administered_by TEXT NOT NULL, " + // CHW userId
             "status TEXT DEFAULT 'completed', " +
             "FOREIGN KEY(patient_id) REFERENCES " + TABLE_PATIENT + "(patient_id), " +
-            "FOREIGN KEY(scheduled_dose_id) REFERENCES " + TABLE_SCHEDULED_DOSE + "(scheduled_dose_id)" +
+            "FOREIGN KEY(scheduled_dose_id) REFERENCES " + TABLE_SCHEDULED_DOSE + "(scheduled_dose_id), " +
+            "FOREIGN KEY(administered_by) REFERENCES " + TABLE_USER + "(user_id)" +
             ")";
 
     // Appointment table
@@ -107,13 +146,14 @@ public class VaxiTrackDatabaseHelper extends SQLiteOpenHelper {
     private static final String CREATE_TABLE_NOTIFICATION = "CREATE TABLE " + TABLE_NOTIFICATION + " (" +
             "notification_id TEXT PRIMARY KEY, " +
             "scheduled_dose_id TEXT NOT NULL, " +
-            "recipient_id TEXT NOT NULL, " +
+            "recipient_id TEXT NOT NULL, " + // Guardian ID
             "type TEXT NOT NULL, " +
             "message TEXT NOT NULL, " +
             "scheduled_date INTEGER NOT NULL, " +
             "sent_date INTEGER, " +
             "status TEXT DEFAULT 'PENDING', " +
-            "FOREIGN KEY(scheduled_dose_id) REFERENCES " + TABLE_SCHEDULED_DOSE + "(scheduled_dose_id)" +
+            "FOREIGN KEY(scheduled_dose_id) REFERENCES " + TABLE_SCHEDULED_DOSE + "(scheduled_dose_id), " +
+            "FOREIGN KEY(recipient_id) REFERENCES " + TABLE_GUARDIAN + "(guardian_id)" +
             ")";
 
     public VaxiTrackDatabaseHelper(Context context) {
@@ -122,6 +162,8 @@ public class VaxiTrackDatabaseHelper extends SQLiteOpenHelper {
 
     @Override
     public void onCreate(SQLiteDatabase db) {
+        db.execSQL(CREATE_TABLE_USER);
+        db.execSQL(CREATE_TABLE_GUARDIAN);
         db.execSQL(CREATE_TABLE_VACCINE_DEFINITION);
         db.execSQL(CREATE_TABLE_VACCINE_DOSE);
         db.execSQL(CREATE_TABLE_PATIENT);
@@ -143,6 +185,8 @@ public class VaxiTrackDatabaseHelper extends SQLiteOpenHelper {
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_PATIENT);
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_VACCINE_DOSE);
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_VACCINE_DEFINITION);
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_GUARDIAN);
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_USER);
         onCreate(db);
     }
 }
