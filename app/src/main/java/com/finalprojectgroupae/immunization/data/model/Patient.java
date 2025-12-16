@@ -5,32 +5,38 @@ import java.util.Date;
 
 /**
  * Patient model representing a child in the immunization system
- * Enhanced version of the Child model with additional functionality
+ * Enhanced to link to Guardian and track CHW who created it
  */
 public class Patient {
     private String patientId;
     private String firstName;
     private String lastName;
     private Date dateOfBirth;
-    private String guardianId;
+    private String guardianId; // Reference to Guardian
+    private String createdBy; // CHW userId who created this patient
+    private Date createdAt;
 
     public Patient() {
+        this.createdAt = new Date();
     }
 
-    public Patient(String patientId, String firstName, String lastName, Date dateOfBirth, String guardianId) {
+    public Patient(String patientId, String firstName, String lastName, Date dateOfBirth,
+                  String guardianId, String createdBy) {
         this.patientId = patientId;
         this.firstName = firstName;
         this.lastName = lastName;
         this.dateOfBirth = dateOfBirth;
         this.guardianId = guardianId;
+        this.createdBy = createdBy;
+        this.createdAt = new Date();
     }
 
     /**
-     * Registers a new patient
+     * Registers a new patient (must be created by CHW and assigned to a guardian)
      */
     public static Patient registerPatient(String patientId, String firstName, String lastName,
-                                          Date dateOfBirth, String guardianId) {
-        return new Patient(patientId, firstName, lastName, dateOfBirth, guardianId);
+                                          Date dateOfBirth, String guardianId, String createdByCHW) {
+        return new Patient(patientId, firstName, lastName, dateOfBirth, guardianId, createdByCHW);
     }
 
     /**
@@ -108,6 +114,22 @@ public class Patient {
 
     public void setGuardianId(String guardianId) {
         this.guardianId = guardianId;
+    }
+
+    public String getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Date getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(Date createdAt) {
+        this.createdAt = createdAt;
     }
 }
 
