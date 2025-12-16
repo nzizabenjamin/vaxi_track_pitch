@@ -41,7 +41,6 @@ public class Appointment {
         this.mode = mode;
         this.modeColorRes = modeColorRes;
         this.status = "SCHEDULED";
-        // Parse date string if needed
         try {
             java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.getDefault());
             this.appointmentDate = sdf.parse(date);
@@ -89,7 +88,7 @@ public class Appointment {
             return false;
         }
         Date now = new Date();
-        return appointmentDate.after(now) && 
+        return appointmentDate.after(now) &&
                (status.equals("SCHEDULED") || status.equals("CONFIRMED"));
     }
 
@@ -183,3 +182,4 @@ public class Appointment {
         this.modeColorRes = modeColorRes;
     }
 }
+

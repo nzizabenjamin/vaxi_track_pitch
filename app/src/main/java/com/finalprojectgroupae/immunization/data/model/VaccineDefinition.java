@@ -1,7 +1,5 @@
 package com.finalprojectgroupae.immunization.data.model;
 
-import java.util.Date;
-
 /**
  * Master list of all vaccines (e.g., BCG, Penta, MMR)
  * Represents the definition/template for a vaccine

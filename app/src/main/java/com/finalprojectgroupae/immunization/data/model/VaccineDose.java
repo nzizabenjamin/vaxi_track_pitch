@@ -45,8 +45,6 @@ public class VaccineDose {
 
     /**
      * Calculates the due date based on birth date
-     * @param birthDate The patient's birth date
-     * @return The calculated due date for this dose
      */
     public Date calculateDueDate(Date birthDate) {
         Calendar cal = Calendar.getInstance();
@@ -57,13 +55,10 @@ public class VaccineDose {
 
     /**
      * Gets list of reminder dates before the due date
-     * @param dueDate The due date for the dose
-     * @return List of reminder dates
      */
     public List<Date> getReminderDates(Date dueDate) {
         List<Date> reminderDates = new ArrayList<>();
         Calendar cal = Calendar.getInstance();
-        cal.setTime(dueDate);
 
         for (Integer daysBefore : reminderDaysBefore) {
             Calendar reminderCal = Calendar.getInstance();

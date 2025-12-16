@@ -5,6 +5,7 @@ import java.util.Date;
 /**
  * Actual immunization record when a vaccine is administered
  * Records the completion of a ScheduledDose
+ * administered_by is CHW userId
  */
 public class Immunization {
     private String immunizationId;
@@ -13,7 +14,7 @@ public class Immunization {
     private String vaccineCode;  // CVX code
     private Date administeredDate;
     private String lotNumber;
-    private String administeredBy;  // CHW ID
+    private String administeredBy;  // CHW userId
     private String status;  // e.g., "completed", "not-done"
 
     public Immunization() {
@@ -55,24 +56,20 @@ public class Immunization {
     }
 
     /**
-     * Validates the lot number format (basic validation)
-     * @return true if lot number is valid
+     * Validates the lot number format
      */
     public boolean validateLotNumber() {
         if (lotNumber == null || lotNumber.trim().isEmpty()) {
             return false;
         }
-        // Basic validation: lot number should be alphanumeric and at least 3 characters
         return lotNumber.matches("^[A-Za-z0-9]{3,}$");
     }
 
     /**
      * Syncs this immunization record to FHIR server
-     * This would typically call a FHIR service
      */
     public void syncToFHIR() {
         // Implementation would call FHIR API service
-        // This is a placeholder for the actual FHIR sync logic
     }
 
     // Getters and Setters

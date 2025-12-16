@@ -38,19 +38,13 @@ public class ScheduledDose {
     }
 
     /**
-     * Schedules reminders for this dose based on reminderDaysBefore from VaccineDose
+     * Schedules reminders for this dose
      */
     public void scheduleReminders(List<Integer> reminderDaysBefore) {
         if (reminderDaysBefore == null || scheduledDate == null) {
             return;
         }
-
-        Calendar cal = Calendar.getInstance();
-        for (Integer daysBefore : reminderDaysBefore) {
-            cal.setTime(scheduledDate);
-            cal.add(Calendar.DAY_OF_MONTH, -daysBefore);
-            // Reminders will be scheduled by NotificationService
-        }
+        // Reminders will be scheduled by NotificationService
     }
 
     /**
@@ -63,7 +57,6 @@ public class ScheduledDose {
 
     /**
      * Checks if the dose is overdue
-     * @return true if scheduled date has passed and status is not COMPLETED
      */
     public boolean isOverdue() {
         if (scheduledDate == null || status == DoseStatus.COMPLETED || status == DoseStatus.CANCELLED) {
@@ -75,9 +68,7 @@ public class ScheduledDose {
     }
 
     /**
-     * Gets the next reminder date based on reminder days before
-     * @param reminderDaysBefore List of days before scheduled date for reminders
-     * @return Next reminder date or null if all reminders have passed
+     * Gets the next reminder date
      */
     public Date getNextReminderDate(List<Integer> reminderDaysBefore) {
         if (reminderDaysBefore == null || scheduledDate == null) {
@@ -93,7 +84,6 @@ public class ScheduledDose {
             Date reminderDate = cal.getTime();
 
             if (reminderDate.after(now) || reminderDate.equals(now)) {
-                // Check if this reminder has already been sent
                 boolean alreadySent = false;
                 for (Date sentDate : remindersSent) {
                     Calendar sentCal = Calendar.getInstance();
@@ -125,7 +115,7 @@ public class ScheduledDose {
         if (scheduledDate != null) {
             if (scheduledDate.before(now)) {
                 this.status = DoseStatus.OVERDUE;
-            } else if (scheduledDate.equals(now) || 
+            } else if (scheduledDate.equals(now) ||
                       (scheduledDate.getTime() - now.getTime()) <= 86400000) { // Within 24 hours
                 this.status = DoseStatus.DUE;
             } else {
