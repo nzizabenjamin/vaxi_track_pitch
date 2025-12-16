@@ -8,10 +8,10 @@
                     "from": {
                         "startLines": "1",
                         "startColumns": "4",
-                        "startOffsets": "16",
+                        "startOffsets": "17",
                         "endLines": "53",
                         "endColumns": "12",
-                        "endOffsets": "4164"
+                        "endOffsets": "4217"
                     },
                     "to": {
                         "startLines": "79",
