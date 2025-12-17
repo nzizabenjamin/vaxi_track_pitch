@@ -449,7 +449,7 @@ This project is developed for educational purposes as part of a group project.
 - Tonkuba Decon (25713)
 - Manira Theoneste (26078)
 - Kidda Vinah (25231)
-- Munezero Eugene (26506)
+- Munezero Eugene (26509)
 - Serge Dukuziyaremye (26084)
 - Ineza 74 (25948)
 
