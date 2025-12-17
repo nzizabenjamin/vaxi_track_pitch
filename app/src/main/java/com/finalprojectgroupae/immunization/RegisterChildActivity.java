@@ -10,15 +10,18 @@ import android.widget.Toast;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.finalprojectgroupae.immunization.app.VaxiTrackApplication;
 import com.finalprojectgroupae.immunization.data.AuthManager;
 import com.finalprojectgroupae.immunization.data.database.entity.ChildEntity;
 import com.finalprojectgroupae.immunization.data.database.entity.UserEntity;
+import com.finalprojectgroupae.immunization.data.manager.VaxiTrackManager;
 import com.finalprojectgroupae.immunization.data.repository.ChildRepository;
 import com.finalprojectgroupae.immunization.data.repository.UserRepository;
 import com.finalprojectgroupae.immunization.databinding.ActivityRegisterChildBinding;
 
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
+import java.util.Date;
 import java.util.Locale;
 import java.util.UUID;
 
@@ -32,6 +35,7 @@ public class RegisterChildActivity extends AppCompatActivity {
     private ChildRepository childRepository;
     private UserRepository userRepository;
     private AuthManager authManager;
+    private VaxiTrackManager vaxiTrackManager;
     private Calendar selectedBirthDate;
     private SimpleDateFormat dateFormat;
 
@@ -52,6 +56,7 @@ public class RegisterChildActivity extends AppCompatActivity {
         childRepository = new ChildRepository(this);
         userRepository = new UserRepository(this);
         authManager = new AuthManager(this);
+        vaxiTrackManager = VaxiTrackApplication.getVaxiTrackManager();
         selectedBirthDate = Calendar.getInstance();
         dateFormat = new SimpleDateFormat("MMM dd, yyyy", Locale.getDefault());
 
@@ -178,7 +183,7 @@ public class RegisterChildActivity extends AppCompatActivity {
 
         // Create guardian/parent user account first
         // Use CHW-provided username (already validated above)
-        createGuardianAccount(guardianUsername, guardianName, guardianPassword, childId, child);
+        createGuardianAccount(guardianUsername, guardianName, guardianPassword, childId, child, guardianEmail, guardianAddress);
     }
 
     private String determineInitialVaccine(int ageInMonths) {
@@ -217,15 +222,15 @@ public class RegisterChildActivity extends AppCompatActivity {
     /**
      * Creates a guardian/parent user account and then registers the child.
      */
-    private void createGuardianAccount(String username, final String guardianName, String password, 
-                                      String childId, final ChildEntity child) {
+    private void createGuardianAccount(String username, final String guardianName, final String password, 
+                                      String childId, final ChildEntity child, final String guardianEmail, final String guardianAddress) {
         // Check if user already exists
         userRepository.getUserByUsername(username, new UserRepository.RepositoryCallback<UserEntity>() {
             @Override
             public void onSuccess(UserEntity existingUser) {
                 if (existingUser != null) {
                     // User exists, just register the child
-                    registerChildEntity(childId, child, username);
+                    registerChildEntity(childId, child, username, password, guardianEmail, guardianAddress);
                 } else {
                     // Create new user account
                     UserEntity guardianUser = new UserEntity(
@@ -238,7 +243,7 @@ public class RegisterChildActivity extends AppCompatActivity {
                         @Override
                         public void onSuccess(Void result) {
                             // User created, now register child
-                            registerChildEntity(childId, child, username);
+                            registerChildEntity(childId, child, username, password, guardianEmail, guardianAddress);
                         }
 
                         @Override
@@ -265,7 +270,7 @@ public class RegisterChildActivity extends AppCompatActivity {
                 userRepository.insertUser(guardianUser, new UserRepository.RepositoryCallback<Void>() {
                     @Override
                     public void onSuccess(Void result) {
-                        registerChildEntity(childId, child, username);
+                        registerChildEntity(childId, child, username, password, guardianEmail, guardianAddress);
                     }
 
                     @Override
@@ -283,24 +288,15 @@ public class RegisterChildActivity extends AppCompatActivity {
 
     /**
      * Registers the child entity after guardian account is created.
+     * Also creates Patient and Guardian records in VaxiTrackRepository for business logic.
      */
-    private void registerChildEntity(String childId, final ChildEntity child, final String guardianUsername) {
+    private void registerChildEntity(String childId, final ChildEntity child, final String guardianUsername, 
+                                    final String guardianPassword, final String guardianEmail, final String guardianAddress) {
         childRepository.insertChild(child, new ChildRepository.RepositoryCallback<Void>() {
             @Override
             public void onSuccess(Void result) {
-                runOnUiThread(() -> {
-                    Toast.makeText(RegisterChildActivity.this,
-                        "Child and guardian account registered successfully!\n" +
-                        "Guardian can login with username: " + guardianUsername,
-                        Toast.LENGTH_LONG).show();
-                    
-                    // Generate schedule for the child
-                    com.finalprojectgroupae.immunization.service.ScheduleGenerationService scheduleService =
-                        new com.finalprojectgroupae.immunization.service.ScheduleGenerationService(RegisterChildActivity.this);
-                    scheduleService.generateScheduleForChild(childId);
-                    
-                    finish();
-                });
+                // Also create Patient and Guardian in VaxiTrackRepository for unified data model
+                createPatientAndGuardianInVaxiTrack(childId, child, guardianUsername, guardianPassword, guardianEmail, guardianAddress);
             }
 
             @Override
@@ -311,6 +307,137 @@ public class RegisterChildActivity extends AppCompatActivity {
                 });
             }
         });
+    }
+    
+    /**
+     * Creates Patient and Guardian records in VaxiTrackRepository to unify data model.
+     */
+    private void createPatientAndGuardianInVaxiTrack(String childId, ChildEntity child, String guardianUsername, 
+                                                    String guardianPassword, String guardianEmail, String guardianAddress) {
+        try {
+            // Get CHW user ID
+            String chwUsername = authManager.getActiveUsername();
+            if (chwUsername == null) {
+                runOnUiThread(() -> {
+                    Toast.makeText(RegisterChildActivity.this,
+                        "Error: CHW user not found", Toast.LENGTH_SHORT).show();
+                });
+                return;
+            }
+            
+            com.finalprojectgroupae.immunization.data.model.User chwUser = 
+                vaxiTrackManager.getUserService().getUserByUsername(chwUsername);
+            if (chwUser == null) {
+                runOnUiThread(() -> {
+                    Toast.makeText(RegisterChildActivity.this,
+                        "Error: CHW user not found", Toast.LENGTH_SHORT).show();
+                });
+                return;
+            }
+            
+            // Parse child name (assume format: "FirstName LastName" or just "Name")
+            String[] nameParts = child.name.split("\\s+", 2);
+            String firstName = nameParts.length > 0 ? nameParts[0] : child.name;
+            String lastName = nameParts.length > 1 ? nameParts[1] : "";
+            
+            // Parse guardian info from caregiver field (format: "Name|Phone|Email|Address")
+            String[] guardianParts = child.caregiver.split("\\|");
+            String guardianFullName = guardianParts.length > 0 ? guardianParts[0] : "";
+            String guardianPhone = guardianParts.length > 1 ? guardianParts[1] : "";
+            
+            // Parse guardian name
+            String[] guardianNameParts = guardianFullName.split("\\s+", 2);
+            String guardianFirstName = guardianNameParts.length > 0 ? guardianNameParts[0] : "";
+            String guardianLastName = guardianNameParts.length > 1 ? guardianNameParts[1] : "";
+            
+            // Use passed email and address if available, otherwise fallback to parsed values
+            if (guardianEmail == null || guardianEmail.isEmpty()) {
+                guardianEmail = guardianParts.length > 2 ? guardianParts[2] : "";
+            }
+            if (guardianAddress == null || guardianAddress.isEmpty()) {
+                guardianAddress = guardianParts.length > 3 ? guardianParts[3] : "";
+            }
+            
+            // Parse birth date
+            Date birthDate = null;
+            if (child.birthDate != null && !child.birthDate.isEmpty()) {
+                try {
+                    SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
+                    birthDate = sdf.parse(child.birthDate);
+                } catch (Exception e) {
+                    birthDate = new Date(); // Fallback to today
+                }
+            } else {
+                birthDate = new Date(); // Fallback to today
+            }
+            
+            // Get guardian password from UserEntity
+            UserEntity guardianUserEntity = null;
+            try {
+                // We need to get the password - it's stored in UserEntity
+                // For now, we'll create guardian with a default relationship
+                // The guardian user account already exists in Room database
+                String relationship = "Parent"; // Default relationship
+                
+                // Create Guardian using VaxiTrackManager
+                // Note: This will also create a User in VaxiTrackRepository, but we already have one in Room
+                // In production, you might want to sync or use a single source of truth
+                com.finalprojectgroupae.immunization.data.model.Guardian guardian = 
+                    vaxiTrackManager.createParent(
+                        chwUser.getUserId(),
+                        guardianUsername,
+                        guardianPassword, // Password needed for User creation in VaxiTrackRepository
+                        guardianFirstName,
+                        guardianLastName,
+                        guardianEmail,
+                        guardianPhone,
+                        guardianAddress,
+                        relationship
+                    );
+                
+                if (guardian != null) {
+                    // Create Patient using VaxiTrackManager
+                    com.finalprojectgroupae.immunization.data.model.CarePlan carePlan = 
+                        vaxiTrackManager.registerPatient(
+                            chwUser.getUserId(),
+                            firstName,
+                            lastName,
+                            birthDate,
+                            guardian.getGuardianId()
+                        );
+                    
+                    // Success - both Patient and Guardian created
+                    runOnUiThread(() -> {
+                        Toast.makeText(RegisterChildActivity.this,
+                            "Child and guardian account registered successfully!\n" +
+                            "Guardian can login with username: " + guardianUsername,
+                            Toast.LENGTH_LONG).show();
+                        
+                        // Generate schedule for the child (Room database)
+                        com.finalprojectgroupae.immunization.service.ScheduleGenerationService scheduleService =
+                            new com.finalprojectgroupae.immunization.service.ScheduleGenerationService(RegisterChildActivity.this);
+                        scheduleService.generateScheduleForChild(childId);
+                        
+                        finish();
+                    });
+                } else {
+                    runOnUiThread(() -> {
+                        Toast.makeText(RegisterChildActivity.this,
+                            "Error creating guardian record", Toast.LENGTH_SHORT).show();
+                    });
+                }
+            } catch (Exception e) {
+                runOnUiThread(() -> {
+                    Toast.makeText(RegisterChildActivity.this,
+                        "Error creating patient/guardian: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                });
+            }
+        } catch (Exception e) {
+            runOnUiThread(() -> {
+                Toast.makeText(RegisterChildActivity.this,
+                    "Error: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+            });
+        }
     }
 
     @Override

@@ -17,14 +17,20 @@ import com.finalprojectgroupae.immunization.data.AuthManager;
 import com.finalprojectgroupae.immunization.data.manager.VaxiTrackManager;
 import com.finalprojectgroupae.immunization.data.model.Patient;
 import com.finalprojectgroupae.immunization.data.model.ScheduledDose;
+import com.finalprojectgroupae.immunization.data.repository.ChildRepository;
+import com.finalprojectgroupae.immunization.data.database.entity.ChildEntity;
 import com.finalprojectgroupae.immunization.databinding.FragmentHomeBinding;
 import com.finalprojectgroupae.immunization.ui.adapters.ChildRosterAdapter;
+import com.finalprojectgroupae.immunization.data.repository.CarePlanRepository;
+import com.finalprojectgroupae.immunization.data.database.entity.CarePlanEntity;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 
 public class HomeFragment extends Fragment {
 
@@ -33,6 +39,8 @@ public class HomeFragment extends Fragment {
     private FragmentHomeBinding binding;
     private ChildRosterAdapter rosterAdapter;
     private VaxiTrackManager vaxiTrackManager;
+    private ChildRepository childRepository;
+    private CarePlanRepository carePlanRepository;
 
     @Nullable
     @Override
@@ -45,6 +53,8 @@ public class HomeFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         vaxiTrackManager = VaxiTrackApplication.getVaxiTrackManager();
+        childRepository = new ChildRepository(requireContext());
+        carePlanRepository = new CarePlanRepository(requireContext());
         setupRecyclerView();
         populateHeroCard();
         setupListeners();
@@ -79,16 +89,36 @@ public class HomeFragment extends Fragment {
                         }
                     }
                 }
-            } else if (AuthManager.ROLE_CHW.equals(role) || AuthManager.ROLE_ADMIN.equals(role)) {
-                // For CHW/Admin, get all patients
+            } else if (AuthManager.ROLE_CHW.equals(role)) {
+                // For CHW, get patients they created
+                String username = authManager.getActiveUsername();
+                if (username != null) {
+                    com.finalprojectgroupae.immunization.data.model.User user =
+                            vaxiTrackManager.getUserService().getUserByUsername(username);
+                    if (user != null) {
+                        patients = vaxiTrackManager.getPatientsByCHW(user.getUserId());
+                    }
+                }
+            } else if (AuthManager.ROLE_ADMIN.equals(role)) {
+                // Admin sees all patients
                 patients = vaxiTrackManager.getAllPatients();
             }
             
             // Convert Patient to Child for adapter (temporary compatibility)
-            rosterAdapter.submitList(convertPatientsToChildren(patients));
+            if (patients != null && !patients.isEmpty()) {
+                rosterAdapter.submitList(convertPatientsToChildren(patients));
+            } else {
+                // Fallback: load children stored via Room ChildRepository (e.g., created from CarePlanActivity)
+                List<com.finalprojectgroupae.immunization.data.model.Child> roomChildren = loadChildrenFromRoom();
+                rosterAdapter.submitList(roomChildren);
+            }
+
+            // Debug visibility: log what we loaded
+            android.util.Log.d(TAG, "Loaded patients for role=" + role + ": " + patients.size());
         } catch (Exception e) {
             // If error, show empty list
             rosterAdapter.submitList(new ArrayList<>());
+            android.util.Log.e(TAG, "Failed to load patients", e);
         }
     }
 
@@ -117,21 +147,111 @@ public class HomeFragment extends Fragment {
             String caregiver = guardian != null ? 
                 guardian.getFirstName() + " " + guardian.getLastName() : "Unknown";
             
-            // Create Child object for compatibility
-            com.finalprojectgroupae.immunization.data.model.Child child = 
-                new com.finalprojectgroupae.immunization.data.model.Child();
-            child.setId(patient.getPatientId());
-            child.setName(patient.getFirstName() + " " + patient.getLastName());
-            child.setDueVaccine(dueVaccine);
-            child.setDueDate(dueDate);
-            child.setCaregiver(caregiver);
-            child.setVillage("N/A"); // Village not in Patient model
-            child.setStatus("Active");
-            
+            // Create Child object for compatibility (Child is immutable)
+            int months = patient.getAgeInMonths();
+            int statusColorRes = R.color.colorPrimary;
+
+            com.finalprojectgroupae.immunization.data.model.Child child =
+                    new com.finalprojectgroupae.immunization.data.model.Child(
+                            patient.getPatientId(),
+                            patient.getFirstName() + " " + patient.getLastName(),
+                            caregiver,
+                            "N/A", // Village not tracked on Patient
+                            dueVaccine,
+                            dueDate,
+                            "Active",
+                            months,
+                            statusColorRes
+                    );
+
             children.add(child);
         }
         
         return children;
+    }
+
+    /**
+     * Loads children from the Room ChildRepository (used by CarePlanActivity),
+     * maps them to the Child UI model for display compatibility.
+     */
+    private List<com.finalprojectgroupae.immunization.data.model.Child> loadChildrenFromRoom() {
+        List<com.finalprojectgroupae.immunization.data.model.Child> children = new ArrayList<>();
+        final CountDownLatch latch = new CountDownLatch(1);
+        final List<ChildEntity> roomChildren = new ArrayList<>();
+
+        childRepository.getAllChildren(new ChildRepository.RepositoryCallback<List<ChildEntity>>() {
+            @Override
+            public void onSuccess(List<ChildEntity> result) {
+                if (result != null) {
+                    roomChildren.addAll(result);
+                }
+                latch.countDown();
+            }
+
+            @Override
+            public void onError(Exception error) {
+                latch.countDown();
+            }
+        });
+
+        try {
+            latch.await(1, TimeUnit.SECONDS);
+        } catch (InterruptedException ignored) { }
+
+        for (ChildEntity entity : roomChildren) {
+            // Try to enrich due info from care plan if available
+            String dueVaccine = entity.dueVaccine != null ? entity.dueVaccine : "No upcoming vaccines";
+            String dueDate = entity.dueDate != null ? entity.dueDate : "N/A";
+
+            CarePlanEntity plan = fetchCarePlanSync(entity.id);
+            if (plan != null) {
+                if (plan.nextDueVaccine != null) {
+                    dueVaccine = plan.nextDueVaccine;
+                }
+                if (plan.nextDueDate > 0) {
+                    java.text.SimpleDateFormat df = new java.text.SimpleDateFormat("MMM dd, yyyy", java.util.Locale.getDefault());
+                    dueDate = df.format(new java.util.Date(plan.nextDueDate));
+                }
+            }
+
+            com.finalprojectgroupae.immunization.data.model.Child child =
+                    new com.finalprojectgroupae.immunization.data.model.Child(
+                            entity.id,
+                            entity.name,
+                            entity.caregiver != null ? entity.caregiver : "Unknown",
+                            entity.village != null ? entity.village : "N/A",
+                            dueVaccine,
+                            dueDate,
+                            entity.status != null ? entity.status : "Active",
+                            entity.months,
+                            entity.statusColorRes != 0 ? entity.statusColorRes : R.color.colorPrimary
+                    );
+            children.add(child);
+        }
+
+        android.util.Log.d(TAG, "Loaded children from Room: " + children.size());
+        return children;
+    }
+
+    private CarePlanEntity fetchCarePlanSync(String childId) {
+        final CountDownLatch latch = new CountDownLatch(1);
+        final CarePlanEntity[] holder = new CarePlanEntity[1];
+        carePlanRepository.getCarePlanByPatientId(childId, new CarePlanRepository.RepositoryCallback<CarePlanEntity>() {
+            @Override
+            public void onSuccess(CarePlanEntity result) {
+                holder[0] = result;
+                latch.countDown();
+            }
+
+            @Override
+            public void onError(Exception error) {
+                latch.countDown();
+            }
+        });
+        try {
+            latch.await(1, TimeUnit.SECONDS);
+        } catch (InterruptedException ignored) { }
+        return holder[0];
     }
 
     private void populateHeroCard() {
