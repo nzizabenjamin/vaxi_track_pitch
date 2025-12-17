@@ -182,4 +182,5 @@
     <color name="amber_700">#F57C00</color>
     <color name="red_700">#C62828</color>
     <color name="black">#000000</color>
+    <color name="transparent">#00000000</color>
 </resources>

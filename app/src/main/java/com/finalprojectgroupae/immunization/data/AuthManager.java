@@ -36,7 +36,7 @@ public class AuthManager {
     private final UserDao userDao;
 
     private static final UserSeed[] DEFAULT_USERS = new UserSeed[]{
-            new UserSeed("System Admin", "admin", "admin123", ROLE_ADMIN),
+            new UserSeed("System Admin", "admin", "Admin123", ROLE_ADMIN),
             new UserSeed("CHW - Ruth Gwiza", "chw.ruth", "chw123", ROLE_CHW),
             new UserSeed("CHW - Nziza Benjamin", "chw.nziza", "chw123", ROLE_CHW),
             new UserSeed("Parent - Ruth Gwiza", "ruth.gwiza", "26082", ROLE_PARENT),
@@ -66,12 +66,24 @@ public class AuthManager {
                 UserEntity existing = userDao.getUserByUsername(seed.username);
                 if (existing == null) {
                     UserEntity user = new UserEntity(
-                        seed.username,
-                        seed.displayName,
-                        seed.password,
-                        seed.role
+                            seed.username,
+                            seed.displayName,
+                            seed.password,
+                            seed.role
                     );
                     userDao.insertUser(user);
+                } else {
+                    // Keep demo accounts fresh in case credentials changed
+                    boolean needsUpdate =
+                            !seed.password.equals(existing.password) ||
+                            !seed.role.equals(existing.role) ||
+                            !seed.displayName.equals(existing.name);
+                    if (needsUpdate) {
+                        existing.password = seed.password;
+                        existing.role = seed.role;
+                        existing.name = seed.displayName;
+                        userDao.updateUser(existing);
+                    }
                 }
             }
         }).start();
@@ -98,14 +110,33 @@ public class AuthManager {
         userRepository.getUserByUsername(normalizedUsername, new UserRepository.RepositoryCallback<UserEntity>() {
             @Override
             public void onSuccess(UserEntity user) {
-                // User already exists
-                result[0] = false;
-                latch.countDown();
+                if (user != null) {
+                    // User already exists
+                    result[0] = false;
+                    latch.countDown();
+                    return;
+                }
+
+                // User doesn't exist, create new one
+                UserEntity newUser = new UserEntity(normalizedUsername, name.trim(), password, normalizedRole);
+                userRepository.insertUser(newUser, new UserRepository.RepositoryCallback<Void>() {
+                    @Override
+                    public void onSuccess(Void aVoid) {
+                        result[0] = true;
+                        latch.countDown();
+                    }
+
+                    @Override
+                    public void onError(Exception error) {
+                        result[0] = false;
+                        latch.countDown();
+                    }
+                });
             }
 
             @Override
             public void onError(Exception error) {
-                // User doesn't exist, create new one
+                // Treat lookup failure as non-existent and try to create
                 UserEntity newUser = new UserEntity(normalizedUsername, name.trim(), password, normalizedRole);
                 userRepository.insertUser(newUser, new UserRepository.RepositoryCallback<Void>() {
                     @Override

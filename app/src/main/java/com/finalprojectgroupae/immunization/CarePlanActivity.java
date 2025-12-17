@@ -8,6 +8,7 @@ import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AlertDialog;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -71,7 +72,7 @@ public class CarePlanActivity extends AppCompatActivity {
     }
 
     private void setupRecyclerView() {
-        adapter = new CarePlanAdapter(new ArrayList<>());
+        adapter = new CarePlanAdapter(new ArrayList<>(), this::showCarePlanDetails);
         binding.recyclerView.setLayoutManager(new LinearLayoutManager(this));
         binding.recyclerView.setAdapter(adapter);
     }
@@ -147,6 +148,53 @@ public class CarePlanActivity extends AppCompatActivity {
 
     private void setupListeners() {
         binding.btnCreate.setOnClickListener(v -> createCarePlan());
+    }
+
+    private void showCarePlanDetails(CarePlan summary) {
+        // Fetch the full care plan entity by ID and present all fields
+        carePlanRepository.getCarePlanById(summary.getCarePlanId(), new CarePlanRepository.RepositoryCallback<CarePlanEntity>() {
+            @Override
+            public void onSuccess(CarePlanEntity entity) {
+                runOnUiThread(() -> {
+                    if (entity == null) {
+                        Toast.makeText(CarePlanActivity.this, "Care plan not found", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+
+                    SimpleDateFormat dateTimeFormat = new SimpleDateFormat("MMM dd, yyyy • HH:mm", Locale.getDefault());
+                    String createdAt = entity.createdAt > 0 ? dateTimeFormat.format(new Date(entity.createdAt)) : "N/A";
+                    String updatedAt = entity.updatedAt > 0 ? dateTimeFormat.format(new Date(entity.updatedAt)) : "N/A";
+                    String nextDueDate = entity.nextDueDate > 0 ? dateTimeFormat.format(new Date(entity.nextDueDate)) : "N/A";
+
+                    String message = "Patient: " + (summary.getPatientName() != null ? summary.getPatientName() : entity.patientId) + "\n"
+                            + "Status: " + safe(entity.status) + "\n"
+                            + "Plan ID: " + safe(entity.carePlanId) + "\n"
+                            + "Plan Definition: " + safe(entity.planDefinitionId) + "\n"
+                            + "Next Vaccine: " + safe(entity.nextDueVaccine) + "\n"
+                            + "Next Due: " + nextDueDate + "\n"
+                            + "Notes: " + safe(entity.notes) + "\n"
+                            + "FHIR ID: " + safe(entity.fhirCarePlanId) + "\n"
+                            + "Created: " + createdAt + "\n"
+                            + "Updated: " + updatedAt;
+
+                    new AlertDialog.Builder(CarePlanActivity.this)
+                            .setTitle("Care Plan Details")
+                            .setMessage(message)
+                            .setPositiveButton(android.R.string.ok, null)
+                            .show();
+                });
+            }
+
+            @Override
+            public void onError(Exception error) {
+                runOnUiThread(() -> Toast.makeText(CarePlanActivity.this,
+                        "Error loading care plan details", Toast.LENGTH_SHORT).show());
+            }
+        });
+    }
+
+    private String safe(String value) {
+        return TextUtils.isEmpty(value) ? "N/A" : value;
     }
 
     private void createCarePlan() {

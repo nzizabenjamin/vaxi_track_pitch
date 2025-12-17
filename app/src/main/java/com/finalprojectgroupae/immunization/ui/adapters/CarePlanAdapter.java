@@ -20,9 +20,15 @@ import java.util.List;
 public class CarePlanAdapter extends RecyclerView.Adapter<CarePlanAdapter.ViewHolder> {
 
     private List<CarePlan> items;
+    private final OnCarePlanClickListener clickListener;
 
-    public CarePlanAdapter(List<CarePlan> items) {
+    public interface OnCarePlanClickListener {
+        void onCarePlanClick(CarePlan carePlan);
+    }
+
+    public CarePlanAdapter(List<CarePlan> items, OnCarePlanClickListener clickListener) {
         this.items = items != null ? items : new ArrayList<>();
+        this.clickListener = clickListener;
     }
 
     public void updateItems(List<CarePlan> newItems) {
@@ -51,6 +57,12 @@ public class CarePlanAdapter extends RecyclerView.Adapter<CarePlanAdapter.ViewHo
         } else {
             holder.textNotes.setVisibility(View.GONE);
         }
+
+        holder.itemView.setOnClickListener(v -> {
+            if (clickListener != null) {
+                clickListener.onCarePlanClick(item);
+            }
+        });
     }
 
     @Override
