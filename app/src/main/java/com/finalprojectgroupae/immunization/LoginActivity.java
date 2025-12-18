@@ -21,6 +21,7 @@ public class LoginActivity extends AppCompatActivity {
 
     private ActivityLoginBinding binding;
     private AuthManager authManager;
+    private String preSelectedRole = null;
 
     @Override
     protected void attachBaseContext(Context newBase) {
@@ -49,8 +50,20 @@ public class LoginActivity extends AppCompatActivity {
             Toast.makeText(this, "Error initializing app. Please restart.", Toast.LENGTH_LONG).show();
         }
 
-        binding.roleToggle.addOnButtonCheckedListener(this::handleRoleToggleState);
-        binding.roleToggle.check(binding.roleParent.getId());
+        // Check if role was pre-selected from WelcomeActivity
+        preSelectedRole = getIntent().getStringExtra(WelcomeActivity.EXTRA_SELECTED_ROLE);
+        if (preSelectedRole != null) {
+            // Hide role toggle since role is already selected
+            binding.roleLabel.setVisibility(View.GONE);
+            binding.roleToggle.setVisibility(View.GONE);
+            
+            // Update title based on role
+            updateTitleForRole(preSelectedRole);
+        } else {
+            // Show role toggle for manual selection
+            binding.roleToggle.addOnButtonCheckedListener(this::handleRoleToggleState);
+            binding.roleToggle.check(binding.roleParent.getId());
+        }
 
         binding.btnLogin.setOnClickListener(v -> attemptLogin());
         binding.btnForgotPassword.setOnClickListener(v -> {
@@ -70,6 +83,24 @@ public class LoginActivity extends AppCompatActivity {
             }
             return false;
         });
+    }
+
+    private void updateTitleForRole(String role) {
+        String roleTitle;
+        switch (role) {
+            case AuthManager.ROLE_ADMIN:
+                roleTitle = "Administrator Login";
+                break;
+            case AuthManager.ROLE_CHW:
+                roleTitle = "CHW Login";
+                break;
+            case AuthManager.ROLE_PARENT:
+            default:
+                roleTitle = "Parent/Guardian Login";
+                break;
+        }
+        binding.loginTitle.setText(roleTitle);
+        binding.loginSubtitle.setText("Enter your credentials to continue");
     }
 
     @Override
@@ -147,6 +178,12 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private String getSelectedRole() {
+        // Use pre-selected role from WelcomeActivity if available
+        if (preSelectedRole != null) {
+            return preSelectedRole;
+        }
+        
+        // Otherwise use role toggle selection
         int checkedId = binding.roleToggle.getCheckedButtonId();
         if (checkedId == binding.roleAdmin.getId()) {
             return AuthManager.ROLE_ADMIN;
