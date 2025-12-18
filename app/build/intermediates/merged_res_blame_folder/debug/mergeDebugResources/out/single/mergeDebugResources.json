@@ -1,0 +1,182 @@
+[
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/layout_fragment_child_detail.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/layout/fragment_child_detail.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/layout_item_appointment.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/layout/item_appointment.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/layout_activity_main.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/drawable_ic_nav_child.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/drawable/ic_nav_child.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/color_button_container_tint.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/color/button_container_tint.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/layout_fragment_reminders.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/layout/fragment_reminders.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/layout_activity_sign_up.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/layout/activity_sign_up.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/drawable_ic_launcher_background.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/drawable/ic_launcher_background.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/layout_activity_forgot_password.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/layout/activity_forgot_password.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/layout_item_immunization_history.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/layout/item_immunization_history.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/xml_preferences.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/xml/preferences.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/menu_menu_bottom_nav.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/menu/menu_bottom_nav.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/layout_item_dashboard_stat.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/layout/item_dashboard_stat.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/layout_activity_login.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/layout/activity_login.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/layout_activity_record_immunization.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/layout/activity_record_immunization.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/drawable_login_doctor_child.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/drawable/login_doctor_child.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/drawable_ic_nav_reminder.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/drawable/ic_nav_reminder.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/layout_item_care_plan.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/layout/item_care_plan.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/drawable_illustration_dashboard.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/drawable/illustration_dashboard.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/layout_fragment_dashboard.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/layout/fragment_dashboard.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/layout_item_reminder.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/layout/item_reminder.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/drawable_illustration_home.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/drawable/illustration_home.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/layout_fragment_schedule.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/layout/fragment_schedule.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/color_button_ripple_tint.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/color/button_ripple_tint.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/layout_activity_care_plan.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/layout/activity_care_plan.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/layout_activity_settings.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/layout/activity_settings.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/layout_activity_view_immunization_history.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/layout/activity_view_immunization_history.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/drawable_ic_nav_dashboard.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/drawable/ic_nav_dashboard.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/drawable_ic_back.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/drawable/ic_back.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/layout_activity_register_child.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/layout/activity_register_child.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/drawable_ic_launcher_round_background.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/drawable/ic_launcher_round_background.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/drawable_timeline_row_background.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/drawable/timeline_row_background.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/layout_simple_timeline_row.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/layout/simple_timeline_row.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/menu_menu_main.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/menu/menu_main.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/layout_activity_manage_appointments.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/layout/activity_manage_appointments.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/drawable_ic_nav_home.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/drawable/ic_nav_home.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/drawable_ic_nav_schedule.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/drawable/ic_nav_schedule.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/drawable_status_chip_background.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/drawable/status_chip_background.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/layout_activity_send_communication.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/layout/activity_send_communication.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/layout_activity_reporting.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/layout/activity_reporting.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/layout_fragment_home.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/layout/fragment_home.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/layout_item_child_card.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/layout/item_child_card.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-debug-45:/drawable_illustration_child_detail.xml.flat",
+        "source": "com.finalprojectgroupae.immunization.app-main-47:/drawable/illustration_child_detail.xml"
+    }
+]
