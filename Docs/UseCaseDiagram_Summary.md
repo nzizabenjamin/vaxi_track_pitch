@@ -107,3 +107,4 @@ Has access to ALL use cases in the system (40+ use cases)
 2. **Record Immunization**: Records vaccine details, lot number, date, location, and adverse events. Updates CarePlan automatically.
 3. **Sync Schedule**: Synchronizes with FHIR server to update CarePlan, Appointment, and Communication resources. Works offline-first.
 
+

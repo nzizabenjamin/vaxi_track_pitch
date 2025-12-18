@@ -170,3 +170,4 @@ If the app still won't start after trying these solutions:
 2. Note the Android version of your device/emulator
 3. Check if it's a debug or release build issue
 
+

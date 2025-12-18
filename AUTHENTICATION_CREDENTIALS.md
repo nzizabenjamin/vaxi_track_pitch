@@ -136,3 +136,4 @@ If login fails:
 3. Wait a few seconds after app launch for users to be seeded
 4. Check Logcat for "AuthManager" logs to see if users were seeded successfully
 
+
