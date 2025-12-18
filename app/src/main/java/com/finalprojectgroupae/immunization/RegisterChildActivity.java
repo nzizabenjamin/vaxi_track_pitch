@@ -87,6 +87,9 @@ public class RegisterChildActivity extends AppCompatActivity {
             selectedBirthDate.get(Calendar.YEAR),
             selectedBirthDate.get(Calendar.MONTH),
             selectedBirthDate.get(Calendar.DAY_OF_MONTH));
+        
+        // CONSTRAINT: No future dates allowed - child cannot be born in the future
+        dialog.getDatePicker().setMaxDate(System.currentTimeMillis());
         dialog.show();
     }
 
@@ -154,8 +157,14 @@ public class RegisterChildActivity extends AppCompatActivity {
             return;
         }
 
-        // Calculate age in months
+        // CONSTRAINT: Validate birth date is not in the future
         Calendar today = Calendar.getInstance();
+        if (selectedBirthDate.after(today)) {
+            Toast.makeText(this, "Birth date cannot be in the future", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        // Calculate age in months
         int ageInMonths = (today.get(Calendar.YEAR) - selectedBirthDate.get(Calendar.YEAR)) * 12
             + (today.get(Calendar.MONTH) - selectedBirthDate.get(Calendar.MONTH));
 

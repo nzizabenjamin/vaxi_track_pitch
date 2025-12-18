@@ -75,7 +75,7 @@ public class CarePlanActivity extends AppCompatActivity {
         setSupportActionBar(binding.toolbar);
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-            getSupportActionBar().setTitle("Care Plans (WHO Schedule)");
+            getSupportActionBar().setTitle("Care Plans");
         }
 
         carePlanRepository = new CarePlanRepository(this);

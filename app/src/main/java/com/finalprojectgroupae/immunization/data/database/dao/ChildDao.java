@@ -25,8 +25,14 @@ public interface ChildDao {
     @Delete
     void deleteChild(ChildEntity child);
 
-    @Query("SELECT * FROM children ORDER BY dueDate ASC")
+    @Query("SELECT * FROM children ORDER BY createdAt DESC")
     List<ChildEntity> getAllChildren();
+    
+    @Query("SELECT * FROM children ORDER BY dueDate ASC")
+    List<ChildEntity> getAllChildrenByDueDate();
+    
+    @Query("SELECT * FROM children WHERE name LIKE '%' || :query || '%' OR village LIKE '%' || :query || '%' OR caregiver LIKE '%' || :query || '%' ORDER BY createdAt DESC")
+    List<ChildEntity> searchChildren(String query);
 
     @Query("SELECT * FROM children WHERE id = :id LIMIT 1")
     ChildEntity getChildById(String id);

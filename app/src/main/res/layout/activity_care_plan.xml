@@ -75,7 +75,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:text="Care plans are generated based on WHO recommended childhood immunization guidelines. Auto-generate to create a schedule based on child's birth date."
+                        android:text="FHIR-based care plans following WHO guidelines"
                         android:textColor="@color/colorOnPrimaryContainer"
                         android:textSize="12sp"
                         android:alpha="0.9" />

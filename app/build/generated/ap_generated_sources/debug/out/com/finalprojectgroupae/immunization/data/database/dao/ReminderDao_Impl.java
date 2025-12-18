@@ -41,7 +41,7 @@ public final class ReminderDao_Impl implements ReminderDao {
       @Override
       @NonNull
       protected String createQuery() {
-        return "INSERT OR REPLACE INTO `reminders` (`id`,`childId`,`channel`,`recipient`,`message`,`status`,`channelColorRes`,`scheduledAt`,`sentAt`,`fhirCommunicationId`,`createdAt`,`updatedAt`,`synced`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)";
+        return "INSERT OR REPLACE INTO `reminders` (`id`,`childId`,`channel`,`recipient`,`recipientId`,`message`,`status`,`channelColorRes`,`scheduledAt`,`sentAt`,`fhirCommunicationId`,`createdAt`,`updatedAt`,`synced`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
       }
 
       @Override
@@ -67,28 +67,33 @@ public final class ReminderDao_Impl implements ReminderDao {
         } else {
           statement.bindString(4, entity.recipient);
         }
-        if (entity.message == null) {
+        if (entity.recipientId == null) {
           statement.bindNull(5);
         } else {
-          statement.bindString(5, entity.message);
+          statement.bindString(5, entity.recipientId);
         }
-        if (entity.status == null) {
+        if (entity.message == null) {
           statement.bindNull(6);
         } else {
-          statement.bindString(6, entity.status);
+          statement.bindString(6, entity.message);
         }
-        statement.bindLong(7, entity.channelColorRes);
-        statement.bindLong(8, entity.scheduledAt);
-        statement.bindLong(9, entity.sentAt);
-        if (entity.fhirCommunicationId == null) {
-          statement.bindNull(10);
+        if (entity.status == null) {
+          statement.bindNull(7);
         } else {
-          statement.bindString(10, entity.fhirCommunicationId);
+          statement.bindString(7, entity.status);
         }
-        statement.bindLong(11, entity.createdAt);
-        statement.bindLong(12, entity.updatedAt);
+        statement.bindLong(8, entity.channelColorRes);
+        statement.bindLong(9, entity.scheduledAt);
+        statement.bindLong(10, entity.sentAt);
+        if (entity.fhirCommunicationId == null) {
+          statement.bindNull(11);
+        } else {
+          statement.bindString(11, entity.fhirCommunicationId);
+        }
+        statement.bindLong(12, entity.createdAt);
+        statement.bindLong(13, entity.updatedAt);
         final int _tmp = entity.synced ? 1 : 0;
-        statement.bindLong(13, _tmp);
+        statement.bindLong(14, _tmp);
       }
     };
     this.__deletionAdapterOfReminderEntity = new EntityDeletionOrUpdateAdapter<ReminderEntity>(__db) {
@@ -112,7 +117,7 @@ public final class ReminderDao_Impl implements ReminderDao {
       @Override
       @NonNull
       protected String createQuery() {
-        return "UPDATE OR ABORT `reminders` SET `id` = ?,`childId` = ?,`channel` = ?,`recipient` = ?,`message` = ?,`status` = ?,`channelColorRes` = ?,`scheduledAt` = ?,`sentAt` = ?,`fhirCommunicationId` = ?,`createdAt` = ?,`updatedAt` = ?,`synced` = ? WHERE `id` = ?";
+        return "UPDATE OR ABORT `reminders` SET `id` = ?,`childId` = ?,`channel` = ?,`recipient` = ?,`recipientId` = ?,`message` = ?,`status` = ?,`channelColorRes` = ?,`scheduledAt` = ?,`sentAt` = ?,`fhirCommunicationId` = ?,`createdAt` = ?,`updatedAt` = ?,`synced` = ? WHERE `id` = ?";
       }
 
       @Override
@@ -138,32 +143,37 @@ public final class ReminderDao_Impl implements ReminderDao {
         } else {
           statement.bindString(4, entity.recipient);
         }
-        if (entity.message == null) {
+        if (entity.recipientId == null) {
           statement.bindNull(5);
         } else {
-          statement.bindString(5, entity.message);
+          statement.bindString(5, entity.recipientId);
         }
-        if (entity.status == null) {
+        if (entity.message == null) {
           statement.bindNull(6);
         } else {
-          statement.bindString(6, entity.status);
+          statement.bindString(6, entity.message);
         }
-        statement.bindLong(7, entity.channelColorRes);
-        statement.bindLong(8, entity.scheduledAt);
-        statement.bindLong(9, entity.sentAt);
+        if (entity.status == null) {
+          statement.bindNull(7);
+        } else {
+          statement.bindString(7, entity.status);
+        }
+        statement.bindLong(8, entity.channelColorRes);
+        statement.bindLong(9, entity.scheduledAt);
+        statement.bindLong(10, entity.sentAt);
         if (entity.fhirCommunicationId == null) {
-          statement.bindNull(10);
+          statement.bindNull(11);
         } else {
-          statement.bindString(10, entity.fhirCommunicationId);
+          statement.bindString(11, entity.fhirCommunicationId);
         }
-        statement.bindLong(11, entity.createdAt);
-        statement.bindLong(12, entity.updatedAt);
+        statement.bindLong(12, entity.createdAt);
+        statement.bindLong(13, entity.updatedAt);
         final int _tmp = entity.synced ? 1 : 0;
-        statement.bindLong(13, _tmp);
+        statement.bindLong(14, _tmp);
         if (entity.id == null) {
-          statement.bindNull(14);
+          statement.bindNull(15);
         } else {
-          statement.bindString(14, entity.id);
+          statement.bindString(15, entity.id);
         }
       }
     };
@@ -303,6 +313,7 @@ public final class ReminderDao_Impl implements ReminderDao {
       final int _cursorIndexOfChildId = CursorUtil.getColumnIndexOrThrow(_cursor, "childId");
       final int _cursorIndexOfChannel = CursorUtil.getColumnIndexOrThrow(_cursor, "channel");
       final int _cursorIndexOfRecipient = CursorUtil.getColumnIndexOrThrow(_cursor, "recipient");
+      final int _cursorIndexOfRecipientId = CursorUtil.getColumnIndexOrThrow(_cursor, "recipientId");
       final int _cursorIndexOfMessage = CursorUtil.getColumnIndexOrThrow(_cursor, "message");
       final int _cursorIndexOfStatus = CursorUtil.getColumnIndexOrThrow(_cursor, "status");
       final int _cursorIndexOfChannelColorRes = CursorUtil.getColumnIndexOrThrow(_cursor, "channelColorRes");
@@ -335,6 +346,11 @@ public final class ReminderDao_Impl implements ReminderDao {
           _item.recipient = null;
         } else {
           _item.recipient = _cursor.getString(_cursorIndexOfRecipient);
+        }
+        if (_cursor.isNull(_cursorIndexOfRecipientId)) {
+          _item.recipientId = null;
+        } else {
+          _item.recipientId = _cursor.getString(_cursorIndexOfRecipientId);
         }
         if (_cursor.isNull(_cursorIndexOfMessage)) {
           _item.message = null;
@@ -385,6 +401,7 @@ public final class ReminderDao_Impl implements ReminderDao {
       final int _cursorIndexOfChildId = CursorUtil.getColumnIndexOrThrow(_cursor, "childId");
       final int _cursorIndexOfChannel = CursorUtil.getColumnIndexOrThrow(_cursor, "channel");
       final int _cursorIndexOfRecipient = CursorUtil.getColumnIndexOrThrow(_cursor, "recipient");
+      final int _cursorIndexOfRecipientId = CursorUtil.getColumnIndexOrThrow(_cursor, "recipientId");
       final int _cursorIndexOfMessage = CursorUtil.getColumnIndexOrThrow(_cursor, "message");
       final int _cursorIndexOfStatus = CursorUtil.getColumnIndexOrThrow(_cursor, "status");
       final int _cursorIndexOfChannelColorRes = CursorUtil.getColumnIndexOrThrow(_cursor, "channelColorRes");
@@ -416,6 +433,11 @@ public final class ReminderDao_Impl implements ReminderDao {
           _result.recipient = null;
         } else {
           _result.recipient = _cursor.getString(_cursorIndexOfRecipient);
+        }
+        if (_cursor.isNull(_cursorIndexOfRecipientId)) {
+          _result.recipientId = null;
+        } else {
+          _result.recipientId = _cursor.getString(_cursorIndexOfRecipientId);
         }
         if (_cursor.isNull(_cursorIndexOfMessage)) {
           _result.message = null;
@@ -467,6 +489,7 @@ public final class ReminderDao_Impl implements ReminderDao {
       final int _cursorIndexOfChildId = CursorUtil.getColumnIndexOrThrow(_cursor, "childId");
       final int _cursorIndexOfChannel = CursorUtil.getColumnIndexOrThrow(_cursor, "channel");
       final int _cursorIndexOfRecipient = CursorUtil.getColumnIndexOrThrow(_cursor, "recipient");
+      final int _cursorIndexOfRecipientId = CursorUtil.getColumnIndexOrThrow(_cursor, "recipientId");
       final int _cursorIndexOfMessage = CursorUtil.getColumnIndexOrThrow(_cursor, "message");
       final int _cursorIndexOfStatus = CursorUtil.getColumnIndexOrThrow(_cursor, "status");
       final int _cursorIndexOfChannelColorRes = CursorUtil.getColumnIndexOrThrow(_cursor, "channelColorRes");
@@ -499,6 +522,11 @@ public final class ReminderDao_Impl implements ReminderDao {
           _item.recipient = null;
         } else {
           _item.recipient = _cursor.getString(_cursorIndexOfRecipient);
+        }
+        if (_cursor.isNull(_cursorIndexOfRecipientId)) {
+          _item.recipientId = null;
+        } else {
+          _item.recipientId = _cursor.getString(_cursorIndexOfRecipientId);
         }
         if (_cursor.isNull(_cursorIndexOfMessage)) {
           _item.message = null;
@@ -549,6 +577,7 @@ public final class ReminderDao_Impl implements ReminderDao {
       final int _cursorIndexOfChildId = CursorUtil.getColumnIndexOrThrow(_cursor, "childId");
       final int _cursorIndexOfChannel = CursorUtil.getColumnIndexOrThrow(_cursor, "channel");
       final int _cursorIndexOfRecipient = CursorUtil.getColumnIndexOrThrow(_cursor, "recipient");
+      final int _cursorIndexOfRecipientId = CursorUtil.getColumnIndexOrThrow(_cursor, "recipientId");
       final int _cursorIndexOfMessage = CursorUtil.getColumnIndexOrThrow(_cursor, "message");
       final int _cursorIndexOfStatus = CursorUtil.getColumnIndexOrThrow(_cursor, "status");
       final int _cursorIndexOfChannelColorRes = CursorUtil.getColumnIndexOrThrow(_cursor, "channelColorRes");
@@ -581,6 +610,11 @@ public final class ReminderDao_Impl implements ReminderDao {
           _item.recipient = null;
         } else {
           _item.recipient = _cursor.getString(_cursorIndexOfRecipient);
+        }
+        if (_cursor.isNull(_cursorIndexOfRecipientId)) {
+          _item.recipientId = null;
+        } else {
+          _item.recipientId = _cursor.getString(_cursorIndexOfRecipientId);
         }
         if (_cursor.isNull(_cursorIndexOfMessage)) {
           _item.message = null;
@@ -625,6 +659,7 @@ public final class ReminderDao_Impl implements ReminderDao {
       final int _cursorIndexOfChildId = CursorUtil.getColumnIndexOrThrow(_cursor, "childId");
       final int _cursorIndexOfChannel = CursorUtil.getColumnIndexOrThrow(_cursor, "channel");
       final int _cursorIndexOfRecipient = CursorUtil.getColumnIndexOrThrow(_cursor, "recipient");
+      final int _cursorIndexOfRecipientId = CursorUtil.getColumnIndexOrThrow(_cursor, "recipientId");
       final int _cursorIndexOfMessage = CursorUtil.getColumnIndexOrThrow(_cursor, "message");
       final int _cursorIndexOfStatus = CursorUtil.getColumnIndexOrThrow(_cursor, "status");
       final int _cursorIndexOfChannelColorRes = CursorUtil.getColumnIndexOrThrow(_cursor, "channelColorRes");
@@ -657,6 +692,11 @@ public final class ReminderDao_Impl implements ReminderDao {
           _item.recipient = null;
         } else {
           _item.recipient = _cursor.getString(_cursorIndexOfRecipient);
+        }
+        if (_cursor.isNull(_cursorIndexOfRecipientId)) {
+          _item.recipientId = null;
+        } else {
+          _item.recipientId = _cursor.getString(_cursorIndexOfRecipientId);
         }
         if (_cursor.isNull(_cursorIndexOfMessage)) {
           _item.message = null;

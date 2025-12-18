@@ -26,6 +26,7 @@ public class ReminderEntity {
     public String childId; // Foreign key to ChildEntity
     public String channel; // "SMS", "Push", "WhatsApp", "USSD"
     public String recipient;
+    public String recipientId; // Parent/Guardian username for targeting
     public String message;
     public String status; // "scheduled", "sent", "acknowledged", "failed"
     public int channelColorRes;
