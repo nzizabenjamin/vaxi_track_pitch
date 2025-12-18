@@ -56,21 +56,18 @@
         <!-- Login Activity (Launcher) -->
         <activity
             android:name=".activities.LoginActivity"
-            android:exported="true"
+            android:exported="false"
             android:label="@string/app_name"
             android:theme="@style/Theme.FinalProjectGroupAe"
             android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustResize">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
+
         </activity>
 
         <!-- Sign Up Activity -->
         <activity
             android:name=".activities.SignUpActivity"
-            android:exported="false"
+            android:exported="true"
             android:label="@string/signup_title"
             android:theme="@style/Theme.FinalProjectGroupAe"
             android:screenOrientation="portrait"
@@ -79,6 +76,10 @@
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
                 android:value=".activities.LoginActivity" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
         </activity>
 
         <!-- Main Activity -->
