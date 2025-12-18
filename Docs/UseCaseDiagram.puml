@@ -1,0 +1,174 @@
+@startuml Use Case Diagram - Immunization Planner & Tracker
+
+!define RECTANGLE class
+
+skinparam usecase {
+    BackgroundColor #E1F5FE
+    BorderColor #01579B
+    FontSize 10
+}
+
+skinparam actor {
+    BackgroundColor #FFF9C4
+    BorderColor #F57F17
+}
+
+skinparam package {
+    BackgroundColor #F3E5F5
+    BorderColor #4A148C
+}
+
+title Use Case Diagram - Immunization Planner & Tracker System
+
+actor "System Admin" as Admin
+actor "Community Health\nWorker (CHW)" as CHW
+actor "Parent/Guardian" as Parent
+actor "Health Officer" as HealthOfficer
+
+package "Authentication & User Management" {
+    usecase "Login" as UC_Login
+    usecase "Sign Up" as UC_SignUp
+    usecase "Forgot Password" as UC_ForgotPassword
+    usecase "Change Language" as UC_ChangeLanguage
+    usecase "Change Theme" as UC_ChangeTheme
+    usecase "Logout" as UC_Logout
+}
+
+package "Child Management" {
+    usecase "Register Child" as UC_RegisterChild
+    usecase "Create Guardian Account" as UC_CreateGuardianAccount
+    usecase "View Child Roster" as UC_ViewRoster
+    usecase "View Child Details" as UC_ViewChildDetails
+}
+
+package "Immunization Management" {
+    usecase "Record Immunization" as UC_RecordImmunization
+    usecase "View Immunization History" as UC_ViewHistory
+    usecase "Create Care Plan" as UC_CreateCarePlan
+    usecase "View Care Plan" as UC_ViewCarePlan
+}
+
+package "Scheduling & Appointments" {
+    usecase "Manage Appointments" as UC_ManageAppointments
+    usecase "View Schedule" as UC_ViewSchedule
+    usecase "Generate Schedule" as UC_GenerateSchedule
+    usecase "Sync Schedule" as UC_SyncSchedule
+}
+
+package "Communication" {
+    usecase "Send Communication" as UC_SendCommunication
+    usecase "Send Reminder" as UC_SendReminder
+    usecase "Receive Reminder" as UC_ReceiveReminder
+    usecase "View Reminders" as UC_ViewReminders
+}
+
+package "Reporting & Analytics" {
+    usecase "View Coverage Reports" as UC_ViewReports
+    usecase "View Dashboard" as UC_ViewDashboard
+    usecase "Generate Analytics" as UC_GenerateAnalytics
+    usecase "Export Reports" as UC_ExportReports
+}
+
+package "System Administration" {
+    usecase "Manage Users" as UC_ManageUsers
+    usecase "System Configuration" as UC_SystemConfig
+    usecase "View All Data" as UC_ViewAllData
+}
+
+' Actor relationships
+Admin --> UC_Login
+Admin --> UC_Logout
+Admin --> UC_ChangeLanguage
+Admin --> UC_ChangeTheme
+Admin --> UC_RegisterChild
+Admin --> UC_ViewRoster
+Admin --> UC_ViewChildDetails
+Admin --> UC_RecordImmunization
+Admin --> UC_ViewHistory
+Admin --> UC_CreateCarePlan
+Admin --> UC_ViewCarePlan
+Admin --> UC_ManageAppointments
+Admin --> UC_ViewSchedule
+Admin --> UC_SendCommunication
+Admin --> UC_ViewReminders
+Admin --> UC_ViewReports
+Admin --> UC_ViewDashboard
+Admin --> UC_ManageUsers
+Admin --> UC_SystemConfig
+Admin --> UC_ViewAllData
+
+CHW --> UC_Login
+CHW --> UC_Logout
+CHW --> UC_ChangeLanguage
+CHW --> UC_ChangeTheme
+CHW --> UC_RegisterChild
+CHW --> UC_CreateGuardianAccount
+CHW --> UC_ViewRoster
+CHW --> UC_ViewChildDetails
+CHW --> UC_RecordImmunization
+CHW --> UC_ViewHistory
+CHW --> UC_CreateCarePlan
+CHW --> UC_ViewCarePlan
+CHW --> UC_ManageAppointments
+CHW --> UC_ViewSchedule
+CHW --> UC_GenerateSchedule
+CHW --> UC_SyncSchedule
+CHW --> UC_SendCommunication
+CHW --> UC_SendReminder
+CHW --> UC_ViewReminders
+CHW --> UC_ViewDashboard
+
+Parent --> UC_Login
+Parent --> UC_SignUp
+Parent --> UC_ForgotPassword
+Parent --> UC_Logout
+Parent --> UC_ChangeLanguage
+Parent --> UC_ChangeTheme
+Parent --> UC_ViewChildDetails
+Parent --> UC_ViewHistory
+Parent --> UC_ViewSchedule
+Parent --> UC_ReceiveReminder
+Parent --> UC_ViewReminders
+
+HealthOfficer --> UC_Login
+HealthOfficer --> UC_Logout
+HealthOfficer --> UC_ChangeLanguage
+HealthOfficer --> UC_ChangeTheme
+HealthOfficer --> UC_ViewRoster
+HealthOfficer --> UC_ViewChildDetails
+HealthOfficer --> UC_ViewHistory
+HealthOfficer --> UC_ViewReports
+HealthOfficer --> UC_ViewDashboard
+HealthOfficer --> UC_GenerateAnalytics
+HealthOfficer --> UC_ExportReports
+
+' Use case relationships
+UC_RegisterChild ..> UC_CreateGuardianAccount : <<include>>
+UC_RegisterChild ..> UC_GenerateSchedule : <<include>>
+UC_RecordImmunization ..> UC_SyncSchedule : <<include>>
+UC_SendReminder ..> UC_SendCommunication : <<extend>>
+UC_GenerateSchedule ..> UC_SyncSchedule : <<include>>
+UC_ViewReports ..> UC_GenerateAnalytics : <<include>>
+
+note right of UC_RegisterChild
+  CHW registers a child and
+  creates guardian account
+  with username and password
+end note
+
+note right of UC_RecordImmunization
+  Records vaccine details,
+  lot number, and adverse
+  events if any
+end note
+
+note right of UC_SyncSchedule
+  Synchronizes with FHIR
+  server to update CarePlan
+  and Appointment resources
+end note
+
+@enduml
+
+
+
