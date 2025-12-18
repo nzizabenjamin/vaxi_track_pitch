@@ -38,7 +38,8 @@ public class LoginActivity extends AppCompatActivity {
 
         try {
             authManager = new AuthManager(this);
-            authManager.ensureSeedUsers();
+            // Seed users and wait for completion before allowing login
+            seedUsersAndPrepare();
             authManager.logout(); // force re-authentication on every fresh app launch
         } catch (Exception e) {
             android.util.Log.e("LoginActivity", "Error initializing AuthManager", e);
@@ -144,7 +145,9 @@ public class LoginActivity extends AppCompatActivity {
 
     private String getSelectedRole() {
         int checkedId = binding.roleToggle.getCheckedButtonId();
-        if (checkedId == binding.roleChw.getId()) {
+        if (checkedId == binding.roleAdmin.getId()) {
+            return AuthManager.ROLE_ADMIN;
+        } else if (checkedId == binding.roleChw.getId()) {
             return AuthManager.ROLE_CHW;
         }
         return AuthManager.ROLE_PARENT;
@@ -153,6 +156,33 @@ public class LoginActivity extends AppCompatActivity {
     private void clearErrors() {
         binding.usernameLayout.setError(null);
         binding.passwordLayout.setError(null);
+    }
+    
+    /**
+     * Seeds users in background and shows a brief loading state
+     */
+    private void seedUsersAndPrepare() {
+        binding.btnLogin.setEnabled(false);
+        binding.btnLogin.setText("Preparing...");
+        
+        new Thread(() -> {
+            try {
+                // Give database time to initialize
+                Thread.sleep(300);
+                authManager.ensureSeedUsers();
+                // Wait for seeding to complete
+                Thread.sleep(800);
+            } catch (InterruptedException e) {
+                android.util.Log.e("LoginActivity", "Seed interrupted", e);
+            }
+            
+            runOnUiThread(() -> {
+                if (binding != null) {
+                    binding.btnLogin.setEnabled(true);
+                    binding.btnLogin.setText(getString(R.string.action_login));
+                }
+            });
+        }).start();
     }
 }
 

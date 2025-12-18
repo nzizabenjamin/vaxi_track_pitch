@@ -108,3 +108,4 @@ Has access to ALL use cases in the system (40+ use cases)
 3. **Sync Schedule**: Synchronizes with FHIR server to update CarePlan, Appointment, and Communication resources. Works offline-first.
 
 
+

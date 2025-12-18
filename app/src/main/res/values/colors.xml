@@ -175,4 +175,10 @@
     <color name="divider_color">#E0E0E0</color>
     <color name="text_secondary">#757575</color>
     <color name="text_hint">#9E9E9E</color>
+    
+    <!-- Channel colors for reminders -->
+    <color name="colorSms">#4CAF50</color>
+    <color name="colorPush">#2196F3</color>
+    <color name="colorWhatsApp">#25D366</color>
+    <color name="colorUssd">#FF9800</color>
 </resources>
