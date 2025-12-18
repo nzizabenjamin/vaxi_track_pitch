@@ -28,6 +28,8 @@ public class MainActivity extends AppCompatActivity {
     private static final int MENU_ACTION_SEND_COMMUNICATION = 1004;
     private static final int MENU_ACTION_CARE_PLANS = 1005;
     private static final int MENU_ACTION_REPORTING = 1006;
+    private static final int MENU_ACTION_REGISTER_CHW = 1007;
+    private static final int MENU_ACTION_NOTIFY_CHW = 1008;
 
     private ActivityMainBinding binding;
     private AuthManager authManager;
@@ -123,6 +125,12 @@ public class MainActivity extends AppCompatActivity {
         }
         
         if (AuthManager.ROLE_ADMIN.equals(role)) {
+            menu.add(0, MENU_ACTION_REGISTER_CHW, 0, "Register CHW")
+                .setIcon(android.R.drawable.ic_menu_add)
+                .setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
+            menu.add(0, MENU_ACTION_NOTIFY_CHW, 0, "Notify CHW")
+                .setIcon(android.R.drawable.ic_menu_send)
+                .setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
             menu.add(0, MENU_ACTION_REPORTING, 0, "Reports")
                 .setIcon(android.R.drawable.ic_menu_report_image)
                 .setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
@@ -160,6 +168,14 @@ public class MainActivity extends AppCompatActivity {
             return true;
         } else if (id == MENU_ACTION_CARE_PLANS) {
             Intent intent = new Intent(this, CarePlanActivity.class);
+            startActivity(intent);
+            return true;
+        } else if (id == MENU_ACTION_REGISTER_CHW) {
+            Intent intent = new Intent(this, RegisterCHWActivity.class);
+            startActivity(intent);
+            return true;
+        } else if (id == MENU_ACTION_NOTIFY_CHW) {
+            Intent intent = new Intent(this, NotifyCHWActivity.class);
             startActivity(intent);
             return true;
         } else if (id == MENU_ACTION_REPORTING) {

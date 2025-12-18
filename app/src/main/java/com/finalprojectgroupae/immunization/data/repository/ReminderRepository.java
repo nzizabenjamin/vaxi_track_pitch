@@ -79,6 +79,14 @@ public class ReminderRepository {
         });
     }
 
+    /**
+     * Synchronous insert for batch operations (call from background thread only)
+     */
+    public void insertReminderSync(ReminderEntity reminder) {
+        reminderDao.insertReminder(reminder);
+        syncReminderToFhir(reminder, null);
+    }
+
     public void syncUnsyncedReminders() {
         executor.execute(() -> {
             try {

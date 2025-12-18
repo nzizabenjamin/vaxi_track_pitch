@@ -92,6 +92,18 @@
             android:label="Child Information"
             android:theme="@style/Theme.FinalProjectGroupAe"
             android:parentActivityName=".MainActivity" />
+        <activity
+            android:name=".RegisterCHWActivity"
+            android:exported="false"
+            android:label="Register CHW"
+            android:theme="@style/Theme.FinalProjectGroupAe"
+            android:parentActivityName=".MainActivity" />
+        <activity
+            android:name=".NotifyCHWActivity"
+            android:exported="false"
+            android:label="Notify CHW"
+            android:theme="@style/Theme.FinalProjectGroupAe"
+            android:parentActivityName=".MainActivity" />
     </application>
 
 </manifest>

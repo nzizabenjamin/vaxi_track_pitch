@@ -33,6 +33,12 @@ public interface UserDao {
 
     @Query("DELETE FROM users WHERE username = :username")
     void deleteUser(String username);
+
+    @Query("SELECT * FROM users ORDER BY name ASC")
+    java.util.List<UserEntity> getAllUsers();
+
+    @Query("SELECT * FROM users WHERE role = :role ORDER BY name ASC")
+    java.util.List<UserEntity> getUsersByRole(String role);
 }
 
 
