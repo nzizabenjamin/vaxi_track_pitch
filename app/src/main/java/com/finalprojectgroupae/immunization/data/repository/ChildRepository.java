@@ -9,6 +9,7 @@ import androidx.annotation.Nullable;
 import com.finalprojectgroupae.immunization.data.api.ApiClient;
 import com.finalprojectgroupae.immunization.data.api.FhirApiService;
 import com.finalprojectgroupae.immunization.data.api.model.FhirPatient;
+import com.finalprojectgroupae.immunization.data.cloud.FirebaseCloudSync;
 import com.finalprojectgroupae.immunization.data.database.AppDatabase;
 import com.finalprojectgroupae.immunization.data.database.dao.ChildDao;
 import com.finalprojectgroupae.immunization.data.database.entity.ChildEntity;
@@ -43,6 +44,7 @@ public class ChildRepository {
     private final ChildDao childDao;
     private final FhirApiService apiService;
     private final ExecutorService executor;
+    private final FirebaseCloudSync cloudSync;
 
     public ChildRepository(@NonNull Context context) {
         if (context == null) {
@@ -54,6 +56,7 @@ public class ChildRepository {
             this.childDao = database.childDao();
             this.apiService = ApiClient.getApiService();
             this.executor = Executors.newFixedThreadPool(2);
+            this.cloudSync = FirebaseCloudSync.getInstance(context);
         } catch (Exception e) {
             Log.e(TAG, "Failed to initialize ChildRepository", e);
             throw new RuntimeException("Failed to initialize repository: " + e.getMessage(), e);
@@ -237,6 +240,19 @@ public class ChildRepository {
                 childDao.insertChild(child);
                 Log.i(TAG, "Inserted child: " + child.name + " (ID: " + child.id + ")");
                 
+                // Sync to Firebase Cloud (primary cloud storage)
+                cloudSync.syncChild(child, new FirebaseCloudSync.SyncCallback<Void>() {
+                    @Override
+                    public void onSuccess(Void result) {
+                        Log.i(TAG, "Child synced to Firebase: " + child.name);
+                    }
+
+                    @Override
+                    public void onError(Exception e) {
+                        Log.w(TAG, "Firebase sync failed, will retry later: " + e.getMessage());
+                    }
+                });
+                
                 // Sync to FHIR server asynchronously (non-blocking)
                 syncChildToFhirWithRetry(child, 0);
                 
@@ -309,7 +325,7 @@ public class ChildRepository {
     }
 
     /**
-     * Syncs unsynced children to FHIR server
+     * Syncs unsynced children to FHIR server and Firebase
      */
     public void syncUnsyncedChildren() {
         executor.execute(() -> {
@@ -324,10 +340,64 @@ public class ChildRepository {
                 Log.i(TAG, "Syncing " + unsynced.size() + " unsynced children");
                 
                 for (ChildEntity child : unsynced) {
+                    // Sync to Firebase
+                    cloudSync.syncChild(child, null);
+                    // Sync to FHIR
                     syncChildToFhirWithRetry(child, 0);
                 }
             } catch (Exception e) {
                 Log.e(TAG, "Error syncing unsynced children", e);
+            }
+        });
+    }
+
+    /**
+     * Fetches children from Firebase cloud and updates local database
+     * Call this on app startup to ensure data is up-to-date
+     */
+    public void syncFromCloud(@Nullable RepositoryCallback<List<ChildEntity>> callback) {
+        cloudSync.fetchAllChildren(new FirebaseCloudSync.SyncCallback<List<ChildEntity>>() {
+            @Override
+            public void onSuccess(List<ChildEntity> cloudChildren) {
+                executor.execute(() -> {
+                    try {
+                        int updated = 0;
+                        int added = 0;
+                        
+                        for (ChildEntity cloudChild : cloudChildren) {
+                            ChildEntity localChild = childDao.getChildById(cloudChild.id);
+                            if (localChild == null) {
+                                // New child from cloud
+                                childDao.insertChild(cloudChild);
+                                added++;
+                            } else if (cloudChild.updatedAt > localChild.updatedAt) {
+                                // Cloud version is newer
+                                childDao.updateChild(cloudChild);
+                                updated++;
+                            }
+                        }
+                        
+                        Log.i(TAG, "Cloud sync complete: " + added + " added, " + updated + " updated");
+                        
+                        // Return all children
+                        List<ChildEntity> allChildren = childDao.getAllChildren();
+                        if (callback != null) {
+                            callback.onSuccess(allChildren);
+                        }
+                    } catch (Exception e) {
+                        Log.e(TAG, "Error syncing from cloud", e);
+                        if (callback != null) {
+                            callback.onError(e);
+                        }
+                    }
+                });
+            }
+
+            @Override
+            public void onError(Exception e) {
+                Log.w(TAG, "Cloud sync failed, using local data: " + e.getMessage());
+                // Fall back to local data
+                getAllChildren(callback);
             }
         });
     }

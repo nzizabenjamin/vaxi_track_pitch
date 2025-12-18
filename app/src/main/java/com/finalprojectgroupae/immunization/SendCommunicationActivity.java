@@ -18,6 +18,7 @@ import com.finalprojectgroupae.immunization.data.repository.ChildRepository;
 import com.finalprojectgroupae.immunization.data.repository.ReminderRepository;
 import com.finalprojectgroupae.immunization.data.repository.UserRepository;
 import com.finalprojectgroupae.immunization.databinding.ActivitySendCommunicationBinding;
+import com.finalprojectgroupae.immunization.utils.SmsManager;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -232,14 +233,81 @@ public class SendCommunicationActivity extends AppCompatActivity {
         String childId = childIds.get(childIndex);
         ChildEntity child = childList.get(childIndex);
 
-        // Create reminder/communication for parent
+        // Full message with child context
+        String fullMessage = "Re: " + child.name + "\n" + message;
+
+        // Disable button while sending
+        binding.btnSend.setEnabled(false);
+        binding.btnSend.setText("Sending...");
+
+        // If SMS is selected, try to send real SMS first
+        if ("SMS".equals(channel)) {
+            sendRealSms(recipient, fullMessage, childId, child, channel);
+        } else {
+            // For other channels, just save to database
+            saveReminderToDatabase(childId, child, channel, recipient, fullMessage);
+        }
+    }
+
+    /**
+     * Send real SMS via Africa's Talking API
+     */
+    private void sendRealSms(String phoneNumber, String message, String childId, 
+                             ChildEntity child, String channel) {
+        SmsManager smsManager = SmsManager.getInstance(this);
+        
+        if (!smsManager.isConfigured()) {
+            // SMS not configured, show warning and save to database anyway
+            Toast.makeText(this, 
+                "⚠️ SMS API not configured. Message saved but not sent.\n" +
+                "Go to Settings → SMS Settings to configure.", 
+                Toast.LENGTH_LONG).show();
+            saveReminderToDatabase(childId, child, channel, phoneNumber, message);
+            return;
+        }
+
+        smsManager.sendSms(phoneNumber, message, new SmsManager.SmsCallback() {
+            @Override
+            public void onSuccess(String messageId, String cost) {
+                runOnUiThread(() -> {
+                    Toast.makeText(SendCommunicationActivity.this,
+                        "✅ SMS sent successfully!\nCost: " + cost, 
+                        Toast.LENGTH_SHORT).show();
+                    // Save to database with sent status
+                    saveReminderToDatabase(childId, child, channel, phoneNumber, message, "sent", messageId);
+                });
+            }
+
+            @Override
+            public void onError(String error) {
+                runOnUiThread(() -> {
+                    Toast.makeText(SendCommunicationActivity.this,
+                        "❌ SMS failed: " + error + "\nMessage saved locally.", 
+                        Toast.LENGTH_LONG).show();
+                    // Save to database with failed status
+                    saveReminderToDatabase(childId, child, channel, phoneNumber, message, "failed", null);
+                });
+            }
+        });
+    }
+
+    /**
+     * Save reminder to database (for tracking)
+     */
+    private void saveReminderToDatabase(String childId, ChildEntity child, String channel, 
+                                        String recipient, String message) {
+        saveReminderToDatabase(childId, child, channel, recipient, message, "sent", null);
+    }
+
+    private void saveReminderToDatabase(String childId, ChildEntity child, String channel, 
+                                        String recipient, String message, String status, 
+                                        String externalMessageId) {
         ReminderEntity reminder = new ReminderEntity();
         reminder.childId = childId;
         reminder.channel = channel;
         reminder.recipient = recipient;
-        // Include child name in message for context
-        reminder.message = "Re: " + child.name + "\n\n" + message;
-        reminder.status = "sent";
+        reminder.message = message;
+        reminder.status = status;
         reminder.scheduledAt = System.currentTimeMillis();
         reminder.sentAt = System.currentTimeMillis();
         
@@ -252,8 +320,8 @@ public class SendCommunicationActivity extends AppCompatActivity {
             @Override
             public void onSuccess(Void result) {
                 runOnUiThread(() -> {
-                    Toast.makeText(SendCommunicationActivity.this,
-                        "Message sent to parent via " + channel, Toast.LENGTH_SHORT).show();
+                    binding.btnSend.setEnabled(true);
+                    binding.btnSend.setText("Send");
                     finish();
                 });
             }
@@ -261,8 +329,10 @@ public class SendCommunicationActivity extends AppCompatActivity {
             @Override
             public void onError(Exception error) {
                 runOnUiThread(() -> {
+                    binding.btnSend.setEnabled(true);
+                    binding.btnSend.setText("Send");
                     Toast.makeText(SendCommunicationActivity.this,
-                        "Error sending message: " + error.getMessage(), Toast.LENGTH_SHORT).show();
+                        "Error saving message: " + error.getMessage(), Toast.LENGTH_SHORT).show();
                 });
             }
         });

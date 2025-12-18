@@ -1,5 +1,6 @@
 package com.finalprojectgroupae.immunization;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.MenuItem;
 
@@ -11,6 +12,7 @@ import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.SwitchPreferenceCompat;
 
+import com.finalprojectgroupae.immunization.data.AuthManager;
 import com.finalprojectgroupae.immunization.databinding.ActivitySettingsBinding;
 import com.finalprojectgroupae.immunization.utils.LanguageManager;
 import com.finalprojectgroupae.immunization.utils.ThemeManager;
@@ -108,6 +110,24 @@ public class SettingsActivity extends AppCompatActivity {
                     showLanguageDialog();
                     return true;
                 });
+            }
+
+            // SMS Settings (only visible for Admin)
+            Preference smsSettingsPreference = findPreference("sms_settings");
+            if (smsSettingsPreference != null) {
+                AuthManager authManager = new AuthManager(requireContext());
+                String role = authManager.getActiveRole();
+                
+                if (AuthManager.ROLE_ADMIN.equals(role)) {
+                    smsSettingsPreference.setVisible(true);
+                    smsSettingsPreference.setOnPreferenceClickListener(preference -> {
+                        Intent intent = new Intent(requireContext(), SmsSettingsActivity.class);
+                        startActivity(intent);
+                        return true;
+                    });
+                } else {
+                    smsSettingsPreference.setVisible(false);
+                }
             }
         }
 

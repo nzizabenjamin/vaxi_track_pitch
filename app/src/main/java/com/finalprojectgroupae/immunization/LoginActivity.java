@@ -7,6 +7,7 @@ import android.text.TextUtils;
 import android.view.View;
 import android.widget.Toast;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
@@ -88,6 +89,14 @@ public class LoginActivity extends AppCompatActivity {
                 return true;
             }
             return false;
+        });
+        
+        // Handle back button press using modern approach
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                navigateToWelcome();
+            }
         });
     }
 
@@ -290,12 +299,6 @@ public class LoginActivity extends AppCompatActivity {
         intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
         startActivity(intent);
         finish();
-    }
-    
-    @Override
-    public void onBackPressed() {
-        // Navigate to Welcome page instead of exiting
-        navigateToWelcome();
     }
 }
 

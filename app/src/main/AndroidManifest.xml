@@ -113,6 +113,12 @@
             android:label="Immunization Tracking"
             android:theme="@style/Theme.FinalProjectGroupAe"
             android:parentActivityName=".MainActivity" />
+        <activity
+            android:name=".SmsSettingsActivity"
+            android:exported="false"
+            android:label="SMS Settings"
+            android:theme="@style/Theme.FinalProjectGroupAe"
+            android:parentActivityName=".SettingsActivity" />
     </application>
 
 </manifest>

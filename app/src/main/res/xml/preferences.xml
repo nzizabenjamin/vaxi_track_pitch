@@ -21,6 +21,14 @@
             app:summary="@string/settings_language_summary" />
     </PreferenceCategory>
 
+    <PreferenceCategory app:title="Admin Settings">
+        <Preference
+            app:key="sms_settings"
+            app:title="SMS Configuration"
+            app:summary="Configure Africa's Talking SMS API"
+            app:icon="@android:drawable/ic_dialog_email" />
+    </PreferenceCategory>
+
 </PreferenceScreen>
 
 
