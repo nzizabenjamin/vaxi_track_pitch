@@ -13,6 +13,24 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
+        <!-- Dashboard Banner Image -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="4dp"
+            android:layout_marginBottom="16dp">
+
+            <ImageView
+                android:id="@+id/dashboardBannerImage"
+                android:layout_width="match_parent"
+                android:layout_height="180dp"
+                android:scaleType="centerCrop"
+                android:src="@drawable/home_banner"
+                android:contentDescription="Dashboard Banner" />
+
+        </com.google.android.material.card.MaterialCardView>
+
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardHero"
             android:layout_width="match_parent"
