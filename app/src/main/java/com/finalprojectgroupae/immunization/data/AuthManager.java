@@ -224,6 +224,16 @@ public class AuthManager {
     public String getActiveRole() {
         return prefs.getString(KEY_ACTIVE_ROLE, null);
     }
+    
+    @Nullable
+    public String getActiveUsername() {
+        return prefs.getString(KEY_ACTIVE_USERNAME, null);
+    }
+    
+    @Nullable
+    public String getActiveName() {
+        return prefs.getString(KEY_ACTIVE_NAME, null);
+    }
 
 
     private String normalizeIdentifier(@NonNull String handle) {

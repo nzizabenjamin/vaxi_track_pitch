@@ -17,6 +17,7 @@ import com.finalprojectgroupae.immunization.databinding.ActivityMainBinding;
 import com.finalprojectgroupae.immunization.ui.ChildDetailFragment;
 import com.finalprojectgroupae.immunization.ui.DashboardFragment;
 import com.finalprojectgroupae.immunization.ui.HomeFragment;
+import com.finalprojectgroupae.immunization.ui.ParentDashboardFragment;
 import com.finalprojectgroupae.immunization.ui.RemindersFragment;
 import com.finalprojectgroupae.immunization.ui.ScheduleFragment;
 
@@ -64,7 +65,12 @@ public class MainActivity extends AppCompatActivity {
         binding.bottomNav.setOnItemSelectedListener(item -> {
             int id = item.getItemId();
             if (id == R.id.nav_home) {
-                openFragment(new HomeFragment(), HomeFragment.TAG);
+                // Show ParentDashboardFragment for parents, HomeFragment for others
+                if (AuthManager.ROLE_PARENT.equals(role)) {
+                    openFragment(new ParentDashboardFragment(), ParentDashboardFragment.TAG);
+                } else {
+                    openFragment(new HomeFragment(), HomeFragment.TAG);
+                }
             } else if (id == R.id.nav_child_detail) {
                 openFragment(new ChildDetailFragment(), ChildDetailFragment.TAG);
             } else if (id == R.id.nav_schedule) {
