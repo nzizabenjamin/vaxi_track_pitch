@@ -5,6 +5,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Spinner;
+import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
@@ -25,10 +26,19 @@ public final class ActivityCarePlanBinding implements ViewBinding {
   private final CoordinatorLayout rootView;
 
   @NonNull
+  public final MaterialButton btnAutoGenerate;
+
+  @NonNull
   public final MaterialButton btnCreate;
 
   @NonNull
+  public final MaterialButton btnViewSchedule;
+
+  @NonNull
   public final TextInputLayout childLayout;
+
+  @NonNull
+  public final TextView emptyState;
 
   @NonNull
   public final TextInputEditText inputNextDueVaccine;
@@ -58,15 +68,19 @@ public final class ActivityCarePlanBinding implements ViewBinding {
   public final Toolbar toolbar;
 
   private ActivityCarePlanBinding(@NonNull CoordinatorLayout rootView,
-      @NonNull MaterialButton btnCreate, @NonNull TextInputLayout childLayout,
-      @NonNull TextInputEditText inputNextDueVaccine, @NonNull TextInputEditText inputNotes,
-      @NonNull TextInputLayout nextDueVaccineLayout, @NonNull TextInputLayout notesLayout,
-      @NonNull RecyclerView recyclerView, @NonNull Spinner spinnerChild,
-      @NonNull Spinner spinnerStatus, @NonNull TextInputLayout statusLayout,
-      @NonNull Toolbar toolbar) {
+      @NonNull MaterialButton btnAutoGenerate, @NonNull MaterialButton btnCreate,
+      @NonNull MaterialButton btnViewSchedule, @NonNull TextInputLayout childLayout,
+      @NonNull TextView emptyState, @NonNull TextInputEditText inputNextDueVaccine,
+      @NonNull TextInputEditText inputNotes, @NonNull TextInputLayout nextDueVaccineLayout,
+      @NonNull TextInputLayout notesLayout, @NonNull RecyclerView recyclerView,
+      @NonNull Spinner spinnerChild, @NonNull Spinner spinnerStatus,
+      @NonNull TextInputLayout statusLayout, @NonNull Toolbar toolbar) {
     this.rootView = rootView;
+    this.btnAutoGenerate = btnAutoGenerate;
     this.btnCreate = btnCreate;
+    this.btnViewSchedule = btnViewSchedule;
     this.childLayout = childLayout;
+    this.emptyState = emptyState;
     this.inputNextDueVaccine = inputNextDueVaccine;
     this.inputNotes = inputNotes;
     this.nextDueVaccineLayout = nextDueVaccineLayout;
@@ -105,15 +119,33 @@ public final class ActivityCarePlanBinding implements ViewBinding {
     // This is done to optimize the compiled bytecode for size and performance.
     int id;
     missingId: {
+      id = R.id.btnAutoGenerate;
+      MaterialButton btnAutoGenerate = ViewBindings.findChildViewById(rootView, id);
+      if (btnAutoGenerate == null) {
+        break missingId;
+      }
+
       id = R.id.btnCreate;
       MaterialButton btnCreate = ViewBindings.findChildViewById(rootView, id);
       if (btnCreate == null) {
         break missingId;
       }
 
+      id = R.id.btnViewSchedule;
+      MaterialButton btnViewSchedule = ViewBindings.findChildViewById(rootView, id);
+      if (btnViewSchedule == null) {
+        break missingId;
+      }
+
       id = R.id.childLayout;
       TextInputLayout childLayout = ViewBindings.findChildViewById(rootView, id);
       if (childLayout == null) {
+        break missingId;
+      }
+
+      id = R.id.emptyState;
+      TextView emptyState = ViewBindings.findChildViewById(rootView, id);
+      if (emptyState == null) {
         break missingId;
       }
 
@@ -171,9 +203,10 @@ public final class ActivityCarePlanBinding implements ViewBinding {
         break missingId;
       }
 
-      return new ActivityCarePlanBinding((CoordinatorLayout) rootView, btnCreate, childLayout,
-          inputNextDueVaccine, inputNotes, nextDueVaccineLayout, notesLayout, recyclerView,
-          spinnerChild, spinnerStatus, statusLayout, toolbar);
+      return new ActivityCarePlanBinding((CoordinatorLayout) rootView, btnAutoGenerate, btnCreate,
+          btnViewSchedule, childLayout, emptyState, inputNextDueVaccine, inputNotes,
+          nextDueVaccineLayout, notesLayout, recyclerView, spinnerChild, spinnerStatus,
+          statusLayout, toolbar);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

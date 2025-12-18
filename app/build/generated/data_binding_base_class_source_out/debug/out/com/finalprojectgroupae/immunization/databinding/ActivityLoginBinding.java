@@ -29,6 +29,9 @@ public final class ActivityLoginBinding implements ViewBinding {
   public final MaterialButton btnForgotPassword;
 
   @NonNull
+  public final MaterialButton btnLanguage;
+
+  @NonNull
   public final MaterialButton btnLogin;
 
   @NonNull
@@ -56,6 +59,9 @@ public final class ActivityLoginBinding implements ViewBinding {
   public final TextInputLayout passwordLayout;
 
   @NonNull
+  public final MaterialButton roleAdmin;
+
+  @NonNull
   public final MaterialButton roleChw;
 
   @NonNull
@@ -71,16 +77,18 @@ public final class ActivityLoginBinding implements ViewBinding {
   public final TextInputLayout usernameLayout;
 
   private ActivityLoginBinding(@NonNull ConstraintLayout rootView,
-      @NonNull MaterialButton btnForgotPassword, @NonNull MaterialButton btnLogin,
-      @NonNull MaterialButton btnSignUp, @NonNull TextInputEditText inputPassword,
-      @NonNull TextInputEditText inputUsername, @NonNull ImageView loginImage,
-      @NonNull NestedScrollView loginScroll, @NonNull TextView loginSubtitle,
-      @NonNull TextView loginTitle, @NonNull TextInputLayout passwordLayout,
+      @NonNull MaterialButton btnForgotPassword, @NonNull MaterialButton btnLanguage,
+      @NonNull MaterialButton btnLogin, @NonNull MaterialButton btnSignUp,
+      @NonNull TextInputEditText inputPassword, @NonNull TextInputEditText inputUsername,
+      @NonNull ImageView loginImage, @NonNull NestedScrollView loginScroll,
+      @NonNull TextView loginSubtitle, @NonNull TextView loginTitle,
+      @NonNull TextInputLayout passwordLayout, @NonNull MaterialButton roleAdmin,
       @NonNull MaterialButton roleChw, @NonNull TextView roleLabel,
       @NonNull MaterialButton roleParent, @NonNull MaterialButtonToggleGroup roleToggle,
       @NonNull TextInputLayout usernameLayout) {
     this.rootView = rootView;
     this.btnForgotPassword = btnForgotPassword;
+    this.btnLanguage = btnLanguage;
     this.btnLogin = btnLogin;
     this.btnSignUp = btnSignUp;
     this.inputPassword = inputPassword;
@@ -90,6 +98,7 @@ public final class ActivityLoginBinding implements ViewBinding {
     this.loginSubtitle = loginSubtitle;
     this.loginTitle = loginTitle;
     this.passwordLayout = passwordLayout;
+    this.roleAdmin = roleAdmin;
     this.roleChw = roleChw;
     this.roleLabel = roleLabel;
     this.roleParent = roleParent;
@@ -127,6 +136,12 @@ public final class ActivityLoginBinding implements ViewBinding {
       id = R.id.btnForgotPassword;
       MaterialButton btnForgotPassword = ViewBindings.findChildViewById(rootView, id);
       if (btnForgotPassword == null) {
+        break missingId;
+      }
+
+      id = R.id.btnLanguage;
+      MaterialButton btnLanguage = ViewBindings.findChildViewById(rootView, id);
+      if (btnLanguage == null) {
         break missingId;
       }
 
@@ -184,6 +199,12 @@ public final class ActivityLoginBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.roleAdmin;
+      MaterialButton roleAdmin = ViewBindings.findChildViewById(rootView, id);
+      if (roleAdmin == null) {
+        break missingId;
+      }
+
       id = R.id.roleChw;
       MaterialButton roleChw = ViewBindings.findChildViewById(rootView, id);
       if (roleChw == null) {
@@ -214,9 +235,10 @@ public final class ActivityLoginBinding implements ViewBinding {
         break missingId;
       }
 
-      return new ActivityLoginBinding((ConstraintLayout) rootView, btnForgotPassword, btnLogin,
-          btnSignUp, inputPassword, inputUsername, loginImage, loginScroll, loginSubtitle,
-          loginTitle, passwordLayout, roleChw, roleLabel, roleParent, roleToggle, usernameLayout);
+      return new ActivityLoginBinding((ConstraintLayout) rootView, btnForgotPassword, btnLanguage,
+          btnLogin, btnSignUp, inputPassword, inputUsername, loginImage, loginScroll, loginSubtitle,
+          loginTitle, passwordLayout, roleAdmin, roleChw, roleLabel, roleParent, roleToggle,
+          usernameLayout);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

@@ -15,6 +15,7 @@ import java.lang.Class;
 import java.lang.Override;
 import java.lang.String;
 import java.lang.SuppressWarnings;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import javax.annotation.processing.Generated;
@@ -414,6 +415,116 @@ public final class UserDao_Impl implements UserDao {
         _result.lastLoginAt = _cursor.getLong(_cursorIndexOfLastLoginAt);
       } else {
         _result = null;
+      }
+      return _result;
+    } finally {
+      _cursor.close();
+      _statement.release();
+    }
+  }
+
+  @Override
+  public List<UserEntity> getAllUsers() {
+    final String _sql = "SELECT * FROM users ORDER BY name ASC";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 0);
+    __db.assertNotSuspendingTransaction();
+    final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+    try {
+      final int _cursorIndexOfUsername = CursorUtil.getColumnIndexOrThrow(_cursor, "username");
+      final int _cursorIndexOfName = CursorUtil.getColumnIndexOrThrow(_cursor, "name");
+      final int _cursorIndexOfPassword = CursorUtil.getColumnIndexOrThrow(_cursor, "password");
+      final int _cursorIndexOfRole = CursorUtil.getColumnIndexOrThrow(_cursor, "role");
+      final int _cursorIndexOfCreatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "createdAt");
+      final int _cursorIndexOfLastLoginAt = CursorUtil.getColumnIndexOrThrow(_cursor, "lastLoginAt");
+      final List<UserEntity> _result = new ArrayList<UserEntity>(_cursor.getCount());
+      while (_cursor.moveToNext()) {
+        final UserEntity _item;
+        final String _tmpUsername;
+        if (_cursor.isNull(_cursorIndexOfUsername)) {
+          _tmpUsername = null;
+        } else {
+          _tmpUsername = _cursor.getString(_cursorIndexOfUsername);
+        }
+        final String _tmpName;
+        if (_cursor.isNull(_cursorIndexOfName)) {
+          _tmpName = null;
+        } else {
+          _tmpName = _cursor.getString(_cursorIndexOfName);
+        }
+        final String _tmpPassword;
+        if (_cursor.isNull(_cursorIndexOfPassword)) {
+          _tmpPassword = null;
+        } else {
+          _tmpPassword = _cursor.getString(_cursorIndexOfPassword);
+        }
+        final String _tmpRole;
+        if (_cursor.isNull(_cursorIndexOfRole)) {
+          _tmpRole = null;
+        } else {
+          _tmpRole = _cursor.getString(_cursorIndexOfRole);
+        }
+        _item = new UserEntity(_tmpUsername,_tmpName,_tmpPassword,_tmpRole);
+        _item.createdAt = _cursor.getLong(_cursorIndexOfCreatedAt);
+        _item.lastLoginAt = _cursor.getLong(_cursorIndexOfLastLoginAt);
+        _result.add(_item);
+      }
+      return _result;
+    } finally {
+      _cursor.close();
+      _statement.release();
+    }
+  }
+
+  @Override
+  public List<UserEntity> getUsersByRole(final String role) {
+    final String _sql = "SELECT * FROM users WHERE role = ? ORDER BY name ASC";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 1);
+    int _argIndex = 1;
+    if (role == null) {
+      _statement.bindNull(_argIndex);
+    } else {
+      _statement.bindString(_argIndex, role);
+    }
+    __db.assertNotSuspendingTransaction();
+    final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+    try {
+      final int _cursorIndexOfUsername = CursorUtil.getColumnIndexOrThrow(_cursor, "username");
+      final int _cursorIndexOfName = CursorUtil.getColumnIndexOrThrow(_cursor, "name");
+      final int _cursorIndexOfPassword = CursorUtil.getColumnIndexOrThrow(_cursor, "password");
+      final int _cursorIndexOfRole = CursorUtil.getColumnIndexOrThrow(_cursor, "role");
+      final int _cursorIndexOfCreatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "createdAt");
+      final int _cursorIndexOfLastLoginAt = CursorUtil.getColumnIndexOrThrow(_cursor, "lastLoginAt");
+      final List<UserEntity> _result = new ArrayList<UserEntity>(_cursor.getCount());
+      while (_cursor.moveToNext()) {
+        final UserEntity _item;
+        final String _tmpUsername;
+        if (_cursor.isNull(_cursorIndexOfUsername)) {
+          _tmpUsername = null;
+        } else {
+          _tmpUsername = _cursor.getString(_cursorIndexOfUsername);
+        }
+        final String _tmpName;
+        if (_cursor.isNull(_cursorIndexOfName)) {
+          _tmpName = null;
+        } else {
+          _tmpName = _cursor.getString(_cursorIndexOfName);
+        }
+        final String _tmpPassword;
+        if (_cursor.isNull(_cursorIndexOfPassword)) {
+          _tmpPassword = null;
+        } else {
+          _tmpPassword = _cursor.getString(_cursorIndexOfPassword);
+        }
+        final String _tmpRole;
+        if (_cursor.isNull(_cursorIndexOfRole)) {
+          _tmpRole = null;
+        } else {
+          _tmpRole = _cursor.getString(_cursorIndexOfRole);
+        }
+        _item = new UserEntity(_tmpUsername,_tmpName,_tmpPassword,_tmpRole);
+        _item.createdAt = _cursor.getLong(_cursorIndexOfCreatedAt);
+        _item.lastLoginAt = _cursor.getLong(_cursorIndexOfLastLoginAt);
+        _result.add(_item);
       }
       return _result;
     } finally {

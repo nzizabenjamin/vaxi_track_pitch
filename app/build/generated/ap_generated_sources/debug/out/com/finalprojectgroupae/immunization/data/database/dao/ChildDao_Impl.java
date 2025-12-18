@@ -41,7 +41,7 @@ public final class ChildDao_Impl implements ChildDao {
       @Override
       @NonNull
       protected String createQuery() {
-        return "INSERT OR REPLACE INTO `children` (`id`,`name`,`caregiver`,`village`,`dueVaccine`,`dueDate`,`status`,`months`,`statusColorRes`,`birthDate`,`locationCode`,`fhirPatientId`,`photoPath`,`createdAt`,`updatedAt`,`synced`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
+        return "INSERT OR REPLACE INTO `children` (`id`,`name`,`caregiver`,`guardianId`,`village`,`dueVaccine`,`dueDate`,`status`,`months`,`statusColorRes`,`birthDate`,`locationCode`,`fhirPatientId`,`photoPath`,`isImmunized`,`lastImmunizationDate`,`nextImmunizationDate`,`createdAt`,`updatedAt`,`synced`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
       }
 
       @Override
@@ -62,52 +62,69 @@ public final class ChildDao_Impl implements ChildDao {
         } else {
           statement.bindString(3, entity.caregiver);
         }
-        if (entity.village == null) {
+        if (entity.guardianId == null) {
           statement.bindNull(4);
         } else {
-          statement.bindString(4, entity.village);
+          statement.bindString(4, entity.guardianId);
         }
-        if (entity.dueVaccine == null) {
+        if (entity.village == null) {
           statement.bindNull(5);
         } else {
-          statement.bindString(5, entity.dueVaccine);
+          statement.bindString(5, entity.village);
         }
-        if (entity.dueDate == null) {
+        if (entity.dueVaccine == null) {
           statement.bindNull(6);
         } else {
-          statement.bindString(6, entity.dueDate);
+          statement.bindString(6, entity.dueVaccine);
         }
-        if (entity.status == null) {
+        if (entity.dueDate == null) {
           statement.bindNull(7);
         } else {
-          statement.bindString(7, entity.status);
+          statement.bindString(7, entity.dueDate);
         }
-        statement.bindLong(8, entity.months);
-        statement.bindLong(9, entity.statusColorRes);
-        if (entity.birthDate == null) {
-          statement.bindNull(10);
+        if (entity.status == null) {
+          statement.bindNull(8);
         } else {
-          statement.bindString(10, entity.birthDate);
+          statement.bindString(8, entity.status);
         }
-        if (entity.locationCode == null) {
+        statement.bindLong(9, entity.months);
+        statement.bindLong(10, entity.statusColorRes);
+        if (entity.birthDate == null) {
           statement.bindNull(11);
         } else {
-          statement.bindString(11, entity.locationCode);
+          statement.bindString(11, entity.birthDate);
         }
-        if (entity.fhirPatientId == null) {
+        if (entity.locationCode == null) {
           statement.bindNull(12);
         } else {
-          statement.bindString(12, entity.fhirPatientId);
+          statement.bindString(12, entity.locationCode);
         }
-        if (entity.photoPath == null) {
+        if (entity.fhirPatientId == null) {
           statement.bindNull(13);
         } else {
-          statement.bindString(13, entity.photoPath);
+          statement.bindString(13, entity.fhirPatientId);
         }
-        statement.bindLong(14, entity.createdAt);
-        statement.bindLong(15, entity.updatedAt);
-        final int _tmp = entity.synced ? 1 : 0;
-        statement.bindLong(16, _tmp);
+        if (entity.photoPath == null) {
+          statement.bindNull(14);
+        } else {
+          statement.bindString(14, entity.photoPath);
+        }
+        final int _tmp = entity.isImmunized ? 1 : 0;
+        statement.bindLong(15, _tmp);
+        if (entity.lastImmunizationDate == null) {
+          statement.bindNull(16);
+        } else {
+          statement.bindString(16, entity.lastImmunizationDate);
+        }
+        if (entity.nextImmunizationDate == null) {
+          statement.bindNull(17);
+        } else {
+          statement.bindString(17, entity.nextImmunizationDate);
+        }
+        statement.bindLong(18, entity.createdAt);
+        statement.bindLong(19, entity.updatedAt);
+        final int _tmp_1 = entity.synced ? 1 : 0;
+        statement.bindLong(20, _tmp_1);
       }
     };
     this.__deletionAdapterOfChildEntity = new EntityDeletionOrUpdateAdapter<ChildEntity>(__db) {
@@ -131,7 +148,7 @@ public final class ChildDao_Impl implements ChildDao {
       @Override
       @NonNull
       protected String createQuery() {
-        return "UPDATE OR ABORT `children` SET `id` = ?,`name` = ?,`caregiver` = ?,`village` = ?,`dueVaccine` = ?,`dueDate` = ?,`status` = ?,`months` = ?,`statusColorRes` = ?,`birthDate` = ?,`locationCode` = ?,`fhirPatientId` = ?,`photoPath` = ?,`createdAt` = ?,`updatedAt` = ?,`synced` = ? WHERE `id` = ?";
+        return "UPDATE OR ABORT `children` SET `id` = ?,`name` = ?,`caregiver` = ?,`guardianId` = ?,`village` = ?,`dueVaccine` = ?,`dueDate` = ?,`status` = ?,`months` = ?,`statusColorRes` = ?,`birthDate` = ?,`locationCode` = ?,`fhirPatientId` = ?,`photoPath` = ?,`isImmunized` = ?,`lastImmunizationDate` = ?,`nextImmunizationDate` = ?,`createdAt` = ?,`updatedAt` = ?,`synced` = ? WHERE `id` = ?";
       }
 
       @Override
@@ -152,56 +169,73 @@ public final class ChildDao_Impl implements ChildDao {
         } else {
           statement.bindString(3, entity.caregiver);
         }
-        if (entity.village == null) {
+        if (entity.guardianId == null) {
           statement.bindNull(4);
         } else {
-          statement.bindString(4, entity.village);
+          statement.bindString(4, entity.guardianId);
         }
-        if (entity.dueVaccine == null) {
+        if (entity.village == null) {
           statement.bindNull(5);
         } else {
-          statement.bindString(5, entity.dueVaccine);
+          statement.bindString(5, entity.village);
         }
-        if (entity.dueDate == null) {
+        if (entity.dueVaccine == null) {
           statement.bindNull(6);
         } else {
-          statement.bindString(6, entity.dueDate);
+          statement.bindString(6, entity.dueVaccine);
         }
-        if (entity.status == null) {
+        if (entity.dueDate == null) {
           statement.bindNull(7);
         } else {
-          statement.bindString(7, entity.status);
+          statement.bindString(7, entity.dueDate);
         }
-        statement.bindLong(8, entity.months);
-        statement.bindLong(9, entity.statusColorRes);
-        if (entity.birthDate == null) {
-          statement.bindNull(10);
+        if (entity.status == null) {
+          statement.bindNull(8);
         } else {
-          statement.bindString(10, entity.birthDate);
+          statement.bindString(8, entity.status);
         }
-        if (entity.locationCode == null) {
+        statement.bindLong(9, entity.months);
+        statement.bindLong(10, entity.statusColorRes);
+        if (entity.birthDate == null) {
           statement.bindNull(11);
         } else {
-          statement.bindString(11, entity.locationCode);
+          statement.bindString(11, entity.birthDate);
         }
-        if (entity.fhirPatientId == null) {
+        if (entity.locationCode == null) {
           statement.bindNull(12);
         } else {
-          statement.bindString(12, entity.fhirPatientId);
+          statement.bindString(12, entity.locationCode);
         }
-        if (entity.photoPath == null) {
+        if (entity.fhirPatientId == null) {
           statement.bindNull(13);
         } else {
-          statement.bindString(13, entity.photoPath);
+          statement.bindString(13, entity.fhirPatientId);
         }
-        statement.bindLong(14, entity.createdAt);
-        statement.bindLong(15, entity.updatedAt);
-        final int _tmp = entity.synced ? 1 : 0;
-        statement.bindLong(16, _tmp);
-        if (entity.id == null) {
+        if (entity.photoPath == null) {
+          statement.bindNull(14);
+        } else {
+          statement.bindString(14, entity.photoPath);
+        }
+        final int _tmp = entity.isImmunized ? 1 : 0;
+        statement.bindLong(15, _tmp);
+        if (entity.lastImmunizationDate == null) {
+          statement.bindNull(16);
+        } else {
+          statement.bindString(16, entity.lastImmunizationDate);
+        }
+        if (entity.nextImmunizationDate == null) {
           statement.bindNull(17);
         } else {
-          statement.bindString(17, entity.id);
+          statement.bindString(17, entity.nextImmunizationDate);
+        }
+        statement.bindLong(18, entity.createdAt);
+        statement.bindLong(19, entity.updatedAt);
+        final int _tmp_1 = entity.synced ? 1 : 0;
+        statement.bindLong(20, _tmp_1);
+        if (entity.id == null) {
+          statement.bindNull(21);
+        } else {
+          statement.bindString(21, entity.id);
         }
       }
     };
@@ -333,6 +367,7 @@ public final class ChildDao_Impl implements ChildDao {
       final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
       final int _cursorIndexOfName = CursorUtil.getColumnIndexOrThrow(_cursor, "name");
       final int _cursorIndexOfCaregiver = CursorUtil.getColumnIndexOrThrow(_cursor, "caregiver");
+      final int _cursorIndexOfGuardianId = CursorUtil.getColumnIndexOrThrow(_cursor, "guardianId");
       final int _cursorIndexOfVillage = CursorUtil.getColumnIndexOrThrow(_cursor, "village");
       final int _cursorIndexOfDueVaccine = CursorUtil.getColumnIndexOrThrow(_cursor, "dueVaccine");
       final int _cursorIndexOfDueDate = CursorUtil.getColumnIndexOrThrow(_cursor, "dueDate");
@@ -343,6 +378,9 @@ public final class ChildDao_Impl implements ChildDao {
       final int _cursorIndexOfLocationCode = CursorUtil.getColumnIndexOrThrow(_cursor, "locationCode");
       final int _cursorIndexOfFhirPatientId = CursorUtil.getColumnIndexOrThrow(_cursor, "fhirPatientId");
       final int _cursorIndexOfPhotoPath = CursorUtil.getColumnIndexOrThrow(_cursor, "photoPath");
+      final int _cursorIndexOfIsImmunized = CursorUtil.getColumnIndexOrThrow(_cursor, "isImmunized");
+      final int _cursorIndexOfLastImmunizationDate = CursorUtil.getColumnIndexOrThrow(_cursor, "lastImmunizationDate");
+      final int _cursorIndexOfNextImmunizationDate = CursorUtil.getColumnIndexOrThrow(_cursor, "nextImmunizationDate");
       final int _cursorIndexOfCreatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "createdAt");
       final int _cursorIndexOfUpdatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "updatedAt");
       final int _cursorIndexOfSynced = CursorUtil.getColumnIndexOrThrow(_cursor, "synced");
@@ -374,6 +412,11 @@ public final class ChildDao_Impl implements ChildDao {
           _tmpVillage = _cursor.getString(_cursorIndexOfVillage);
         }
         _item = new ChildEntity(_tmpId,_tmpName,_tmpCaregiver,_tmpVillage);
+        if (_cursor.isNull(_cursorIndexOfGuardianId)) {
+          _item.guardianId = null;
+        } else {
+          _item.guardianId = _cursor.getString(_cursorIndexOfGuardianId);
+        }
         if (_cursor.isNull(_cursorIndexOfDueVaccine)) {
           _item.dueVaccine = null;
         } else {
@@ -411,11 +454,24 @@ public final class ChildDao_Impl implements ChildDao {
         } else {
           _item.photoPath = _cursor.getString(_cursorIndexOfPhotoPath);
         }
+        final int _tmp;
+        _tmp = _cursor.getInt(_cursorIndexOfIsImmunized);
+        _item.isImmunized = _tmp != 0;
+        if (_cursor.isNull(_cursorIndexOfLastImmunizationDate)) {
+          _item.lastImmunizationDate = null;
+        } else {
+          _item.lastImmunizationDate = _cursor.getString(_cursorIndexOfLastImmunizationDate);
+        }
+        if (_cursor.isNull(_cursorIndexOfNextImmunizationDate)) {
+          _item.nextImmunizationDate = null;
+        } else {
+          _item.nextImmunizationDate = _cursor.getString(_cursorIndexOfNextImmunizationDate);
+        }
         _item.createdAt = _cursor.getLong(_cursorIndexOfCreatedAt);
         _item.updatedAt = _cursor.getLong(_cursorIndexOfUpdatedAt);
-        final int _tmp;
-        _tmp = _cursor.getInt(_cursorIndexOfSynced);
-        _item.synced = _tmp != 0;
+        final int _tmp_1;
+        _tmp_1 = _cursor.getInt(_cursorIndexOfSynced);
+        _item.synced = _tmp_1 != 0;
         _result.add(_item);
       }
       return _result;
@@ -441,6 +497,7 @@ public final class ChildDao_Impl implements ChildDao {
       final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
       final int _cursorIndexOfName = CursorUtil.getColumnIndexOrThrow(_cursor, "name");
       final int _cursorIndexOfCaregiver = CursorUtil.getColumnIndexOrThrow(_cursor, "caregiver");
+      final int _cursorIndexOfGuardianId = CursorUtil.getColumnIndexOrThrow(_cursor, "guardianId");
       final int _cursorIndexOfVillage = CursorUtil.getColumnIndexOrThrow(_cursor, "village");
       final int _cursorIndexOfDueVaccine = CursorUtil.getColumnIndexOrThrow(_cursor, "dueVaccine");
       final int _cursorIndexOfDueDate = CursorUtil.getColumnIndexOrThrow(_cursor, "dueDate");
@@ -451,6 +508,9 @@ public final class ChildDao_Impl implements ChildDao {
       final int _cursorIndexOfLocationCode = CursorUtil.getColumnIndexOrThrow(_cursor, "locationCode");
       final int _cursorIndexOfFhirPatientId = CursorUtil.getColumnIndexOrThrow(_cursor, "fhirPatientId");
       final int _cursorIndexOfPhotoPath = CursorUtil.getColumnIndexOrThrow(_cursor, "photoPath");
+      final int _cursorIndexOfIsImmunized = CursorUtil.getColumnIndexOrThrow(_cursor, "isImmunized");
+      final int _cursorIndexOfLastImmunizationDate = CursorUtil.getColumnIndexOrThrow(_cursor, "lastImmunizationDate");
+      final int _cursorIndexOfNextImmunizationDate = CursorUtil.getColumnIndexOrThrow(_cursor, "nextImmunizationDate");
       final int _cursorIndexOfCreatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "createdAt");
       final int _cursorIndexOfUpdatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "updatedAt");
       final int _cursorIndexOfSynced = CursorUtil.getColumnIndexOrThrow(_cursor, "synced");
@@ -481,6 +541,11 @@ public final class ChildDao_Impl implements ChildDao {
           _tmpVillage = _cursor.getString(_cursorIndexOfVillage);
         }
         _result = new ChildEntity(_tmpId,_tmpName,_tmpCaregiver,_tmpVillage);
+        if (_cursor.isNull(_cursorIndexOfGuardianId)) {
+          _result.guardianId = null;
+        } else {
+          _result.guardianId = _cursor.getString(_cursorIndexOfGuardianId);
+        }
         if (_cursor.isNull(_cursorIndexOfDueVaccine)) {
           _result.dueVaccine = null;
         } else {
@@ -518,11 +583,24 @@ public final class ChildDao_Impl implements ChildDao {
         } else {
           _result.photoPath = _cursor.getString(_cursorIndexOfPhotoPath);
         }
+        final int _tmp;
+        _tmp = _cursor.getInt(_cursorIndexOfIsImmunized);
+        _result.isImmunized = _tmp != 0;
+        if (_cursor.isNull(_cursorIndexOfLastImmunizationDate)) {
+          _result.lastImmunizationDate = null;
+        } else {
+          _result.lastImmunizationDate = _cursor.getString(_cursorIndexOfLastImmunizationDate);
+        }
+        if (_cursor.isNull(_cursorIndexOfNextImmunizationDate)) {
+          _result.nextImmunizationDate = null;
+        } else {
+          _result.nextImmunizationDate = _cursor.getString(_cursorIndexOfNextImmunizationDate);
+        }
         _result.createdAt = _cursor.getLong(_cursorIndexOfCreatedAt);
         _result.updatedAt = _cursor.getLong(_cursorIndexOfUpdatedAt);
-        final int _tmp;
-        _tmp = _cursor.getInt(_cursorIndexOfSynced);
-        _result.synced = _tmp != 0;
+        final int _tmp_1;
+        _tmp_1 = _cursor.getInt(_cursorIndexOfSynced);
+        _result.synced = _tmp_1 != 0;
       } else {
         _result = null;
       }
@@ -549,6 +627,7 @@ public final class ChildDao_Impl implements ChildDao {
       final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
       final int _cursorIndexOfName = CursorUtil.getColumnIndexOrThrow(_cursor, "name");
       final int _cursorIndexOfCaregiver = CursorUtil.getColumnIndexOrThrow(_cursor, "caregiver");
+      final int _cursorIndexOfGuardianId = CursorUtil.getColumnIndexOrThrow(_cursor, "guardianId");
       final int _cursorIndexOfVillage = CursorUtil.getColumnIndexOrThrow(_cursor, "village");
       final int _cursorIndexOfDueVaccine = CursorUtil.getColumnIndexOrThrow(_cursor, "dueVaccine");
       final int _cursorIndexOfDueDate = CursorUtil.getColumnIndexOrThrow(_cursor, "dueDate");
@@ -559,6 +638,9 @@ public final class ChildDao_Impl implements ChildDao {
       final int _cursorIndexOfLocationCode = CursorUtil.getColumnIndexOrThrow(_cursor, "locationCode");
       final int _cursorIndexOfFhirPatientId = CursorUtil.getColumnIndexOrThrow(_cursor, "fhirPatientId");
       final int _cursorIndexOfPhotoPath = CursorUtil.getColumnIndexOrThrow(_cursor, "photoPath");
+      final int _cursorIndexOfIsImmunized = CursorUtil.getColumnIndexOrThrow(_cursor, "isImmunized");
+      final int _cursorIndexOfLastImmunizationDate = CursorUtil.getColumnIndexOrThrow(_cursor, "lastImmunizationDate");
+      final int _cursorIndexOfNextImmunizationDate = CursorUtil.getColumnIndexOrThrow(_cursor, "nextImmunizationDate");
       final int _cursorIndexOfCreatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "createdAt");
       final int _cursorIndexOfUpdatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "updatedAt");
       final int _cursorIndexOfSynced = CursorUtil.getColumnIndexOrThrow(_cursor, "synced");
@@ -590,6 +672,11 @@ public final class ChildDao_Impl implements ChildDao {
           _tmpVillage = _cursor.getString(_cursorIndexOfVillage);
         }
         _item = new ChildEntity(_tmpId,_tmpName,_tmpCaregiver,_tmpVillage);
+        if (_cursor.isNull(_cursorIndexOfGuardianId)) {
+          _item.guardianId = null;
+        } else {
+          _item.guardianId = _cursor.getString(_cursorIndexOfGuardianId);
+        }
         if (_cursor.isNull(_cursorIndexOfDueVaccine)) {
           _item.dueVaccine = null;
         } else {
@@ -627,11 +714,24 @@ public final class ChildDao_Impl implements ChildDao {
         } else {
           _item.photoPath = _cursor.getString(_cursorIndexOfPhotoPath);
         }
+        final int _tmp;
+        _tmp = _cursor.getInt(_cursorIndexOfIsImmunized);
+        _item.isImmunized = _tmp != 0;
+        if (_cursor.isNull(_cursorIndexOfLastImmunizationDate)) {
+          _item.lastImmunizationDate = null;
+        } else {
+          _item.lastImmunizationDate = _cursor.getString(_cursorIndexOfLastImmunizationDate);
+        }
+        if (_cursor.isNull(_cursorIndexOfNextImmunizationDate)) {
+          _item.nextImmunizationDate = null;
+        } else {
+          _item.nextImmunizationDate = _cursor.getString(_cursorIndexOfNextImmunizationDate);
+        }
         _item.createdAt = _cursor.getLong(_cursorIndexOfCreatedAt);
         _item.updatedAt = _cursor.getLong(_cursorIndexOfUpdatedAt);
-        final int _tmp;
-        _tmp = _cursor.getInt(_cursorIndexOfSynced);
-        _item.synced = _tmp != 0;
+        final int _tmp_1;
+        _tmp_1 = _cursor.getInt(_cursorIndexOfSynced);
+        _item.synced = _tmp_1 != 0;
         _result.add(_item);
       }
       return _result;
@@ -657,6 +757,7 @@ public final class ChildDao_Impl implements ChildDao {
       final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
       final int _cursorIndexOfName = CursorUtil.getColumnIndexOrThrow(_cursor, "name");
       final int _cursorIndexOfCaregiver = CursorUtil.getColumnIndexOrThrow(_cursor, "caregiver");
+      final int _cursorIndexOfGuardianId = CursorUtil.getColumnIndexOrThrow(_cursor, "guardianId");
       final int _cursorIndexOfVillage = CursorUtil.getColumnIndexOrThrow(_cursor, "village");
       final int _cursorIndexOfDueVaccine = CursorUtil.getColumnIndexOrThrow(_cursor, "dueVaccine");
       final int _cursorIndexOfDueDate = CursorUtil.getColumnIndexOrThrow(_cursor, "dueDate");
@@ -667,6 +768,9 @@ public final class ChildDao_Impl implements ChildDao {
       final int _cursorIndexOfLocationCode = CursorUtil.getColumnIndexOrThrow(_cursor, "locationCode");
       final int _cursorIndexOfFhirPatientId = CursorUtil.getColumnIndexOrThrow(_cursor, "fhirPatientId");
       final int _cursorIndexOfPhotoPath = CursorUtil.getColumnIndexOrThrow(_cursor, "photoPath");
+      final int _cursorIndexOfIsImmunized = CursorUtil.getColumnIndexOrThrow(_cursor, "isImmunized");
+      final int _cursorIndexOfLastImmunizationDate = CursorUtil.getColumnIndexOrThrow(_cursor, "lastImmunizationDate");
+      final int _cursorIndexOfNextImmunizationDate = CursorUtil.getColumnIndexOrThrow(_cursor, "nextImmunizationDate");
       final int _cursorIndexOfCreatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "createdAt");
       final int _cursorIndexOfUpdatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "updatedAt");
       final int _cursorIndexOfSynced = CursorUtil.getColumnIndexOrThrow(_cursor, "synced");
@@ -698,6 +802,11 @@ public final class ChildDao_Impl implements ChildDao {
           _tmpVillage = _cursor.getString(_cursorIndexOfVillage);
         }
         _item = new ChildEntity(_tmpId,_tmpName,_tmpCaregiver,_tmpVillage);
+        if (_cursor.isNull(_cursorIndexOfGuardianId)) {
+          _item.guardianId = null;
+        } else {
+          _item.guardianId = _cursor.getString(_cursorIndexOfGuardianId);
+        }
         if (_cursor.isNull(_cursorIndexOfDueVaccine)) {
           _item.dueVaccine = null;
         } else {
@@ -735,11 +844,24 @@ public final class ChildDao_Impl implements ChildDao {
         } else {
           _item.photoPath = _cursor.getString(_cursorIndexOfPhotoPath);
         }
+        final int _tmp;
+        _tmp = _cursor.getInt(_cursorIndexOfIsImmunized);
+        _item.isImmunized = _tmp != 0;
+        if (_cursor.isNull(_cursorIndexOfLastImmunizationDate)) {
+          _item.lastImmunizationDate = null;
+        } else {
+          _item.lastImmunizationDate = _cursor.getString(_cursorIndexOfLastImmunizationDate);
+        }
+        if (_cursor.isNull(_cursorIndexOfNextImmunizationDate)) {
+          _item.nextImmunizationDate = null;
+        } else {
+          _item.nextImmunizationDate = _cursor.getString(_cursorIndexOfNextImmunizationDate);
+        }
         _item.createdAt = _cursor.getLong(_cursorIndexOfCreatedAt);
         _item.updatedAt = _cursor.getLong(_cursorIndexOfUpdatedAt);
-        final int _tmp;
-        _tmp = _cursor.getInt(_cursorIndexOfSynced);
-        _item.synced = _tmp != 0;
+        final int _tmp_1;
+        _tmp_1 = _cursor.getInt(_cursorIndexOfSynced);
+        _item.synced = _tmp_1 != 0;
         _result.add(_item);
       }
       return _result;
@@ -759,6 +881,7 @@ public final class ChildDao_Impl implements ChildDao {
       final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
       final int _cursorIndexOfName = CursorUtil.getColumnIndexOrThrow(_cursor, "name");
       final int _cursorIndexOfCaregiver = CursorUtil.getColumnIndexOrThrow(_cursor, "caregiver");
+      final int _cursorIndexOfGuardianId = CursorUtil.getColumnIndexOrThrow(_cursor, "guardianId");
       final int _cursorIndexOfVillage = CursorUtil.getColumnIndexOrThrow(_cursor, "village");
       final int _cursorIndexOfDueVaccine = CursorUtil.getColumnIndexOrThrow(_cursor, "dueVaccine");
       final int _cursorIndexOfDueDate = CursorUtil.getColumnIndexOrThrow(_cursor, "dueDate");
@@ -769,6 +892,9 @@ public final class ChildDao_Impl implements ChildDao {
       final int _cursorIndexOfLocationCode = CursorUtil.getColumnIndexOrThrow(_cursor, "locationCode");
       final int _cursorIndexOfFhirPatientId = CursorUtil.getColumnIndexOrThrow(_cursor, "fhirPatientId");
       final int _cursorIndexOfPhotoPath = CursorUtil.getColumnIndexOrThrow(_cursor, "photoPath");
+      final int _cursorIndexOfIsImmunized = CursorUtil.getColumnIndexOrThrow(_cursor, "isImmunized");
+      final int _cursorIndexOfLastImmunizationDate = CursorUtil.getColumnIndexOrThrow(_cursor, "lastImmunizationDate");
+      final int _cursorIndexOfNextImmunizationDate = CursorUtil.getColumnIndexOrThrow(_cursor, "nextImmunizationDate");
       final int _cursorIndexOfCreatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "createdAt");
       final int _cursorIndexOfUpdatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "updatedAt");
       final int _cursorIndexOfSynced = CursorUtil.getColumnIndexOrThrow(_cursor, "synced");
@@ -800,6 +926,11 @@ public final class ChildDao_Impl implements ChildDao {
           _tmpVillage = _cursor.getString(_cursorIndexOfVillage);
         }
         _item = new ChildEntity(_tmpId,_tmpName,_tmpCaregiver,_tmpVillage);
+        if (_cursor.isNull(_cursorIndexOfGuardianId)) {
+          _item.guardianId = null;
+        } else {
+          _item.guardianId = _cursor.getString(_cursorIndexOfGuardianId);
+        }
         if (_cursor.isNull(_cursorIndexOfDueVaccine)) {
           _item.dueVaccine = null;
         } else {
@@ -837,12 +968,285 @@ public final class ChildDao_Impl implements ChildDao {
         } else {
           _item.photoPath = _cursor.getString(_cursorIndexOfPhotoPath);
         }
+        final int _tmp;
+        _tmp = _cursor.getInt(_cursorIndexOfIsImmunized);
+        _item.isImmunized = _tmp != 0;
+        if (_cursor.isNull(_cursorIndexOfLastImmunizationDate)) {
+          _item.lastImmunizationDate = null;
+        } else {
+          _item.lastImmunizationDate = _cursor.getString(_cursorIndexOfLastImmunizationDate);
+        }
+        if (_cursor.isNull(_cursorIndexOfNextImmunizationDate)) {
+          _item.nextImmunizationDate = null;
+        } else {
+          _item.nextImmunizationDate = _cursor.getString(_cursorIndexOfNextImmunizationDate);
+        }
         _item.createdAt = _cursor.getLong(_cursorIndexOfCreatedAt);
         _item.updatedAt = _cursor.getLong(_cursorIndexOfUpdatedAt);
-        final int _tmp;
-        _tmp = _cursor.getInt(_cursorIndexOfSynced);
-        _item.synced = _tmp != 0;
+        final int _tmp_1;
+        _tmp_1 = _cursor.getInt(_cursorIndexOfSynced);
+        _item.synced = _tmp_1 != 0;
         _result.add(_item);
+      }
+      return _result;
+    } finally {
+      _cursor.close();
+      _statement.release();
+    }
+  }
+
+  @Override
+  public List<ChildEntity> getChildrenByGuardianId(final String guardianId) {
+    final String _sql = "SELECT * FROM children WHERE guardianId = ? ORDER BY name ASC";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 1);
+    int _argIndex = 1;
+    if (guardianId == null) {
+      _statement.bindNull(_argIndex);
+    } else {
+      _statement.bindString(_argIndex, guardianId);
+    }
+    __db.assertNotSuspendingTransaction();
+    final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+    try {
+      final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+      final int _cursorIndexOfName = CursorUtil.getColumnIndexOrThrow(_cursor, "name");
+      final int _cursorIndexOfCaregiver = CursorUtil.getColumnIndexOrThrow(_cursor, "caregiver");
+      final int _cursorIndexOfGuardianId = CursorUtil.getColumnIndexOrThrow(_cursor, "guardianId");
+      final int _cursorIndexOfVillage = CursorUtil.getColumnIndexOrThrow(_cursor, "village");
+      final int _cursorIndexOfDueVaccine = CursorUtil.getColumnIndexOrThrow(_cursor, "dueVaccine");
+      final int _cursorIndexOfDueDate = CursorUtil.getColumnIndexOrThrow(_cursor, "dueDate");
+      final int _cursorIndexOfStatus = CursorUtil.getColumnIndexOrThrow(_cursor, "status");
+      final int _cursorIndexOfMonths = CursorUtil.getColumnIndexOrThrow(_cursor, "months");
+      final int _cursorIndexOfStatusColorRes = CursorUtil.getColumnIndexOrThrow(_cursor, "statusColorRes");
+      final int _cursorIndexOfBirthDate = CursorUtil.getColumnIndexOrThrow(_cursor, "birthDate");
+      final int _cursorIndexOfLocationCode = CursorUtil.getColumnIndexOrThrow(_cursor, "locationCode");
+      final int _cursorIndexOfFhirPatientId = CursorUtil.getColumnIndexOrThrow(_cursor, "fhirPatientId");
+      final int _cursorIndexOfPhotoPath = CursorUtil.getColumnIndexOrThrow(_cursor, "photoPath");
+      final int _cursorIndexOfIsImmunized = CursorUtil.getColumnIndexOrThrow(_cursor, "isImmunized");
+      final int _cursorIndexOfLastImmunizationDate = CursorUtil.getColumnIndexOrThrow(_cursor, "lastImmunizationDate");
+      final int _cursorIndexOfNextImmunizationDate = CursorUtil.getColumnIndexOrThrow(_cursor, "nextImmunizationDate");
+      final int _cursorIndexOfCreatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "createdAt");
+      final int _cursorIndexOfUpdatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "updatedAt");
+      final int _cursorIndexOfSynced = CursorUtil.getColumnIndexOrThrow(_cursor, "synced");
+      final List<ChildEntity> _result = new ArrayList<ChildEntity>(_cursor.getCount());
+      while (_cursor.moveToNext()) {
+        final ChildEntity _item;
+        final String _tmpId;
+        if (_cursor.isNull(_cursorIndexOfId)) {
+          _tmpId = null;
+        } else {
+          _tmpId = _cursor.getString(_cursorIndexOfId);
+        }
+        final String _tmpName;
+        if (_cursor.isNull(_cursorIndexOfName)) {
+          _tmpName = null;
+        } else {
+          _tmpName = _cursor.getString(_cursorIndexOfName);
+        }
+        final String _tmpCaregiver;
+        if (_cursor.isNull(_cursorIndexOfCaregiver)) {
+          _tmpCaregiver = null;
+        } else {
+          _tmpCaregiver = _cursor.getString(_cursorIndexOfCaregiver);
+        }
+        final String _tmpVillage;
+        if (_cursor.isNull(_cursorIndexOfVillage)) {
+          _tmpVillage = null;
+        } else {
+          _tmpVillage = _cursor.getString(_cursorIndexOfVillage);
+        }
+        _item = new ChildEntity(_tmpId,_tmpName,_tmpCaregiver,_tmpVillage);
+        if (_cursor.isNull(_cursorIndexOfGuardianId)) {
+          _item.guardianId = null;
+        } else {
+          _item.guardianId = _cursor.getString(_cursorIndexOfGuardianId);
+        }
+        if (_cursor.isNull(_cursorIndexOfDueVaccine)) {
+          _item.dueVaccine = null;
+        } else {
+          _item.dueVaccine = _cursor.getString(_cursorIndexOfDueVaccine);
+        }
+        if (_cursor.isNull(_cursorIndexOfDueDate)) {
+          _item.dueDate = null;
+        } else {
+          _item.dueDate = _cursor.getString(_cursorIndexOfDueDate);
+        }
+        if (_cursor.isNull(_cursorIndexOfStatus)) {
+          _item.status = null;
+        } else {
+          _item.status = _cursor.getString(_cursorIndexOfStatus);
+        }
+        _item.months = _cursor.getInt(_cursorIndexOfMonths);
+        _item.statusColorRes = _cursor.getInt(_cursorIndexOfStatusColorRes);
+        if (_cursor.isNull(_cursorIndexOfBirthDate)) {
+          _item.birthDate = null;
+        } else {
+          _item.birthDate = _cursor.getString(_cursorIndexOfBirthDate);
+        }
+        if (_cursor.isNull(_cursorIndexOfLocationCode)) {
+          _item.locationCode = null;
+        } else {
+          _item.locationCode = _cursor.getString(_cursorIndexOfLocationCode);
+        }
+        if (_cursor.isNull(_cursorIndexOfFhirPatientId)) {
+          _item.fhirPatientId = null;
+        } else {
+          _item.fhirPatientId = _cursor.getString(_cursorIndexOfFhirPatientId);
+        }
+        if (_cursor.isNull(_cursorIndexOfPhotoPath)) {
+          _item.photoPath = null;
+        } else {
+          _item.photoPath = _cursor.getString(_cursorIndexOfPhotoPath);
+        }
+        final int _tmp;
+        _tmp = _cursor.getInt(_cursorIndexOfIsImmunized);
+        _item.isImmunized = _tmp != 0;
+        if (_cursor.isNull(_cursorIndexOfLastImmunizationDate)) {
+          _item.lastImmunizationDate = null;
+        } else {
+          _item.lastImmunizationDate = _cursor.getString(_cursorIndexOfLastImmunizationDate);
+        }
+        if (_cursor.isNull(_cursorIndexOfNextImmunizationDate)) {
+          _item.nextImmunizationDate = null;
+        } else {
+          _item.nextImmunizationDate = _cursor.getString(_cursorIndexOfNextImmunizationDate);
+        }
+        _item.createdAt = _cursor.getLong(_cursorIndexOfCreatedAt);
+        _item.updatedAt = _cursor.getLong(_cursorIndexOfUpdatedAt);
+        final int _tmp_1;
+        _tmp_1 = _cursor.getInt(_cursorIndexOfSynced);
+        _item.synced = _tmp_1 != 0;
+        _result.add(_item);
+      }
+      return _result;
+    } finally {
+      _cursor.close();
+      _statement.release();
+    }
+  }
+
+  @Override
+  public ChildEntity getChildByGuardianId(final String guardianId) {
+    final String _sql = "SELECT * FROM children WHERE guardianId = ? LIMIT 1";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 1);
+    int _argIndex = 1;
+    if (guardianId == null) {
+      _statement.bindNull(_argIndex);
+    } else {
+      _statement.bindString(_argIndex, guardianId);
+    }
+    __db.assertNotSuspendingTransaction();
+    final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+    try {
+      final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+      final int _cursorIndexOfName = CursorUtil.getColumnIndexOrThrow(_cursor, "name");
+      final int _cursorIndexOfCaregiver = CursorUtil.getColumnIndexOrThrow(_cursor, "caregiver");
+      final int _cursorIndexOfGuardianId = CursorUtil.getColumnIndexOrThrow(_cursor, "guardianId");
+      final int _cursorIndexOfVillage = CursorUtil.getColumnIndexOrThrow(_cursor, "village");
+      final int _cursorIndexOfDueVaccine = CursorUtil.getColumnIndexOrThrow(_cursor, "dueVaccine");
+      final int _cursorIndexOfDueDate = CursorUtil.getColumnIndexOrThrow(_cursor, "dueDate");
+      final int _cursorIndexOfStatus = CursorUtil.getColumnIndexOrThrow(_cursor, "status");
+      final int _cursorIndexOfMonths = CursorUtil.getColumnIndexOrThrow(_cursor, "months");
+      final int _cursorIndexOfStatusColorRes = CursorUtil.getColumnIndexOrThrow(_cursor, "statusColorRes");
+      final int _cursorIndexOfBirthDate = CursorUtil.getColumnIndexOrThrow(_cursor, "birthDate");
+      final int _cursorIndexOfLocationCode = CursorUtil.getColumnIndexOrThrow(_cursor, "locationCode");
+      final int _cursorIndexOfFhirPatientId = CursorUtil.getColumnIndexOrThrow(_cursor, "fhirPatientId");
+      final int _cursorIndexOfPhotoPath = CursorUtil.getColumnIndexOrThrow(_cursor, "photoPath");
+      final int _cursorIndexOfIsImmunized = CursorUtil.getColumnIndexOrThrow(_cursor, "isImmunized");
+      final int _cursorIndexOfLastImmunizationDate = CursorUtil.getColumnIndexOrThrow(_cursor, "lastImmunizationDate");
+      final int _cursorIndexOfNextImmunizationDate = CursorUtil.getColumnIndexOrThrow(_cursor, "nextImmunizationDate");
+      final int _cursorIndexOfCreatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "createdAt");
+      final int _cursorIndexOfUpdatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "updatedAt");
+      final int _cursorIndexOfSynced = CursorUtil.getColumnIndexOrThrow(_cursor, "synced");
+      final ChildEntity _result;
+      if (_cursor.moveToFirst()) {
+        final String _tmpId;
+        if (_cursor.isNull(_cursorIndexOfId)) {
+          _tmpId = null;
+        } else {
+          _tmpId = _cursor.getString(_cursorIndexOfId);
+        }
+        final String _tmpName;
+        if (_cursor.isNull(_cursorIndexOfName)) {
+          _tmpName = null;
+        } else {
+          _tmpName = _cursor.getString(_cursorIndexOfName);
+        }
+        final String _tmpCaregiver;
+        if (_cursor.isNull(_cursorIndexOfCaregiver)) {
+          _tmpCaregiver = null;
+        } else {
+          _tmpCaregiver = _cursor.getString(_cursorIndexOfCaregiver);
+        }
+        final String _tmpVillage;
+        if (_cursor.isNull(_cursorIndexOfVillage)) {
+          _tmpVillage = null;
+        } else {
+          _tmpVillage = _cursor.getString(_cursorIndexOfVillage);
+        }
+        _result = new ChildEntity(_tmpId,_tmpName,_tmpCaregiver,_tmpVillage);
+        if (_cursor.isNull(_cursorIndexOfGuardianId)) {
+          _result.guardianId = null;
+        } else {
+          _result.guardianId = _cursor.getString(_cursorIndexOfGuardianId);
+        }
+        if (_cursor.isNull(_cursorIndexOfDueVaccine)) {
+          _result.dueVaccine = null;
+        } else {
+          _result.dueVaccine = _cursor.getString(_cursorIndexOfDueVaccine);
+        }
+        if (_cursor.isNull(_cursorIndexOfDueDate)) {
+          _result.dueDate = null;
+        } else {
+          _result.dueDate = _cursor.getString(_cursorIndexOfDueDate);
+        }
+        if (_cursor.isNull(_cursorIndexOfStatus)) {
+          _result.status = null;
+        } else {
+          _result.status = _cursor.getString(_cursorIndexOfStatus);
+        }
+        _result.months = _cursor.getInt(_cursorIndexOfMonths);
+        _result.statusColorRes = _cursor.getInt(_cursorIndexOfStatusColorRes);
+        if (_cursor.isNull(_cursorIndexOfBirthDate)) {
+          _result.birthDate = null;
+        } else {
+          _result.birthDate = _cursor.getString(_cursorIndexOfBirthDate);
+        }
+        if (_cursor.isNull(_cursorIndexOfLocationCode)) {
+          _result.locationCode = null;
+        } else {
+          _result.locationCode = _cursor.getString(_cursorIndexOfLocationCode);
+        }
+        if (_cursor.isNull(_cursorIndexOfFhirPatientId)) {
+          _result.fhirPatientId = null;
+        } else {
+          _result.fhirPatientId = _cursor.getString(_cursorIndexOfFhirPatientId);
+        }
+        if (_cursor.isNull(_cursorIndexOfPhotoPath)) {
+          _result.photoPath = null;
+        } else {
+          _result.photoPath = _cursor.getString(_cursorIndexOfPhotoPath);
+        }
+        final int _tmp;
+        _tmp = _cursor.getInt(_cursorIndexOfIsImmunized);
+        _result.isImmunized = _tmp != 0;
+        if (_cursor.isNull(_cursorIndexOfLastImmunizationDate)) {
+          _result.lastImmunizationDate = null;
+        } else {
+          _result.lastImmunizationDate = _cursor.getString(_cursorIndexOfLastImmunizationDate);
+        }
+        if (_cursor.isNull(_cursorIndexOfNextImmunizationDate)) {
+          _result.nextImmunizationDate = null;
+        } else {
+          _result.nextImmunizationDate = _cursor.getString(_cursorIndexOfNextImmunizationDate);
+        }
+        _result.createdAt = _cursor.getLong(_cursorIndexOfCreatedAt);
+        _result.updatedAt = _cursor.getLong(_cursorIndexOfUpdatedAt);
+        final int _tmp_1;
+        _tmp_1 = _cursor.getInt(_cursorIndexOfSynced);
+        _result.synced = _tmp_1 != 0;
+      } else {
+        _result = null;
       }
       return _result;
     } finally {

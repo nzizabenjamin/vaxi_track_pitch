@@ -89,9 +89,9 @@
     <string name="msg_login_success">Murakaza neza!</string>
     <string name="msg_password_reset_success">Ijambobanga ryongeyeho neza! Urashobora kwiyinjira ubu ukoresheje ijambobanga ryawe rishya.</string>
     <string name="msg_signup_success">Konti yaremywe. Urashobora kwiyinjira ubu.</string>
-    <string name="nav_child_detail">Umwana</string>
     <string name="nav_dashboard">Ikiganiro</string>
     <string name="nav_home">Ahabanza</string>
+    <string name="nav_notifications">Ubutumwa</string>
     <string name="nav_reminders">Ibyibutsa</string>
     <string name="nav_schedule">Gahunda</string>
     <string name="register_child_title">Kwiyandikisha Umwana</string>

@@ -2,6 +2,7 @@ package com.finalprojectgroupae.immunization.data.api;
 
 import com.finalprojectgroupae.immunization.data.api.model.FhirAppointment;
 import com.finalprojectgroupae.immunization.data.api.model.FhirBundle;
+import com.finalprojectgroupae.immunization.data.api.model.FhirCarePlan;
 import com.finalprojectgroupae.immunization.data.api.model.FhirCommunication;
 import com.finalprojectgroupae.immunization.data.api.model.FhirImmunization;
 import com.finalprojectgroupae.immunization.data.api.model.FhirPatient;
@@ -14,6 +15,19 @@ import retrofit2.http.PUT;
 import retrofit2.http.Path;
 import retrofit2.http.Query;
 
+/**
+ * FHIR R4 API Service Interface
+ * 
+ * Implements HL7 FHIR RESTful API operations for:
+ * - Patient (Child profiles)
+ * - Immunization (Vaccine administration records)
+ * - Appointment (Scheduled visits)
+ * - Communication (Reminders/notifications)
+ * - CarePlan (Immunization schedules based on WHO guidelines)
+ * - Bundle (Batch operations)
+ * 
+ * Default server: HAPI FHIR Public Test Server (https://hapi.fhir.org/baseR4/)
+ */
 public interface FhirApiService {
     // Patient operations
     @POST("Patient")
@@ -61,9 +75,29 @@ public interface FhirApiService {
     @GET("Communication")
     Call<FhirBundle> searchCommunications(@Query("subject") String subjectId, @Query("status") String status);
 
+    // CarePlan operations (WHO Immunization Schedule)
+    @POST("CarePlan")
+    Call<FhirCarePlan> createCarePlan(@Body FhirCarePlan carePlan);
+
+    @GET("CarePlan/{id}")
+    Call<FhirCarePlan> getCarePlan(@Path("id") String id);
+
+    @PUT("CarePlan/{id}")
+    Call<FhirCarePlan> updateCarePlan(@Path("id") String id, @Body FhirCarePlan carePlan);
+
+    @GET("CarePlan")
+    Call<FhirBundle> searchCarePlans(@Query("subject") String patientId, @Query("category") String category);
+
+    @GET("CarePlan")
+    Call<FhirBundle> getActiveCarePlans(@Query("subject") String patientId, @Query("status") String status);
+
     // Bundle operations (for batch/transaction)
     @POST("Bundle")
     Call<FhirBundle> createBundle(@Body FhirBundle bundle);
+
+    // ImmunizationRecommendation - for vaccine forecasting
+    @GET("ImmunizationRecommendation")
+    Call<FhirBundle> getImmunizationRecommendations(@Query("patient") String patientId);
 }
 
 

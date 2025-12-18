@@ -89,9 +89,9 @@
     <string name="msg_login_success">Bon retour!</string>
     <string name="msg_password_reset_success">Mot de passe réinitialisé avec succès! Vous pouvez maintenant vous connecter avec votre nouveau mot de passe.</string>
     <string name="msg_signup_success">Compte créé. Vous pouvez vous connecter maintenant.</string>
-    <string name="nav_child_detail">Enfant</string>
     <string name="nav_dashboard">Tableau de bord</string>
     <string name="nav_home">Accueil</string>
+    <string name="nav_notifications">Notifications</string>
     <string name="nav_reminders">Rappels</string>
     <string name="nav_schedule">Calendrier</string>
     <string name="register_child_title">Enregistrer un enfant</string>
