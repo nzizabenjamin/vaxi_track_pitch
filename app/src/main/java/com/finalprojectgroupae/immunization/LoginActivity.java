@@ -53,10 +53,6 @@ public class LoginActivity extends AppCompatActivity {
         binding.roleToggle.check(binding.roleParent.getId());
 
         binding.btnLogin.setOnClickListener(v -> attemptLogin());
-        binding.btnSignUp.setOnClickListener(v -> {
-            Intent intent = new Intent(this, SignUpActivity.class);
-            startActivity(intent);
-        });
         binding.btnForgotPassword.setOnClickListener(v -> {
             Intent intent = new Intent(this, ForgotPasswordActivity.class);
             startActivity(intent);

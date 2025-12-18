@@ -35,9 +35,6 @@ public final class ActivityLoginBinding implements ViewBinding {
   public final MaterialButton btnLogin;
 
   @NonNull
-  public final MaterialButton btnSignUp;
-
-  @NonNull
   public final TextInputEditText inputPassword;
 
   @NonNull
@@ -78,19 +75,17 @@ public final class ActivityLoginBinding implements ViewBinding {
 
   private ActivityLoginBinding(@NonNull ConstraintLayout rootView,
       @NonNull MaterialButton btnForgotPassword, @NonNull MaterialButton btnLanguage,
-      @NonNull MaterialButton btnLogin, @NonNull MaterialButton btnSignUp,
-      @NonNull TextInputEditText inputPassword, @NonNull TextInputEditText inputUsername,
-      @NonNull ImageView loginImage, @NonNull NestedScrollView loginScroll,
-      @NonNull TextView loginSubtitle, @NonNull TextView loginTitle,
-      @NonNull TextInputLayout passwordLayout, @NonNull MaterialButton roleAdmin,
-      @NonNull MaterialButton roleChw, @NonNull TextView roleLabel,
-      @NonNull MaterialButton roleParent, @NonNull MaterialButtonToggleGroup roleToggle,
-      @NonNull TextInputLayout usernameLayout) {
+      @NonNull MaterialButton btnLogin, @NonNull TextInputEditText inputPassword,
+      @NonNull TextInputEditText inputUsername, @NonNull ImageView loginImage,
+      @NonNull NestedScrollView loginScroll, @NonNull TextView loginSubtitle,
+      @NonNull TextView loginTitle, @NonNull TextInputLayout passwordLayout,
+      @NonNull MaterialButton roleAdmin, @NonNull MaterialButton roleChw,
+      @NonNull TextView roleLabel, @NonNull MaterialButton roleParent,
+      @NonNull MaterialButtonToggleGroup roleToggle, @NonNull TextInputLayout usernameLayout) {
     this.rootView = rootView;
     this.btnForgotPassword = btnForgotPassword;
     this.btnLanguage = btnLanguage;
     this.btnLogin = btnLogin;
-    this.btnSignUp = btnSignUp;
     this.inputPassword = inputPassword;
     this.inputUsername = inputUsername;
     this.loginImage = loginImage;
@@ -148,12 +143,6 @@ public final class ActivityLoginBinding implements ViewBinding {
       id = R.id.btnLogin;
       MaterialButton btnLogin = ViewBindings.findChildViewById(rootView, id);
       if (btnLogin == null) {
-        break missingId;
-      }
-
-      id = R.id.btnSignUp;
-      MaterialButton btnSignUp = ViewBindings.findChildViewById(rootView, id);
-      if (btnSignUp == null) {
         break missingId;
       }
 
@@ -236,7 +225,7 @@ public final class ActivityLoginBinding implements ViewBinding {
       }
 
       return new ActivityLoginBinding((ConstraintLayout) rootView, btnForgotPassword, btnLanguage,
-          btnLogin, btnSignUp, inputPassword, inputUsername, loginImage, loginScroll, loginSubtitle,
+          btnLogin, inputPassword, inputUsername, loginImage, loginScroll, loginSubtitle,
           loginTitle, passwordLayout, roleAdmin, roleChw, roleLabel, roleParent, roleToggle,
           usernameLayout);
     }
