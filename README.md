@@ -13,6 +13,9 @@ A comprehensive mobile-first system for managing child immunization schedules, t
 
 - [Overview](#overview)
 - [Features](#features)
+- [User Roles](#user-roles)
+- [Languages Supported](#languages-supported)
+- [Test Accounts](#test-accounts)
 - [Tech Stack](#tech-stack)
 - [Architecture](#architecture)
 - [Prerequisites](#prerequisites)
@@ -41,9 +44,75 @@ A collaborative mobile-first system that ingests and shares immunization data th
 - ✅ **Offline-First**: Works without internet connectivity, syncs when online
 - ✅ **FHIR Compliant**: Integrates with national health information systems
 - ✅ **Real-Time Sync**: Automatic synchronization with FHIR servers
-- ✅ **Multi-User Support**: Admin and User roles with appropriate permissions
+- ✅ **Multi-Role Support**: Admin, CHW, Parent, and Health Officer roles
+- ✅ **Multi-Language**: English, French, and Kinyarwanda support
 - ✅ **Dark Mode**: Modern UI with light/dark theme support
+- ✅ **Direct Communication**: SMS, WhatsApp, and Push notification channels
 - ✅ **Comprehensive Tracking**: Complete immunization history and scheduling
+
+## 👥 User Roles
+
+| Role | Description | Key Features |
+|------|-------------|--------------|
+| **Admin** | System Administrator | Register CHW, Send notifications to CHW, Full access to all features, Reports |
+| **CHW** | Community Health Worker | Register children, Record immunizations, Send communications, Manage appointments |
+| **Parent/Guardian** | Child's caregiver | View child info, Receive notifications, Contact CHW directly, View immunization status |
+| **Health Officer** | District Supervisor | Supervision, Reporting, Coverage analytics |
+
+### Role-Based Navigation
+
+```
+Admin/CHW View:
+┌─────────────────────────────────────────────────────┐
+│  🏠 Home  │  🔔 Notifications  │  📅 Schedule  │  📋 Reminders  │  📊 Dashboard  │
+└─────────────────────────────────────────────────────┘
+
+Parent View:
+┌───────────────────────────────────────┐
+│  🏠 Home  │  🔔 Notifications  │  📋 Reminders  │
+└───────────────────────────────────────┘
+```
+
+## 🌐 Languages Supported
+
+| Language | Code | Status |
+|----------|------|--------|
+| 🇺🇸 English | `en` | ✅ Default |
+| 🇫🇷 Français (French) | `fr` | ✅ Supported |
+| 🇷🇼 Ikinyarwanda | `rw` | ✅ Supported |
+
+Language can be changed:
+- On the **Login screen** (before entering the app)
+- In **Settings** (after login)
+
+## 🔑 Test Accounts
+
+### Admin Account
+| Username | Password | Role |
+|----------|----------|------|
+| `admin` | `admin123` | System Admin |
+
+### CHW Accounts
+| Username | Password | Role |
+|----------|----------|------|
+| `chwruth` | `chw123` | CHW - Ruth Gwiza |
+| `chwnziza` | `chw123` | CHW - Nziza Benjamin |
+| `testchw` | `test123` | Test CHW |
+
+### Parent Accounts
+| Username | Password | Child |
+|----------|----------|-------|
+| `cyubahiro` | `parent123` | Cyubahiro Eddy Prince |
+| `ruthgwiza` | `parent123` | Gwiza Ruth |
+| `nzizabenjamin` | `parent123` | Nziza Benjamin Jr |
+| `barakajohnson` | `parent123` | Baraka Joy |
+| `testparent` | `test123` | Test Child |
+
+### Health Officer Accounts
+| Username | Password | Role |
+|----------|----------|------|
+| `healthofficer` | `health123` | Health Officer |
+| `supervisor` | `super123` | Health Officer - Supervisor |
 
 ## ✨ Features
 
@@ -52,35 +121,53 @@ A collaborative mobile-first system that ingests and shares immunization data th
 1. **Home Dashboard**
    - Priority child list with vaccine due dates
    - Status badges (due, overdue, completed, defaulter)
+   - Banner image display
    - Quick access to child details and schedules
 
-2. **Child Management**
+2. **Parent Dashboard**
+   - Personalized welcome with parent name
+   - Child count and upcoming immunizations
+   - Notifications from CHW/Admin
+   - Direct CHW contact (Call, WhatsApp, SMS)
+   - Child information card with immunization status
+
+3. **Child Management**
    - Detailed child profiles with caregiver information
    - Immunization timeline and history
    - Village and location tracking
+   - Parent-child linking via guardianId
 
-3. **Smart Scheduling**
+4. **Admin Features**
+   - **Register CHW**: Create accounts for Community Health Workers
+   - **Notify CHW**: Send SMS/Push/WhatsApp notifications to selected or all CHWs
+   - Quick message templates for common notifications
+   - View list of registered CHWs
+
+5. **Smart Scheduling**
    - Auto-generated visit plans per village
    - Facility vs. outreach session coordination
    - Appointment management with FHIR integration
 
-4. **Reminder System**
-   - Multi-channel reminders (SMS, Push, WhatsApp)
+6. **Reminder System**
+   - Multi-channel reminders (SMS, Push, WhatsApp, USSD)
    - FHIR Communication resource mapping
    - Reminder queue management
+   - Notification type categories
 
-5. **Coverage Dashboard**
+7. **Coverage Dashboard**
    - Aggregated statistics (due, overdue, completed)
    - Outreach session tracking
    - Real-time data synchronization
 
-6. **User Authentication**
+8. **User Authentication**
    - Secure login/signup system
-   - Role-based access (Admin/User)
+   - Role-based access control
    - Session management
+   - Forgot password functionality
 
-7. **Settings**
+9. **Settings**
    - Dark/Light mode toggle
+   - Language selection
    - System theme support
    - User preferences
 
@@ -181,7 +268,7 @@ Before you begin, ensure you have:
 ### 1. Clone the Repository
 
 ```bash
-git clone <repository-url>
+git clone https://gitlab.com/nzizabenjamin/final-project-group-ae.git
 cd "project of mobile prog"
 ```
 
@@ -258,32 +345,41 @@ project-of-mobile-prog/
 │   │       │   │   ├── database/         # Room database (entities, DAOs)
 │   │       │   │   ├── model/            # UI models
 │   │       │   │   ├── repository/       # Repository pattern implementation
-│   │       │   │   └── AuthManager.java  # Authentication manager
+│   │       │   │   ├── AuthManager.java  # Authentication manager
+│   │       │   │   └── ChildDataSeeder.java  # Seeds child data for parents
 │   │       │   ├── ui/
 │   │       │   │   ├── adapters/         # RecyclerView adapters
+│   │       │   │   ├── ParentDashboardFragment.java  # Parent-specific dashboard
 │   │       │   │   └── *Fragment.java    # UI fragments
 │   │       │   ├── utils/
-│   │       │   │   └── ThemeManager.java # Theme management
-│   │       │   └── *Activity.java        # Activities
+│   │       │   │   ├── ThemeManager.java    # Theme management
+│   │       │   │   └── LanguageManager.java # Multi-language support
+│   │       │   ├── RegisterCHWActivity.java    # Admin: Register CHW
+│   │       │   ├── NotifyCHWActivity.java      # Admin: Notify CHW
+│   │       │   ├── ChildDetailActivity.java    # Child information view
+│   │       │   └── *Activity.java              # Other activities
 │   │       ├── res/
 │   │       │   ├── layout/               # XML layouts
-│   │       │   ├── values/                # Strings, colors, themes
-│   │       │   ├── values-night/          # Dark theme resources
-│   │       │   ├── drawable/              # Drawable resources
-│   │       │   └── menu/                  # Menu definitions
+│   │       │   ├── values/               # Strings (English), colors, themes
+│   │       │   ├── values-fr/            # French translations
+│   │       │   ├── values-rw/            # Kinyarwanda translations
+│   │       │   ├── values-night/         # Dark theme resources
+│   │       │   ├── drawable/             # Drawable resources & icons
+│   │       │   └── menu/                 # Menu definitions
 │   │       └── AndroidManifest.xml
 │   └── build.gradle
 ├── Docs/
 │   ├── ClassDiagram.md                   # Detailed class diagram
 │   ├── SRS.md                            # Software Requirements Specification
-│   └── screens/                           # UI mockups
+│   └── screens/                          # UI mockups
+├── photos/                               # Banner images
 ├── gradle/
-│   └── wrapper/                           # Gradle wrapper
-├── build.gradle                           # Project-level build config
-├── settings.gradle                        # Project settings
-├── gradle.properties                      # Gradle properties
-├── README.md                              # This file
-└── TROUBLESHOOTING.md                     # Troubleshooting guide
+│   └── wrapper/                          # Gradle wrapper
+├── build.gradle                          # Project-level build config
+├── settings.gradle                       # Project settings
+├── gradle.properties                     # Gradle properties
+├── README.md                             # This file
+└── TROUBLESHOOTING.md                    # Troubleshooting guide
 ```
 
 ## 🔌 FHIR Integration
@@ -319,26 +415,23 @@ To change the FHIR server:
 - **Conflict Resolution**: Last-write-wins strategy
 - **Status Tracking**: `synced` flag tracks synchronization status
 
-### FHIR Resource Mapping
-
-```
-ChildEntity          ↔  FhirPatient
-ImmunizationEntity   ↔  FhirImmunization
-AppointmentEntity    ↔  FhirAppointment
-ReminderEntity       ↔  FhirCommunication
-```
-
 ## 📱 Screens
 
-| Screen | Description | Features |
-|--------|-------------|----------|
-| **Login** | User authentication | Role selection (Admin/User), secure login |
-| **Home** | Priority child roster | Status badges, quick actions, hero card |
-| **Child Detail** | Individual child profile | Timeline, care plan, contact info |
-| **Schedule** | Upcoming appointments | Facility/outreach sessions, dates, locations |
-| **Reminders** | Reminder queue | Multi-channel reminders, status tracking |
-| **Dashboard** | Coverage statistics | Aggregated data, filters, quick actions |
-| **Settings** | App preferences | Theme selection, user settings |
+| Screen | Description | Access |
+|--------|-------------|--------|
+| **Login** | User authentication with role selection | All users |
+| **Sign Up** | Create new account | New users |
+| **Forgot Password** | Reset password | All users |
+| **Home** | Priority child roster with banner | Admin, CHW |
+| **Parent Dashboard** | Personalized parent view with child info | Parents |
+| **Child Detail** | Individual child immunization status | All users |
+| **Schedule** | Upcoming appointments | Admin, CHW |
+| **Notifications** | Reminders from CHW/Admin | All users |
+| **Reminders** | Reminder queue management | Admin, CHW |
+| **Dashboard** | Coverage statistics | Admin, CHW |
+| **Register CHW** | Create CHW accounts | Admin only |
+| **Notify CHW** | Send messages to CHWs | Admin only |
+| **Settings** | Theme & language preferences | All users |
 
 UI mockups are available in `Docs/screens/`.
 
@@ -422,6 +515,11 @@ Work on branches named after your student ID:
 - Clear app data: Settings → Apps → Your App → Clear Data
 - Uninstall and reinstall the app
 
+**Invalid Credentials on Login**
+- Wait a moment after app launch for user seeding
+- Ensure username is lowercase
+- Check the Test Accounts section for valid credentials
+
 ### Getting Help
 
 1. Check [TROUBLESHOOTING.md](TROUBLESHOOTING.md) for detailed solutions
@@ -442,16 +540,18 @@ This project is developed for educational purposes as part of a group project.
 
 ## 👥 Team Members
 
-- Ruth Gwiza (26082)
-- Nziza Benjamin (26240)
-- Cyubahiro Eddy Prince (24881)
-- Baraka Johnson Bright (25583)
-- Tonkuba Decon (25713)
-- Manira Theoneste (26078)
-- Kidda Vinah (25231)
-- Munezero Eugene (26509)
-- Serge Dukuziyaremye (26084)
-- Ineza 74 (25948)
+| Name | Student ID | Branch |
+|------|------------|--------|
+| Ruth Gwiza | 26082 | 26082 |
+| Nziza Benjamin | 26240 | 26240 |
+| Cyubahiro Eddy Prince | 24881 | 24881 |
+| Baraka Johnson Bright | 25583 | 25583 |
+| Tonkuba Decon | 25713 | 25713 |
+| Manira Theoneste | 26078 | 26078 |
+| Kidda Vinah | 25231 | 25231 |
+| Munezero Eugene | 26509 | 26509 |
+| Serge Dukuziyaremye | 26084 | 26084 |
+| Ineza 74 | 25948 | 25948 |
 
 ## 🙏 Acknowledgments
 
@@ -462,8 +562,8 @@ This project is developed for educational purposes as part of a group project.
 
 ---
 
-**Last Updated**: 2024  
-**Version**: 1.0  
+**Last Updated**: December 2024  
+**Version**: 2.0  
 **Status**: Active Development
 
 For questions or issues, please refer to the documentation or contact the development team.
