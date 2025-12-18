@@ -384,6 +384,8 @@ project-of-mobile-prog/
 
 ## 🔌 FHIR Integration
 
+**FHIR is the key resource for all health information in this application.** The system follows HL7 FHIR R4 standards for interoperability with national health information systems.
+
 ### Supported FHIR Resources
 
 | FHIR Resource | Purpose | Implementation |
@@ -392,7 +394,28 @@ project-of-mobile-prog/
 | `Immunization` | Vaccine administration records | `FhirImmunization`, `ImmunizationEntity` |
 | `Appointment` | Scheduled visits and sessions | `FhirAppointment`, `AppointmentEntity` |
 | `Communication` | Reminders and notifications | `FhirCommunication`, `ReminderEntity` |
+| `CarePlan` | WHO Immunization schedules | `FhirCarePlan`, `CarePlanEntity` |
 | `Bundle` | Batch operations | `FhirBundle` |
+| `ImmunizationRecommendation` | Vaccine forecasting | Via API |
+
+### WHO Immunization Schedule
+
+Care plans are automatically generated based on **WHO International Immunization Guidelines**:
+
+| Age | Vaccines |
+|-----|----------|
+| **At Birth** | BCG, Hepatitis B (birth dose), OPV-0 |
+| **6 weeks** | Pentavalent-1 (DTP-HepB-Hib), OPV-1, PCV-1, Rotavirus-1 |
+| **10 weeks** | Pentavalent-2, OPV-2, PCV-2, Rotavirus-2 |
+| **14 weeks** | Pentavalent-3, OPV-3, PCV-3, Rotavirus-3, IPV-1 |
+| **9 months** | Measles-1, Yellow Fever, Vitamin A |
+| **15-18 months** | Measles-2, DTP Booster, Vitamin A-2 |
+
+The `ImmunizationScheduleManager` class automatically:
+- Calculates due dates based on child's birth date
+- Determines vaccine status (due, overdue, upcoming, completed)
+- Generates care plans with WHO-recommended vaccines
+- Syncs care plans to FHIR servers for national reporting
 
 ### API Configuration
 
