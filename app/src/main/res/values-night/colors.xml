@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark theme colors -->
+    <color name="md_theme_primary">#B0C6FF</color>
+    <color name="md_theme_onPrimary">#002867</color>
+    <color name="md_theme_primaryContainer">#06429A</color>
+    <color name="md_theme_onPrimaryContainer">#D9E2FF</color>
+    <color name="md_theme_secondary">#B8C6EF</color>
+    <color name="md_theme_onSecondary">#1D2B4C</color>
+    <color name="md_theme_secondaryContainer">#384668</color>
+    <color name="md_theme_onSecondaryContainer">#D9E2FF</color>
+    <color name="md_theme_tertiary">#A0C9FF</color>
+    <color name="md_theme_onTertiary">#002D52</color>
+    <color name="md_theme_tertiaryContainer">#00497F</color>
+    <color name="md_theme_onTertiaryContainer">#D2E4FF</color>
+    <color name="md_theme_error">#FFB4AB</color>
+    <color name="md_theme_onError">#690005</color>
+    <color name="md_theme_errorContainer">#93000A</color>
+    <color name="md_theme_onErrorContainer">#FFDAD6</color>
+    <color name="md_theme_background">#1A1B21</color>
+    <color name="md_theme_onBackground">#E2E2EA</color>
+    <color name="md_theme_surface">#1A1B21</color>
+    <color name="md_theme_onSurface">#E2E2EA</color>
+    <color name="md_theme_surfaceVariant">#434652</color>
+    <color name="md_theme_onSurfaceVariant">#C3C6D4</color>
+    <color name="md_theme_outline">#8D919F</color>
+    <color name="md_theme_outlineVariant">#434652</color>
+    <color name="md_theme_scrim">#000000</color>
+    <color name="md_theme_inverseSurface">#E2E2EA</color>
+    <color name="md_theme_inverseOnSurface">#2F3036</color>
+    <color name="md_theme_inversePrimary">#2453AC</color>
+    <color name="md_theme_primaryFixed">#D9E2FF</color>
+    <color name="md_theme_onPrimaryFixed">#001946</color>
+    <color name="md_theme_primaryFixedDim">#B0C6FF</color>
+    <color name="md_theme_onPrimaryFixedVariant">#06429A</color>
+    <color name="md_theme_secondaryFixed">#D9E2FF</color>
+    <color name="md_theme_onSecondaryFixed">#0A1A3B</color>
+    <color name="md_theme_secondaryFixedDim">#B8C6EF</color>
+    <color name="md_theme_onSecondaryFixedVariant">#384668</color>
+    <color name="md_theme_tertiaryFixed">#D2E4FF</color>
+    <color name="md_theme_onTertiaryFixed">#001C37</color>
+    <color name="md_theme_tertiaryFixedDim">#A0C9FF</color>
+    <color name="md_theme_onTertiaryFixedVariant">#00497F</color>
+    <color name="md_theme_surfaceDim">#1A1B21</color>
+    <color name="md_theme_surfaceBright">#383940</color>
+    <color name="md_theme_surfaceContainerLowest">#0F1117</color>
+    <color name="md_theme_surfaceContainerLow">#222329</color>
+    <color name="md_theme_surfaceContainer">#27282E</color>
+    <color name="md_theme_surfaceContainerHigh">#323339</color>
+    <color name="md_theme_surfaceContainerHighest">#3D3E44</color>
+
+    <!-- Legacy color mappings -->
+    <color name="colorPrimary">@color/md_theme_primary</color>
+    <color name="colorPrimaryVariant">@color/md_theme_primaryContainer</color>
+    <color name="colorOnPrimary">@color/md_theme_onPrimary</color>
+    <color name="colorSecondary">@color/md_theme_secondary</color>
+    <color name="colorSecondaryVariant">@color/md_theme_secondaryContainer</color>
+    <color name="colorOnSecondary">@color/md_theme_onSecondary</color>
+    <color name="colorBackground">@color/md_theme_background</color>
+    <color name="colorSurface">@color/md_theme_surface</color>
+    <color name="colorOnBackground">@color/md_theme_onBackground</color>
+    <color name="colorOnSurface">@color/md_theme_onSurface</color>
+    <color name="colorPrimaryContainer">@color/md_theme_primaryContainer</color>
+    <color name="colorSecondaryContainer">@color/md_theme_secondaryContainer</color>
+    <color name="colorOnSecondaryContainer">@color/md_theme_onSecondaryContainer</color>
+    <color name="colorTertiary">@color/md_theme_tertiary</color>
+    <color name="colorTertiaryContainer">@color/md_theme_tertiaryContainer</color>
+    <color name="colorOnTertiary">@color/md_theme_onTertiary</color>
+    <color name="colorOnTertiaryContainer">@color/md_theme_onTertiaryContainer</color>
+    <color name="colorSurfaceVariant">@color/md_theme_surfaceVariant</color>
+    <color name="colorOutline">@color/md_theme_outline</color>
+    <color name="colorAccent">@color/md_theme_tertiary</color>
+    <color name="colorWarning">@color/md_theme_secondary</color>
+    <color name="colorError">@color/md_theme_error</color>
+    <color name="colorSuccess">#4CAF50</color>
+</resources>
+
+
+
+
+
