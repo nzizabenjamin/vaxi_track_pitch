@@ -5,6 +5,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -24,6 +25,12 @@ import java.lang.String;
 public final class ActivityLoginBinding implements ViewBinding {
   @NonNull
   private final ConstraintLayout rootView;
+
+  @NonNull
+  public final MaterialButton btnBack;
+
+  @NonNull
+  public final MaterialButton btnChangeRole;
 
   @NonNull
   public final MaterialButton btnForgotPassword;
@@ -71,18 +78,24 @@ public final class ActivityLoginBinding implements ViewBinding {
   public final MaterialButtonToggleGroup roleToggle;
 
   @NonNull
+  public final LinearLayout topBar;
+
+  @NonNull
   public final TextInputLayout usernameLayout;
 
-  private ActivityLoginBinding(@NonNull ConstraintLayout rootView,
-      @NonNull MaterialButton btnForgotPassword, @NonNull MaterialButton btnLanguage,
-      @NonNull MaterialButton btnLogin, @NonNull TextInputEditText inputPassword,
-      @NonNull TextInputEditText inputUsername, @NonNull ImageView loginImage,
-      @NonNull NestedScrollView loginScroll, @NonNull TextView loginSubtitle,
-      @NonNull TextView loginTitle, @NonNull TextInputLayout passwordLayout,
-      @NonNull MaterialButton roleAdmin, @NonNull MaterialButton roleChw,
-      @NonNull TextView roleLabel, @NonNull MaterialButton roleParent,
-      @NonNull MaterialButtonToggleGroup roleToggle, @NonNull TextInputLayout usernameLayout) {
+  private ActivityLoginBinding(@NonNull ConstraintLayout rootView, @NonNull MaterialButton btnBack,
+      @NonNull MaterialButton btnChangeRole, @NonNull MaterialButton btnForgotPassword,
+      @NonNull MaterialButton btnLanguage, @NonNull MaterialButton btnLogin,
+      @NonNull TextInputEditText inputPassword, @NonNull TextInputEditText inputUsername,
+      @NonNull ImageView loginImage, @NonNull NestedScrollView loginScroll,
+      @NonNull TextView loginSubtitle, @NonNull TextView loginTitle,
+      @NonNull TextInputLayout passwordLayout, @NonNull MaterialButton roleAdmin,
+      @NonNull MaterialButton roleChw, @NonNull TextView roleLabel,
+      @NonNull MaterialButton roleParent, @NonNull MaterialButtonToggleGroup roleToggle,
+      @NonNull LinearLayout topBar, @NonNull TextInputLayout usernameLayout) {
     this.rootView = rootView;
+    this.btnBack = btnBack;
+    this.btnChangeRole = btnChangeRole;
     this.btnForgotPassword = btnForgotPassword;
     this.btnLanguage = btnLanguage;
     this.btnLogin = btnLogin;
@@ -98,6 +111,7 @@ public final class ActivityLoginBinding implements ViewBinding {
     this.roleLabel = roleLabel;
     this.roleParent = roleParent;
     this.roleToggle = roleToggle;
+    this.topBar = topBar;
     this.usernameLayout = usernameLayout;
   }
 
@@ -128,6 +142,18 @@ public final class ActivityLoginBinding implements ViewBinding {
     // This is done to optimize the compiled bytecode for size and performance.
     int id;
     missingId: {
+      id = R.id.btnBack;
+      MaterialButton btnBack = ViewBindings.findChildViewById(rootView, id);
+      if (btnBack == null) {
+        break missingId;
+      }
+
+      id = R.id.btnChangeRole;
+      MaterialButton btnChangeRole = ViewBindings.findChildViewById(rootView, id);
+      if (btnChangeRole == null) {
+        break missingId;
+      }
+
       id = R.id.btnForgotPassword;
       MaterialButton btnForgotPassword = ViewBindings.findChildViewById(rootView, id);
       if (btnForgotPassword == null) {
@@ -218,16 +244,22 @@ public final class ActivityLoginBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.topBar;
+      LinearLayout topBar = ViewBindings.findChildViewById(rootView, id);
+      if (topBar == null) {
+        break missingId;
+      }
+
       id = R.id.usernameLayout;
       TextInputLayout usernameLayout = ViewBindings.findChildViewById(rootView, id);
       if (usernameLayout == null) {
         break missingId;
       }
 
-      return new ActivityLoginBinding((ConstraintLayout) rootView, btnForgotPassword, btnLanguage,
-          btnLogin, inputPassword, inputUsername, loginImage, loginScroll, loginSubtitle,
-          loginTitle, passwordLayout, roleAdmin, roleChw, roleLabel, roleParent, roleToggle,
-          usernameLayout);
+      return new ActivityLoginBinding((ConstraintLayout) rootView, btnBack, btnChangeRole,
+          btnForgotPassword, btnLanguage, btnLogin, inputPassword, inputUsername, loginImage,
+          loginScroll, loginSubtitle, loginTitle, passwordLayout, roleAdmin, roleChw, roleLabel,
+          roleParent, roleToggle, topBar, usernameLayout);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

@@ -15,56 +15,91 @@
         android:layout_height="wrap_content"
         android:minHeight="match_parent">
 
-        <!-- Background Gradient -->
-        <View
-            android:id="@+id/gradientTop"
+        <!-- Welcome Banner Image -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/welcomeBannerCard"
             android:layout_width="0dp"
-            android:layout_height="300dp"
-            android:background="@drawable/bg_welcome_gradient"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="0dp"
+            app:cardElevation="0dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent">
 
-        <!-- App Logo/Icon -->
-        <ImageView
-            android:id="@+id/appIcon"
-            android:layout_width="120dp"
-            android:layout_height="120dp"
-            android:layout_marginTop="48dp"
-            android:src="@mipmap/ic_launcher_round"
-            android:contentDescription="App Logo"
-            android:elevation="8dp"
+            <ImageView
+                android:id="@+id/welcomeBannerImage"
+                android:layout_width="match_parent"
+                android:layout_height="280dp"
+                android:scaleType="centerCrop"
+                android:src="@drawable/welcome_banner"
+                android:contentDescription="Welcome Banner" />
+
+            <!-- Gradient Overlay for text readability -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="280dp"
+                android:background="@drawable/bg_image_overlay" />
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- App Logo/Icon overlaid on image -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/appIconCard"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:layout_marginTop="32dp"
+            app:cardCornerRadius="50dp"
+            app:cardElevation="8dp"
+            app:cardBackgroundColor="@android:color/white"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:id="@+id/appIcon"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="8dp"
+                android:src="@mipmap/ic_launcher_round"
+                android:contentDescription="App Logo" />
+
+        </com.google.android.material.card.MaterialCardView>
 
         <!-- Welcome Title -->
         <TextView
             android:id="@+id/welcomeTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="16dp"
             android:text="@string/app_name"
             android:textColor="@android:color/white"
-            android:textSize="30sp"
+            android:textSize="28sp"
             android:textStyle="bold"
             android:fontFamily="sans-serif-medium"
             android:letterSpacing="0.02"
+            android:shadowColor="#80000000"
+            android:shadowDx="1"
+            android:shadowDy="1"
+            android:shadowRadius="3"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/appIcon" />
+            app:layout_constraintTop_toBottomOf="@id/appIconCard" />
 
         <!-- Subtitle -->
         <TextView
             android:id="@+id/welcomeSubtitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="6dp"
             android:text="Child Immunization Tracker"
             android:textColor="@android:color/white"
-            android:textSize="16sp"
+            android:textSize="15sp"
             android:alpha="0.95"
             android:fontFamily="sans-serif"
+            android:shadowColor="#80000000"
+            android:shadowDx="1"
+            android:shadowDy="1"
+            android:shadowRadius="2"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/welcomeTitle" />
@@ -75,14 +110,14 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
-            android:layout_marginTop="-40dp"
+            android:layout_marginTop="-24dp"
             android:layout_marginEnd="16dp"
             app:cardCornerRadius="24dp"
             app:cardElevation="8dp"
             app:cardBackgroundColor="@color/colorSurface"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/gradientTop">
+            app:layout_constraintTop_toBottomOf="@id/welcomeBannerCard">
 
             <LinearLayout
                 android:layout_width="match_parent"
