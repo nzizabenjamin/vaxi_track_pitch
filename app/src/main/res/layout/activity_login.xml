@@ -169,6 +169,19 @@
                 android:textAllCaps="false" />
 
             <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnLanguage"
+                style="@style/Widget.App.Button.Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="4dp"
+                app:icon="@android:drawable/ic_menu_preferences"
+                app:iconGravity="start"
+                app:iconPadding="8dp"
+                android:text="@string/settings_language"
+                android:textAllCaps="false" />
+
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSignUp"
                 style="@style/Widget.App.Button.Text"
                 android:layout_width="wrap_content"

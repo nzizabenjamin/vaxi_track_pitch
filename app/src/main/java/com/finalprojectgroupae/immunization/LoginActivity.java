@@ -8,9 +8,11 @@ import android.view.View;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.finalprojectgroupae.immunization.data.AuthManager;
+import com.finalprojectgroupae.immunization.utils.LanguageManager;
 import com.finalprojectgroupae.immunization.databinding.ActivityLoginBinding;
 import com.google.android.material.button.MaterialButtonToggleGroup;
 
@@ -58,6 +60,10 @@ public class LoginActivity extends AppCompatActivity {
             Intent intent = new Intent(this, ForgotPasswordActivity.class);
             startActivity(intent);
         });
+        
+        // Language selection button
+        binding.btnLanguage.setOnClickListener(v -> showLanguageDialog());
+        updateLanguageButtonText();
         
         // Handle abort on back button or cancel
         binding.inputPassword.setOnEditorActionListener((v, actionId, event) -> {
@@ -183,6 +189,52 @@ public class LoginActivity extends AppCompatActivity {
                 }
             });
         }).start();
+    }
+    
+    /**
+     * Updates the language button text to show current language
+     */
+    private void updateLanguageButtonText() {
+        String currentLanguage = LanguageManager.getLanguage(this);
+        String displayName = LanguageManager.getLanguageDisplayName(currentLanguage);
+        binding.btnLanguage.setText(getString(R.string.settings_language) + ": " + displayName);
+    }
+    
+    /**
+     * Shows a dialog to select the app language
+     */
+    private void showLanguageDialog() {
+        String currentLanguage = LanguageManager.getLanguage(this);
+        String[] languages = {
+            LanguageManager.LANGUAGE_ENGLISH,
+            LanguageManager.LANGUAGE_KINYARWANDA,
+            LanguageManager.LANGUAGE_FRENCH
+        };
+        String[] languageNames = {
+            getString(R.string.language_english),
+            getString(R.string.language_kinyarwanda),
+            getString(R.string.language_french)
+        };
+        
+        int selectedIndex = 0;
+        for (int i = 0; i < languages.length; i++) {
+            if (languages[i].equals(currentLanguage)) {
+                selectedIndex = i;
+                break;
+            }
+        }
+        
+        new AlertDialog.Builder(this)
+            .setTitle(getString(R.string.settings_language))
+            .setSingleChoiceItems(languageNames, selectedIndex, (dialog, which) -> {
+                String selectedLanguage = languages[which];
+                LanguageManager.setLanguage(this, selectedLanguage);
+                dialog.dismiss();
+                // Recreate activity to apply language immediately
+                recreate();
+            })
+            .setNegativeButton(android.R.string.cancel, null)
+            .show();
     }
 }
 
