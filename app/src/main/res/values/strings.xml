@@ -114,6 +114,12 @@
     <string name="error_registering_child">Error registering child: %1$s</string>
     <string name="error_creating_guardian">Error creating guardian account: %1$s</string>
     <string name="child_photo">Child photo</string>
+    
+    <!-- Professional Messages -->
+    <string name="error_permission_denied">Permission denied. Only authorized users can access this feature.</string>
+    <string name="child_registered_success">Child and guardian account registered successfully!</string>
+    <string name="registering">Registering...</string>
+    <string name="register_child">Register Child</string>
 </resources>
 
 
