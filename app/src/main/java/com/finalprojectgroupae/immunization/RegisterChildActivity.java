@@ -15,6 +15,7 @@ import com.finalprojectgroupae.immunization.data.database.entity.UserEntity;
 import com.finalprojectgroupae.immunization.data.repository.ChildRepository;
 import com.finalprojectgroupae.immunization.data.repository.UserRepository;
 import com.finalprojectgroupae.immunization.databinding.ActivityRegisterChildBinding;
+import com.finalprojectgroupae.immunization.ui.components.PhoneInputHelper;
 import com.finalprojectgroupae.immunization.utils.ValidationUtils;
 
 import java.text.SimpleDateFormat;
@@ -43,6 +44,7 @@ public class RegisterChildActivity extends AppCompatActivity {
     private ChildRepository childRepository;
     private UserRepository userRepository;
     private AuthManager authManager;
+    private PhoneInputHelper phoneInputHelper;
     private Calendar selectedBirthDate;
     private SimpleDateFormat dateFormat;
     private SimpleDateFormat storageDateFormat;
@@ -69,6 +71,7 @@ public class RegisterChildActivity extends AppCompatActivity {
             }
 
             initializeDatePicker();
+            setupPhoneInput();
             setupListeners();
             
         } catch (Exception e) {
@@ -119,6 +122,16 @@ public class RegisterChildActivity extends AppCompatActivity {
         dateFormat = new SimpleDateFormat("MMM dd, yyyy", Locale.getDefault());
         storageDateFormat = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
         updateBirthDateDisplay();
+    }
+
+    private void setupPhoneInput() {
+        phoneInputHelper = new PhoneInputHelper(
+            this,
+            binding.countryCodeDropdown,
+            binding.countryCodeLayout,
+            binding.inputGuardianPhone,
+            binding.guardianPhoneLayout
+        );
     }
 
     private void setupListeners() {
@@ -180,7 +193,7 @@ public class RegisterChildActivity extends AppCompatActivity {
             String childName = getInputValue(binding.inputChildName);
             String village = getInputValue(binding.inputVillage);
             String guardianName = getInputValue(binding.inputGuardianName);
-            String guardianPhone = getInputValue(binding.inputGuardianPhone);
+            String guardianPhone = phoneInputHelper.getFullPhoneNumber(); // Full number with country code
             String guardianEmail = getInputValue(binding.inputGuardianEmail);
             String guardianAddress = getInputValue(binding.inputGuardianAddress);
             String guardianUsername = getInputValue(binding.inputGuardianUsername);
@@ -242,11 +255,10 @@ public class RegisterChildActivity extends AppCompatActivity {
             isValid = false;
         }
 
-        // Validate guardian phone
-        String guardianPhone = getInputValue(binding.inputGuardianPhone);
-        ValidationUtils.ValidationResult phoneResult = ValidationUtils.validatePhone(guardianPhone);
-        if (!phoneResult.isValid()) {
-            binding.guardianPhoneLayout.setError(phoneResult.getMessage());
+        // Validate guardian phone using PhoneInputHelper
+        String phoneValidationError = phoneInputHelper.getValidationError();
+        if (phoneValidationError != null) {
+            phoneInputHelper.setError(phoneValidationError);
             isValid = false;
         }
 
@@ -283,7 +295,9 @@ public class RegisterChildActivity extends AppCompatActivity {
         binding.childNameLayout.setError(null);
         binding.villageLayout.setError(null);
         binding.guardianNameLayout.setError(null);
-        binding.guardianPhoneLayout.setError(null);
+        if (phoneInputHelper != null) {
+            phoneInputHelper.setError(null);
+        }
         binding.guardianEmailLayout.setError(null);
         binding.guardianUsernameLayout.setError(null);
         binding.guardianPasswordLayout.setError(null);

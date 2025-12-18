@@ -4,6 +4,7 @@ package com.finalprojectgroupae.immunization.databinding;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AutoCompleteTextView;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -31,6 +32,12 @@ public final class ActivityRegisterChildBinding implements ViewBinding {
 
   @NonNull
   public final TextInputLayout childNameLayout;
+
+  @NonNull
+  public final AutoCompleteTextView countryCodeDropdown;
+
+  @NonNull
+  public final TextInputLayout countryCodeLayout;
 
   @NonNull
   public final TextInputLayout guardianAddressLayout;
@@ -85,7 +92,8 @@ public final class ActivityRegisterChildBinding implements ViewBinding {
 
   private ActivityRegisterChildBinding(@NonNull CoordinatorLayout rootView,
       @NonNull MaterialButton btnRegister, @NonNull MaterialButton btnSelectBirthDate,
-      @NonNull TextInputLayout childNameLayout, @NonNull TextInputLayout guardianAddressLayout,
+      @NonNull TextInputLayout childNameLayout, @NonNull AutoCompleteTextView countryCodeDropdown,
+      @NonNull TextInputLayout countryCodeLayout, @NonNull TextInputLayout guardianAddressLayout,
       @NonNull TextInputLayout guardianEmailLayout, @NonNull TextInputLayout guardianNameLayout,
       @NonNull TextInputLayout guardianPasswordLayout, @NonNull TextInputLayout guardianPhoneLayout,
       @NonNull TextInputLayout guardianUsernameLayout, @NonNull TextInputEditText inputChildName,
@@ -100,6 +108,8 @@ public final class ActivityRegisterChildBinding implements ViewBinding {
     this.btnRegister = btnRegister;
     this.btnSelectBirthDate = btnSelectBirthDate;
     this.childNameLayout = childNameLayout;
+    this.countryCodeDropdown = countryCodeDropdown;
+    this.countryCodeLayout = countryCodeLayout;
     this.guardianAddressLayout = guardianAddressLayout;
     this.guardianEmailLayout = guardianEmailLayout;
     this.guardianNameLayout = guardianNameLayout;
@@ -161,6 +171,18 @@ public final class ActivityRegisterChildBinding implements ViewBinding {
       id = R.id.childNameLayout;
       TextInputLayout childNameLayout = ViewBindings.findChildViewById(rootView, id);
       if (childNameLayout == null) {
+        break missingId;
+      }
+
+      id = R.id.countryCodeDropdown;
+      AutoCompleteTextView countryCodeDropdown = ViewBindings.findChildViewById(rootView, id);
+      if (countryCodeDropdown == null) {
+        break missingId;
+      }
+
+      id = R.id.countryCodeLayout;
+      TextInputLayout countryCodeLayout = ViewBindings.findChildViewById(rootView, id);
+      if (countryCodeLayout == null) {
         break missingId;
       }
 
@@ -267,11 +289,11 @@ public final class ActivityRegisterChildBinding implements ViewBinding {
       }
 
       return new ActivityRegisterChildBinding((CoordinatorLayout) rootView, btnRegister,
-          btnSelectBirthDate, childNameLayout, guardianAddressLayout, guardianEmailLayout,
-          guardianNameLayout, guardianPasswordLayout, guardianPhoneLayout, guardianUsernameLayout,
-          inputChildName, inputGuardianAddress, inputGuardianEmail, inputGuardianName,
-          inputGuardianPassword, inputGuardianPhone, inputGuardianUsername, inputVillage,
-          textSelectedBirthDate, toolbar, villageLayout);
+          btnSelectBirthDate, childNameLayout, countryCodeDropdown, countryCodeLayout,
+          guardianAddressLayout, guardianEmailLayout, guardianNameLayout, guardianPasswordLayout,
+          guardianPhoneLayout, guardianUsernameLayout, inputChildName, inputGuardianAddress,
+          inputGuardianEmail, inputGuardianName, inputGuardianPassword, inputGuardianPhone,
+          inputGuardianUsername, inputVillage, textSelectedBirthDate, toolbar, villageLayout);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

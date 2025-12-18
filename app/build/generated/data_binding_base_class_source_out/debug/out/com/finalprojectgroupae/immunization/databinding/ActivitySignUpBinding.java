@@ -4,6 +4,7 @@ package com.finalprojectgroupae.immunization.databinding;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AutoCompleteTextView;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -29,6 +30,12 @@ public final class ActivitySignUpBinding implements ViewBinding {
   public final MaterialButton btnCreateAccount;
 
   @NonNull
+  public final AutoCompleteTextView countryCodeDropdown;
+
+  @NonNull
+  public final TextInputLayout countryCodeLayout;
+
+  @NonNull
   public final TextInputEditText inputName;
 
   @NonNull
@@ -48,6 +55,15 @@ public final class ActivitySignUpBinding implements ViewBinding {
 
   @NonNull
   public final TextInputLayout passwordLayout;
+
+  @NonNull
+  public final TextView phoneLabel;
+
+  @NonNull
+  public final TextInputEditText phoneNumberInput;
+
+  @NonNull
+  public final TextInputLayout phoneNumberLayout;
 
   @NonNull
   public final MaterialButton roleChw;
@@ -74,16 +90,21 @@ public final class ActivitySignUpBinding implements ViewBinding {
   public final TextInputLayout usernameLayout;
 
   private ActivitySignUpBinding(@NonNull ConstraintLayout rootView,
-      @NonNull MaterialButton btnCreateAccount, @NonNull TextInputEditText inputName,
+      @NonNull MaterialButton btnCreateAccount, @NonNull AutoCompleteTextView countryCodeDropdown,
+      @NonNull TextInputLayout countryCodeLayout, @NonNull TextInputEditText inputName,
       @NonNull TextInputEditText inputPassword, @NonNull TextInputEditText inputPasswordConfirm,
       @NonNull TextInputEditText inputUsername, @NonNull TextInputLayout nameLayout,
       @NonNull TextInputLayout passwordConfirmLayout, @NonNull TextInputLayout passwordLayout,
-      @NonNull MaterialButton roleChw, @NonNull TextView roleLabel,
-      @NonNull MaterialButton roleParent, @NonNull MaterialButtonToggleGroup roleToggle,
-      @NonNull TextView signupIntro, @NonNull NestedScrollView signupScroll,
-      @NonNull MaterialToolbar toolbar, @NonNull TextInputLayout usernameLayout) {
+      @NonNull TextView phoneLabel, @NonNull TextInputEditText phoneNumberInput,
+      @NonNull TextInputLayout phoneNumberLayout, @NonNull MaterialButton roleChw,
+      @NonNull TextView roleLabel, @NonNull MaterialButton roleParent,
+      @NonNull MaterialButtonToggleGroup roleToggle, @NonNull TextView signupIntro,
+      @NonNull NestedScrollView signupScroll, @NonNull MaterialToolbar toolbar,
+      @NonNull TextInputLayout usernameLayout) {
     this.rootView = rootView;
     this.btnCreateAccount = btnCreateAccount;
+    this.countryCodeDropdown = countryCodeDropdown;
+    this.countryCodeLayout = countryCodeLayout;
     this.inputName = inputName;
     this.inputPassword = inputPassword;
     this.inputPasswordConfirm = inputPasswordConfirm;
@@ -91,6 +112,9 @@ public final class ActivitySignUpBinding implements ViewBinding {
     this.nameLayout = nameLayout;
     this.passwordConfirmLayout = passwordConfirmLayout;
     this.passwordLayout = passwordLayout;
+    this.phoneLabel = phoneLabel;
+    this.phoneNumberInput = phoneNumberInput;
+    this.phoneNumberLayout = phoneNumberLayout;
     this.roleChw = roleChw;
     this.roleLabel = roleLabel;
     this.roleParent = roleParent;
@@ -134,6 +158,18 @@ public final class ActivitySignUpBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.countryCodeDropdown;
+      AutoCompleteTextView countryCodeDropdown = ViewBindings.findChildViewById(rootView, id);
+      if (countryCodeDropdown == null) {
+        break missingId;
+      }
+
+      id = R.id.countryCodeLayout;
+      TextInputLayout countryCodeLayout = ViewBindings.findChildViewById(rootView, id);
+      if (countryCodeLayout == null) {
+        break missingId;
+      }
+
       id = R.id.inputName;
       TextInputEditText inputName = ViewBindings.findChildViewById(rootView, id);
       if (inputName == null) {
@@ -173,6 +209,24 @@ public final class ActivitySignUpBinding implements ViewBinding {
       id = R.id.passwordLayout;
       TextInputLayout passwordLayout = ViewBindings.findChildViewById(rootView, id);
       if (passwordLayout == null) {
+        break missingId;
+      }
+
+      id = R.id.phone_label;
+      TextView phoneLabel = ViewBindings.findChildViewById(rootView, id);
+      if (phoneLabel == null) {
+        break missingId;
+      }
+
+      id = R.id.phoneNumberInput;
+      TextInputEditText phoneNumberInput = ViewBindings.findChildViewById(rootView, id);
+      if (phoneNumberInput == null) {
+        break missingId;
+      }
+
+      id = R.id.phoneNumberLayout;
+      TextInputLayout phoneNumberLayout = ViewBindings.findChildViewById(rootView, id);
+      if (phoneNumberLayout == null) {
         break missingId;
       }
 
@@ -224,10 +278,11 @@ public final class ActivitySignUpBinding implements ViewBinding {
         break missingId;
       }
 
-      return new ActivitySignUpBinding((ConstraintLayout) rootView, btnCreateAccount, inputName,
-          inputPassword, inputPasswordConfirm, inputUsername, nameLayout, passwordConfirmLayout,
-          passwordLayout, roleChw, roleLabel, roleParent, roleToggle, signupIntro, signupScroll,
-          toolbar, usernameLayout);
+      return new ActivitySignUpBinding((ConstraintLayout) rootView, btnCreateAccount,
+          countryCodeDropdown, countryCodeLayout, inputName, inputPassword, inputPasswordConfirm,
+          inputUsername, nameLayout, passwordConfirmLayout, passwordLayout, phoneLabel,
+          phoneNumberInput, phoneNumberLayout, roleChw, roleLabel, roleParent, roleToggle,
+          signupIntro, signupScroll, toolbar, usernameLayout);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

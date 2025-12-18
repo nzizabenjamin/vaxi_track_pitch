@@ -2,6 +2,7 @@ package com.finalprojectgroupae.immunization;
 
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.widget.AutoCompleteTextView;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
@@ -9,6 +10,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.finalprojectgroupae.immunization.data.AuthManager;
 import com.finalprojectgroupae.immunization.databinding.ActivitySignUpBinding;
+import com.finalprojectgroupae.immunization.ui.components.PhoneInputHelper;
 import com.google.android.material.button.MaterialButtonToggleGroup;
 import com.google.android.material.textfield.TextInputEditText;
 
@@ -16,6 +18,7 @@ public class SignUpActivity extends AppCompatActivity {
 
     private ActivitySignUpBinding binding;
     private AuthManager authManager;
+    private PhoneInputHelper phoneInputHelper;
 
     @Override
     protected void attachBaseContext(android.content.Context newBase) {
@@ -34,6 +37,9 @@ public class SignUpActivity extends AppCompatActivity {
 
         authManager = new AuthManager(this);
 
+        // Setup phone input with country code
+        setupPhoneInput();
+
         binding.roleToggle.addOnButtonCheckedListener((group, checkedId, isChecked) -> {
             ensureRoleSelected(group, checkedId, isChecked);
             updateUsernameFieldForRole();
@@ -42,6 +48,16 @@ public class SignUpActivity extends AppCompatActivity {
         updateUsernameFieldForRole();
 
         binding.btnCreateAccount.setOnClickListener(v -> attemptSignUp());
+    }
+
+    private void setupPhoneInput() {
+        phoneInputHelper = new PhoneInputHelper(
+            this,
+            binding.countryCodeDropdown,
+            binding.countryCodeLayout,
+            binding.phoneNumberInput,
+            binding.phoneNumberLayout
+        );
     }
 
     @Override
@@ -99,8 +115,18 @@ public class SignUpActivity extends AppCompatActivity {
             return;
         }
 
+        // Validate phone number
+        String phoneValidationError = phoneInputHelper.getValidationError();
+        if (phoneValidationError != null) {
+            phoneInputHelper.setError(phoneValidationError);
+            return;
+        }
+
+        String fullPhoneNumber = phoneInputHelper.getFullPhoneNumber();
+
         boolean created = authManager.signUp(name, username, password, role);
         if (created) {
+            // TODO: Save phone number to user profile
             Toast.makeText(this, R.string.msg_signup_success, Toast.LENGTH_SHORT).show();
             finish();
         } else {
@@ -125,6 +151,9 @@ public class SignUpActivity extends AppCompatActivity {
         binding.usernameLayout.setError(null);
         binding.passwordLayout.setError(null);
         binding.passwordConfirmLayout.setError(null);
+        if (phoneInputHelper != null) {
+            phoneInputHelper.setError(null);
+        }
     }
 }
 
