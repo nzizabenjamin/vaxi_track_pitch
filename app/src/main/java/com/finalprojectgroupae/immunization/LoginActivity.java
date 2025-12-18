@@ -75,6 +75,12 @@ public class LoginActivity extends AppCompatActivity {
         binding.btnLanguage.setOnClickListener(v -> showLanguageDialog());
         updateLanguageButtonText();
         
+        // Back button to return to Welcome page
+        binding.btnBack.setOnClickListener(v -> navigateToWelcome());
+        
+        // Change Role button to return to Welcome page
+        binding.btnChangeRole.setOnClickListener(v -> navigateToWelcome());
+        
         // Handle abort on back button or cancel
         binding.inputPassword.setOnEditorActionListener((v, actionId, event) -> {
             if (actionId == android.view.inputmethod.EditorInfo.IME_ACTION_DONE) {
@@ -274,6 +280,22 @@ public class LoginActivity extends AppCompatActivity {
             })
             .setNegativeButton(android.R.string.cancel, null)
             .show();
+    }
+    
+    /**
+     * Navigate back to WelcomeActivity for role selection
+     */
+    private void navigateToWelcome() {
+        Intent intent = new Intent(this, WelcomeActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+        startActivity(intent);
+        finish();
+    }
+    
+    @Override
+    public void onBackPressed() {
+        // Navigate to Welcome page instead of exiting
+        navigateToWelcome();
     }
 }
 
