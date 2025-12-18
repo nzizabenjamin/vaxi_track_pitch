@@ -58,6 +58,42 @@ public class ChildRepository {
             }
         });
     }
+    
+    /**
+     * Gets children by guardian/parent ID (username)
+     */
+    public void getChildrenByGuardianId(String guardianId, RepositoryCallback<List<ChildEntity>> callback) {
+        executor.execute(() -> {
+            try {
+                List<ChildEntity> children = childDao.getChildrenByGuardianId(guardianId);
+                if (callback != null) {
+                    callback.onSuccess(children);
+                }
+            } catch (Exception e) {
+                if (callback != null) {
+                    callback.onError(e);
+                }
+            }
+        });
+    }
+    
+    /**
+     * Gets a single child by guardian/parent ID (username)
+     */
+    public void getChildByGuardianId(String guardianId, RepositoryCallback<ChildEntity> callback) {
+        executor.execute(() -> {
+            try {
+                ChildEntity child = childDao.getChildByGuardianId(guardianId);
+                if (callback != null) {
+                    callback.onSuccess(child);
+                }
+            } catch (Exception e) {
+                if (callback != null) {
+                    callback.onError(e);
+                }
+            }
+        });
+    }
 
     public void insertChild(ChildEntity child, RepositoryCallback<Void> callback) {
         executor.execute(() -> {

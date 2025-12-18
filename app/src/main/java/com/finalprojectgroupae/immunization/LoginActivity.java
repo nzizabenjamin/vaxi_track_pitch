@@ -12,6 +12,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.finalprojectgroupae.immunization.data.AuthManager;
+import com.finalprojectgroupae.immunization.data.ChildDataSeeder;
 import com.finalprojectgroupae.immunization.utils.LanguageManager;
 import com.finalprojectgroupae.immunization.databinding.ActivityLoginBinding;
 import com.google.android.material.button.MaterialButtonToggleGroup;
@@ -165,7 +166,7 @@ public class LoginActivity extends AppCompatActivity {
     }
     
     /**
-     * Seeds users in background and shows a brief loading state
+     * Seeds users and children in background and shows a brief loading state
      */
     private void seedUsersAndPrepare() {
         binding.btnLogin.setEnabled(false);
@@ -175,9 +176,14 @@ public class LoginActivity extends AppCompatActivity {
             try {
                 // Give database time to initialize
                 Thread.sleep(300);
+                // Seed users first
                 authManager.ensureSeedUsers();
+                // Wait for users to be seeded
+                Thread.sleep(500);
+                // Then seed children for each parent
+                ChildDataSeeder.seedChildren(LoginActivity.this);
                 // Wait for seeding to complete
-                Thread.sleep(800);
+                Thread.sleep(500);
             } catch (InterruptedException e) {
                 android.util.Log.e("LoginActivity", "Seed interrupted", e);
             }

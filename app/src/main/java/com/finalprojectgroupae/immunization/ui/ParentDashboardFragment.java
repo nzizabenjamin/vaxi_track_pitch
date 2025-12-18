@@ -110,61 +110,68 @@ public class ParentDashboardFragment extends Fragment {
     }
 
     /**
-     * Loads children from database
+     * Loads only the parent's own child from database
      */
     private void loadChildren() {
-        childRepository.getAllChildren(new ChildRepository.RepositoryCallback<List<ChildEntity>>() {
+        String guardianId = authManager.getActiveUsername();
+        if (guardianId == null) {
+            showEmptyChildState();
+            return;
+        }
+        
+        // Get only this parent's child
+        childRepository.getChildByGuardianId(guardianId, new ChildRepository.RepositoryCallback<ChildEntity>() {
             @Override
-            public void onSuccess(List<ChildEntity> result) {
+            public void onSuccess(ChildEntity result) {
                 if (getActivity() == null || binding == null) return;
                 
                 getActivity().runOnUiThread(() -> {
-                    if (result != null && !result.isEmpty()) {
-                        List<Child> children = convertToChildModels(result);
+                    if (result != null) {
+                        // Convert to model and display
+                        List<Child> children = new java.util.ArrayList<>();
+                        int colorRes = result.statusColorRes != 0 ? result.statusColorRes : R.color.colorPrimary;
+                        Child child = new Child(
+                            result.id,
+                            result.name != null ? result.name : "Unknown",
+                            result.caregiver != null ? result.caregiver : "Unknown",
+                            result.village != null ? result.village : "Unknown",
+                            result.dueVaccine != null ? result.dueVaccine : "None scheduled",
+                            result.dueDate != null ? result.dueDate : "",
+                            result.status != null ? result.status : "Pending",
+                            result.months,
+                            colorRes,
+                            result.photoPath
+                        );
+                        children.add(child);
                         childAdapter.submitList(children);
                         binding.emptyChildren.setVisibility(View.GONE);
                         binding.recyclerChildren.setVisibility(View.VISIBLE);
                         
-                        // Update counts
-                        binding.childrenCount.setText(String.valueOf(children.size()));
+                        // Update counts - parent has 1 child
+                        binding.childrenCount.setText("1");
                         
-                        // Update upcoming immunizations count
-                        int upcomingCount = 0;
-                        String nextImmunization = null;
-                        String nextDate = null;
-                        for (Child child : children) {
-                            if (child.getDueVaccine() != null && !child.getDueVaccine().isEmpty() 
-                                && !child.getDueVaccine().equals("None scheduled")) {
-                                upcomingCount++;
-                                if (nextImmunization == null) {
-                                    nextImmunization = child.getName() + " - " + child.getDueVaccine();
-                                    nextDate = child.getDueDate();
-                                }
+                        // Update upcoming immunizations
+                        if (result.isImmunized) {
+                            binding.upcomingCount.setText("0");
+                            binding.nextImmunizationInfo.setText(result.name + " - All immunizations complete ✓");
+                            binding.nextImmunizationDate.setText("Child is fully immunized");
+                            binding.nextImmunizationDate.setVisibility(View.VISIBLE);
+                        } else if (result.dueVaccine != null && !result.dueVaccine.isEmpty()) {
+                            binding.upcomingCount.setText("1");
+                            binding.nextImmunizationInfo.setText(result.name + " - " + result.dueVaccine);
+                            if (result.nextImmunizationDate != null && !result.nextImmunizationDate.isEmpty()) {
+                                binding.nextImmunizationDate.setText("Due: " + result.nextImmunizationDate);
+                            } else if (result.dueDate != null && !result.dueDate.isEmpty()) {
+                                binding.nextImmunizationDate.setText("Due: " + result.dueDate);
                             }
-                        }
-                        binding.upcomingCount.setText(String.valueOf(upcomingCount));
-                        
-                        // Update next immunization card
-                        if (nextImmunization != null) {
-                            binding.nextImmunizationInfo.setText(nextImmunization);
-                            if (nextDate != null && !nextDate.isEmpty()) {
-                                binding.nextImmunizationDate.setText("Due: " + nextDate);
-                                binding.nextImmunizationDate.setVisibility(View.VISIBLE);
-                            }
+                            binding.nextImmunizationDate.setVisibility(View.VISIBLE);
+                        } else {
+                            binding.upcomingCount.setText("0");
+                            binding.nextImmunizationInfo.setText("No upcoming immunizations scheduled");
+                            binding.nextImmunizationDate.setVisibility(View.GONE);
                         }
                     } else {
-                        // Show demo data or empty state
-                        List<Child> demoChildren = DemoDataProvider.getPriorityChildren();
-                        if (demoChildren != null && !demoChildren.isEmpty()) {
-                            childAdapter.submitList(demoChildren);
-                            binding.childrenCount.setText(String.valueOf(demoChildren.size()));
-                            binding.emptyChildren.setVisibility(View.GONE);
-                            binding.recyclerChildren.setVisibility(View.VISIBLE);
-                        } else {
-                            binding.emptyChildren.setVisibility(View.VISIBLE);
-                            binding.recyclerChildren.setVisibility(View.GONE);
-                            binding.childrenCount.setText("0");
-                        }
+                        showEmptyChildState();
                     }
                 });
             }
@@ -173,17 +180,21 @@ public class ParentDashboardFragment extends Fragment {
             public void onError(Exception error) {
                 if (getActivity() == null || binding == null) return;
                 
-                android.util.Log.e(TAG, "Error loading children", error);
-                getActivity().runOnUiThread(() -> {
-                    // Show demo data as fallback
-                    List<Child> demoChildren = DemoDataProvider.getPriorityChildren();
-                    if (demoChildren != null && !demoChildren.isEmpty()) {
-                        childAdapter.submitList(demoChildren);
-                        binding.childrenCount.setText(String.valueOf(demoChildren.size()));
-                    }
-                });
+                android.util.Log.e(TAG, "Error loading child", error);
+                getActivity().runOnUiThread(() -> showEmptyChildState());
             }
         });
+    }
+    
+    private void showEmptyChildState() {
+        if (binding == null) return;
+        binding.emptyChildren.setVisibility(View.VISIBLE);
+        binding.recyclerChildren.setVisibility(View.GONE);
+        binding.childrenCount.setText("0");
+        binding.upcomingCount.setText("0");
+        binding.nextImmunizationInfo.setText("No child registered yet");
+        binding.nextImmunizationDate.setText("Contact your CHW to register your child");
+        binding.nextImmunizationDate.setVisibility(View.VISIBLE);
     }
 
     /**

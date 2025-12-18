@@ -45,6 +45,12 @@ public interface ChildDao {
 
     @Query("DELETE FROM children WHERE id = :id")
     void deleteChildById(String id);
+    
+    @Query("SELECT * FROM children WHERE guardianId = :guardianId ORDER BY name ASC")
+    List<ChildEntity> getChildrenByGuardianId(String guardianId);
+    
+    @Query("SELECT * FROM children WHERE guardianId = :guardianId LIMIT 1")
+    ChildEntity getChildByGuardianId(String guardianId);
 }
 
 

@@ -86,6 +86,12 @@
             android:label="Reset Password"
             android:theme="@style/Theme.FinalProjectGroupAe"
             android:parentActivityName=".LoginActivity" />
+        <activity
+            android:name=".ChildDetailActivity"
+            android:exported="false"
+            android:label="Child Information"
+            android:theme="@style/Theme.FinalProjectGroupAe"
+            android:parentActivityName=".MainActivity" />
     </application>
 
 </manifest>
