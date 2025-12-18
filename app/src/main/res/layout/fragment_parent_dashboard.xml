@@ -233,44 +233,6 @@
             android:textSize="14sp"
             android:visibility="gone" />
 
-        <!-- My Children Section -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="My Children"
-            android:textColor="@color/colorOnBackground"
-            android:textSize="16sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="Immunization status and schedule"
-            android:textColor="@color/text_secondary"
-            android:textSize="12sp" />
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/recyclerChildren"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:nestedScrollingEnabled="false"
-            android:overScrollMode="never" />
-
-        <TextView
-            android:id="@+id/emptyChildren"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:padding="24dp"
-            android:gravity="center"
-            android:text="No children registered yet.\nContact your CHW to register your child."
-            android:textColor="@color/text_hint"
-            android:textSize="14sp"
-            android:visibility="gone" />
-
         <!-- Upcoming Immunizations Section -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
@@ -334,16 +296,136 @@
 
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Contact CHW Card -->
+        <!-- Contact CHW Card - Direct Contact -->
         <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardContactChw"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:clickable="true"
+            android:focusable="true"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp"
+            app:strokeWidth="0dp"
+            app:cardBackgroundColor="@color/colorPrimaryContainer"
+            app:rippleColor="@color/colorPrimary">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        app:cardCornerRadius="24dp"
+                        app:cardBackgroundColor="@color/colorPrimary"
+                        app:strokeWidth="0dp">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:padding="10dp"
+                            android:src="@drawable/ic_nav_reminder"
+                            app:tint="@color/colorOnPrimary"
+                            android:contentDescription="Contact CHW" />
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:layout_marginStart="12dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Need Help? Contact CHW"
+                            android:textColor="@color/colorOnPrimaryContainer"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Tap to call or message your health worker"
+                            android:textColor="@color/colorOnPrimaryContainer"
+                            android:textSize="12sp"
+                            android:alpha="0.8" />
+
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/ic_arrow_forward"
+                        app:tint="@color/colorOnPrimaryContainer"
+                        android:contentDescription="Open" />
+
+                </LinearLayout>
+
+                <!-- CHW Info -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center_vertical">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnCallChw"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="8dp"
+                        android:text="📞 Call"
+                        app:cornerRadius="8dp"
+                        app:backgroundTint="@color/colorPrimary"
+                        android:textColor="@color/colorOnPrimary"
+                        style="@style/Widget.Material3.Button" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnMessageChw"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="8dp"
+                        android:text="💬 WhatsApp"
+                        app:cornerRadius="8dp"
+                        app:backgroundTint="@color/colorWhatsApp"
+                        android:textColor="@color/colorOnPrimary"
+                        style="@style/Widget.Material3.Button" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Child Info Card (Summary only) -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardChildInfo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:layout_marginBottom="16dp"
+            android:clickable="true"
+            android:focusable="true"
             app:cardCornerRadius="12dp"
             app:cardElevation="2dp"
             app:strokeWidth="1dp"
-            app:strokeColor="@color/colorOutline">
+            app:strokeColor="@color/colorOutline"
+            app:rippleColor="@color/colorPrimary">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -352,12 +434,22 @@
                 android:padding="16dp"
                 android:gravity="center_vertical">
 
-                <ImageView
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:src="@drawable/ic_nav_reminder"
-                    app:tint="@color/colorPrimary"
-                    android:contentDescription="Contact" />
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    app:cardCornerRadius="24dp"
+                    app:cardBackgroundColor="@color/colorSecondaryContainer"
+                    app:strokeWidth="0dp">
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:padding="10dp"
+                        android:src="@drawable/ic_nav_child"
+                        app:tint="@color/colorOnSecondaryContainer"
+                        android:contentDescription="Child" />
+
+                </com.google.android.material.card.MaterialCardView>
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -367,21 +459,31 @@
                     android:layout_marginStart="12dp">
 
                     <TextView
+                        android:id="@+id/childNameText"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Need Help?"
+                        android:text="My Child"
                         android:textColor="@color/colorOnSurface"
-                        android:textSize="14sp"
+                        android:textSize="16sp"
                         android:textStyle="bold" />
 
                     <TextView
+                        android:id="@+id/childStatusText"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Contact your Community Health Worker"
+                        android:layout_marginTop="2dp"
+                        android:text="Tap to view immunization details"
                         android:textColor="@color/text_secondary"
                         android:textSize="12sp" />
 
                 </LinearLayout>
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_arrow_forward"
+                    app:tint="@color/colorOnSurfaceVariant"
+                    android:contentDescription="View" />
 
             </LinearLayout>
 

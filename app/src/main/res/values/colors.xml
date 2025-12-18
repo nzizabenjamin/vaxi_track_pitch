@@ -153,8 +153,10 @@
     <color name="colorOnBackground">#212121</color>
     <color name="colorOnSurface">#212121</color>
     <color name="colorPrimaryContainer">#E3F2FD</color>
+    <color name="colorOnPrimaryContainer">#0D47A1</color>
     <color name="colorSecondaryContainer">#E1F5FE</color>
     <color name="colorOnSecondaryContainer">#01579B</color>
+    <color name="colorOnSurfaceVariant">#5D5E67</color>
     <color name="colorTertiary">#00BCD4</color>
     <color name="colorTertiaryContainer">#E0F7FA</color>
     <color name="colorOnTertiary">#FFFFFF</color>
