@@ -118,15 +118,35 @@
 
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Auto-Generate Button -->
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnAutoGenerate"
+            <!-- Quick Actions -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="🔄 Auto-Generate from WHO Schedule"
-                app:cornerRadius="8dp"
-                style="@style/Widget.Material3.Button.TonalButton"
-                android:layout_marginBottom="16dp" />
+                android:orientation="horizontal"
+                android:layout_marginBottom="16dp">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnAutoGenerate"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="Auto-Generate"
+                    app:icon="@android:drawable/ic_menu_rotate"
+                    app:cornerRadius="8dp"
+                    android:layout_marginEnd="8dp"
+                    style="@style/Widget.Material3.Button.TonalButton" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnTrackDoses"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="Track Doses"
+                    app:icon="@android:drawable/ic_menu_my_calendar"
+                    app:cornerRadius="8dp"
+                    style="@style/Widget.Material3.Button.TonalButton" />
+
+            </LinearLayout>
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/statusLayout"

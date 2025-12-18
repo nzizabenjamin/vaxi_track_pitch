@@ -29,7 +29,7 @@ import com.finalprojectgroupae.immunization.data.database.entity.UserEntity;
         ImmunizationEntity.class,
         CarePlanEntity.class
     },
-    version = 4,
+    version = 5,
     exportSchema = false
 )
 @TypeConverters({Converters.class})

@@ -54,11 +54,23 @@ public class ChildDetailActivity extends AppCompatActivity {
         String childId = getIntent().getStringExtra(EXTRA_CHILD_ID);
         if (childId != null) {
             loadChildDetails(childId);
+            setupTrackingButton(childId);
         } else {
             finish();
         }
         
         setupImmunizationSchedule();
+    }
+
+    /**
+     * Sets up the button to open immunization tracking with checkboxes
+     */
+    private void setupTrackingButton(String childId) {
+        binding.btnTrackImmunization.setOnClickListener(v -> {
+            Intent intent = new Intent(this, ImmunizationTrackingActivity.class);
+            intent.putExtra(ImmunizationTrackingActivity.EXTRA_CHILD_ID, childId);
+            startActivity(intent);
+        });
     }
 
     private void loadChildDetails(String childId) {

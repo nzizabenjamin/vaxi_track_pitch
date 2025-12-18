@@ -32,6 +32,9 @@ public final class ActivityCarePlanBinding implements ViewBinding {
   public final MaterialButton btnCreate;
 
   @NonNull
+  public final MaterialButton btnTrackDoses;
+
+  @NonNull
   public final MaterialButton btnViewSchedule;
 
   @NonNull
@@ -69,15 +72,17 @@ public final class ActivityCarePlanBinding implements ViewBinding {
 
   private ActivityCarePlanBinding(@NonNull CoordinatorLayout rootView,
       @NonNull MaterialButton btnAutoGenerate, @NonNull MaterialButton btnCreate,
-      @NonNull MaterialButton btnViewSchedule, @NonNull TextInputLayout childLayout,
-      @NonNull TextView emptyState, @NonNull TextInputEditText inputNextDueVaccine,
-      @NonNull TextInputEditText inputNotes, @NonNull TextInputLayout nextDueVaccineLayout,
-      @NonNull TextInputLayout notesLayout, @NonNull RecyclerView recyclerView,
-      @NonNull Spinner spinnerChild, @NonNull Spinner spinnerStatus,
-      @NonNull TextInputLayout statusLayout, @NonNull Toolbar toolbar) {
+      @NonNull MaterialButton btnTrackDoses, @NonNull MaterialButton btnViewSchedule,
+      @NonNull TextInputLayout childLayout, @NonNull TextView emptyState,
+      @NonNull TextInputEditText inputNextDueVaccine, @NonNull TextInputEditText inputNotes,
+      @NonNull TextInputLayout nextDueVaccineLayout, @NonNull TextInputLayout notesLayout,
+      @NonNull RecyclerView recyclerView, @NonNull Spinner spinnerChild,
+      @NonNull Spinner spinnerStatus, @NonNull TextInputLayout statusLayout,
+      @NonNull Toolbar toolbar) {
     this.rootView = rootView;
     this.btnAutoGenerate = btnAutoGenerate;
     this.btnCreate = btnCreate;
+    this.btnTrackDoses = btnTrackDoses;
     this.btnViewSchedule = btnViewSchedule;
     this.childLayout = childLayout;
     this.emptyState = emptyState;
@@ -128,6 +133,12 @@ public final class ActivityCarePlanBinding implements ViewBinding {
       id = R.id.btnCreate;
       MaterialButton btnCreate = ViewBindings.findChildViewById(rootView, id);
       if (btnCreate == null) {
+        break missingId;
+      }
+
+      id = R.id.btnTrackDoses;
+      MaterialButton btnTrackDoses = ViewBindings.findChildViewById(rootView, id);
+      if (btnTrackDoses == null) {
         break missingId;
       }
 
@@ -204,7 +215,7 @@ public final class ActivityCarePlanBinding implements ViewBinding {
       }
 
       return new ActivityCarePlanBinding((CoordinatorLayout) rootView, btnAutoGenerate, btnCreate,
-          btnViewSchedule, childLayout, emptyState, inputNextDueVaccine, inputNotes,
+          btnTrackDoses, btnViewSchedule, childLayout, emptyState, inputNextDueVaccine, inputNotes,
           nextDueVaccineLayout, notesLayout, recyclerView, spinnerChild, spinnerStatus,
           statusLayout, toolbar);
     }

@@ -54,7 +54,7 @@ public final class AppDatabase_Impl extends AppDatabase {
   @Override
   @NonNull
   protected SupportSQLiteOpenHelper createOpenHelper(@NonNull final DatabaseConfiguration config) {
-    final SupportSQLiteOpenHelper.Callback _openCallback = new RoomOpenHelper(config, new RoomOpenHelper.Delegate(4) {
+    final SupportSQLiteOpenHelper.Callback _openCallback = new RoomOpenHelper(config, new RoomOpenHelper.Delegate(5) {
       @Override
       public void createAllTables(@NonNull final SupportSQLiteDatabase db) {
         db.execSQL("CREATE TABLE IF NOT EXISTS `users` (`username` TEXT NOT NULL, `name` TEXT, `password` TEXT, `role` TEXT, `createdAt` INTEGER NOT NULL, `lastLoginAt` INTEGER NOT NULL, PRIMARY KEY(`username`))");
@@ -63,12 +63,12 @@ public final class AppDatabase_Impl extends AppDatabase {
         db.execSQL("CREATE INDEX IF NOT EXISTS `index_appointments_childId` ON `appointments` (`childId`)");
         db.execSQL("CREATE TABLE IF NOT EXISTS `reminders` (`id` TEXT NOT NULL, `childId` TEXT, `channel` TEXT, `recipient` TEXT, `recipientId` TEXT, `message` TEXT, `status` TEXT, `channelColorRes` INTEGER NOT NULL, `scheduledAt` INTEGER NOT NULL, `sentAt` INTEGER NOT NULL, `fhirCommunicationId` TEXT, `createdAt` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL, `synced` INTEGER NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`childId`) REFERENCES `children`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )");
         db.execSQL("CREATE INDEX IF NOT EXISTS `index_reminders_childId` ON `reminders` (`childId`)");
-        db.execSQL("CREATE TABLE IF NOT EXISTS `immunizations` (`id` TEXT NOT NULL, `childId` TEXT, `vaccineCode` TEXT, `vaccineName` TEXT, `administeredOn` INTEGER NOT NULL, `lotNumber` TEXT, `adverseEvent` INTEGER NOT NULL, `adverseEventDescription` TEXT, `fhirImmunizationId` TEXT, `createdAt` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL, `synced` INTEGER NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`childId`) REFERENCES `children`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )");
+        db.execSQL("CREATE TABLE IF NOT EXISTS `immunizations` (`id` TEXT NOT NULL, `childId` TEXT, `vaccineCode` TEXT, `vaccineName` TEXT, `doseNumber` INTEGER NOT NULL, `administeredOn` INTEGER NOT NULL, `dateAdministered` TEXT, `status` TEXT, `lotNumber` TEXT, `adverseEvent` INTEGER NOT NULL, `adverseEventDescription` TEXT, `fhirImmunizationId` TEXT, `fhirImmunizationCode` TEXT, `createdAt` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL, `synced` INTEGER NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`childId`) REFERENCES `children`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )");
         db.execSQL("CREATE INDEX IF NOT EXISTS `index_immunizations_childId` ON `immunizations` (`childId`)");
         db.execSQL("CREATE TABLE IF NOT EXISTS `care_plans` (`carePlanId` TEXT NOT NULL, `patientId` TEXT, `status` TEXT, `planDefinitionId` TEXT, `nextDueVaccine` TEXT, `nextDueDate` INTEGER NOT NULL, `notes` TEXT, `fhirCarePlanId` TEXT, `createdAt` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL, `synced` INTEGER NOT NULL, PRIMARY KEY(`carePlanId`), FOREIGN KEY(`patientId`) REFERENCES `children`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )");
         db.execSQL("CREATE INDEX IF NOT EXISTS `index_care_plans_patientId` ON `care_plans` (`patientId`)");
         db.execSQL("CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)");
-        db.execSQL("INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '03e48625f6461bef667c32cc7edb61c5')");
+        db.execSQL("INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'd21be74cf3639ecede4ca5c5a4405150')");
       }
 
       @Override
@@ -219,16 +219,20 @@ public final class AppDatabase_Impl extends AppDatabase {
                   + " Expected:\n" + _infoReminders + "\n"
                   + " Found:\n" + _existingReminders);
         }
-        final HashMap<String, TableInfo.Column> _columnsImmunizations = new HashMap<String, TableInfo.Column>(12);
+        final HashMap<String, TableInfo.Column> _columnsImmunizations = new HashMap<String, TableInfo.Column>(16);
         _columnsImmunizations.put("id", new TableInfo.Column("id", "TEXT", true, 1, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsImmunizations.put("childId", new TableInfo.Column("childId", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsImmunizations.put("vaccineCode", new TableInfo.Column("vaccineCode", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsImmunizations.put("vaccineName", new TableInfo.Column("vaccineName", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsImmunizations.put("doseNumber", new TableInfo.Column("doseNumber", "INTEGER", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsImmunizations.put("administeredOn", new TableInfo.Column("administeredOn", "INTEGER", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsImmunizations.put("dateAdministered", new TableInfo.Column("dateAdministered", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsImmunizations.put("status", new TableInfo.Column("status", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsImmunizations.put("lotNumber", new TableInfo.Column("lotNumber", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsImmunizations.put("adverseEvent", new TableInfo.Column("adverseEvent", "INTEGER", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsImmunizations.put("adverseEventDescription", new TableInfo.Column("adverseEventDescription", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsImmunizations.put("fhirImmunizationId", new TableInfo.Column("fhirImmunizationId", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsImmunizations.put("fhirImmunizationCode", new TableInfo.Column("fhirImmunizationCode", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsImmunizations.put("createdAt", new TableInfo.Column("createdAt", "INTEGER", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsImmunizations.put("updatedAt", new TableInfo.Column("updatedAt", "INTEGER", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsImmunizations.put("synced", new TableInfo.Column("synced", "INTEGER", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
@@ -268,7 +272,7 @@ public final class AppDatabase_Impl extends AppDatabase {
         }
         return new RoomOpenHelper.ValidationResult(true, null);
       }
-    }, "03e48625f6461bef667c32cc7edb61c5", "d264c05294fed5b88d15d1fee330ae4b");
+    }, "d21be74cf3639ecede4ca5c5a4405150", "1b8a87c36fbc208fd444e133355f245f");
     final SupportSQLiteOpenHelper.Configuration _sqliteConfig = SupportSQLiteOpenHelper.Configuration.builder(config.context).name(config.name).callback(_openCallback).build();
     final SupportSQLiteOpenHelper _helper = config.sqliteOpenHelperFactory.create(_sqliteConfig);
     return _helper;

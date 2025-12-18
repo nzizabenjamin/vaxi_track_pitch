@@ -41,7 +41,7 @@ public final class ImmunizationDao_Impl implements ImmunizationDao {
       @Override
       @NonNull
       protected String createQuery() {
-        return "INSERT OR REPLACE INTO `immunizations` (`id`,`childId`,`vaccineCode`,`vaccineName`,`administeredOn`,`lotNumber`,`adverseEvent`,`adverseEventDescription`,`fhirImmunizationId`,`createdAt`,`updatedAt`,`synced`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)";
+        return "INSERT OR REPLACE INTO `immunizations` (`id`,`childId`,`vaccineCode`,`vaccineName`,`doseNumber`,`administeredOn`,`dateAdministered`,`status`,`lotNumber`,`adverseEvent`,`adverseEventDescription`,`fhirImmunizationId`,`fhirImmunizationCode`,`createdAt`,`updatedAt`,`synced`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
       }
 
       @Override
@@ -67,28 +67,44 @@ public final class ImmunizationDao_Impl implements ImmunizationDao {
         } else {
           statement.bindString(4, entity.vaccineName);
         }
-        statement.bindLong(5, entity.administeredOn);
-        if (entity.lotNumber == null) {
-          statement.bindNull(6);
+        statement.bindLong(5, entity.doseNumber);
+        statement.bindLong(6, entity.administeredOn);
+        if (entity.dateAdministered == null) {
+          statement.bindNull(7);
         } else {
-          statement.bindString(6, entity.lotNumber);
+          statement.bindString(7, entity.dateAdministered);
         }
-        final int _tmp = entity.adverseEvent ? 1 : 0;
-        statement.bindLong(7, _tmp);
-        if (entity.adverseEventDescription == null) {
+        if (entity.status == null) {
           statement.bindNull(8);
         } else {
-          statement.bindString(8, entity.adverseEventDescription);
+          statement.bindString(8, entity.status);
         }
-        if (entity.fhirImmunizationId == null) {
+        if (entity.lotNumber == null) {
           statement.bindNull(9);
         } else {
-          statement.bindString(9, entity.fhirImmunizationId);
+          statement.bindString(9, entity.lotNumber);
         }
-        statement.bindLong(10, entity.createdAt);
-        statement.bindLong(11, entity.updatedAt);
+        final int _tmp = entity.adverseEvent ? 1 : 0;
+        statement.bindLong(10, _tmp);
+        if (entity.adverseEventDescription == null) {
+          statement.bindNull(11);
+        } else {
+          statement.bindString(11, entity.adverseEventDescription);
+        }
+        if (entity.fhirImmunizationId == null) {
+          statement.bindNull(12);
+        } else {
+          statement.bindString(12, entity.fhirImmunizationId);
+        }
+        if (entity.fhirImmunizationCode == null) {
+          statement.bindNull(13);
+        } else {
+          statement.bindString(13, entity.fhirImmunizationCode);
+        }
+        statement.bindLong(14, entity.createdAt);
+        statement.bindLong(15, entity.updatedAt);
         final int _tmp_1 = entity.synced ? 1 : 0;
-        statement.bindLong(12, _tmp_1);
+        statement.bindLong(16, _tmp_1);
       }
     };
     this.__deletionAdapterOfImmunizationEntity = new EntityDeletionOrUpdateAdapter<ImmunizationEntity>(__db) {
@@ -112,7 +128,7 @@ public final class ImmunizationDao_Impl implements ImmunizationDao {
       @Override
       @NonNull
       protected String createQuery() {
-        return "UPDATE OR ABORT `immunizations` SET `id` = ?,`childId` = ?,`vaccineCode` = ?,`vaccineName` = ?,`administeredOn` = ?,`lotNumber` = ?,`adverseEvent` = ?,`adverseEventDescription` = ?,`fhirImmunizationId` = ?,`createdAt` = ?,`updatedAt` = ?,`synced` = ? WHERE `id` = ?";
+        return "UPDATE OR ABORT `immunizations` SET `id` = ?,`childId` = ?,`vaccineCode` = ?,`vaccineName` = ?,`doseNumber` = ?,`administeredOn` = ?,`dateAdministered` = ?,`status` = ?,`lotNumber` = ?,`adverseEvent` = ?,`adverseEventDescription` = ?,`fhirImmunizationId` = ?,`fhirImmunizationCode` = ?,`createdAt` = ?,`updatedAt` = ?,`synced` = ? WHERE `id` = ?";
       }
 
       @Override
@@ -138,32 +154,48 @@ public final class ImmunizationDao_Impl implements ImmunizationDao {
         } else {
           statement.bindString(4, entity.vaccineName);
         }
-        statement.bindLong(5, entity.administeredOn);
-        if (entity.lotNumber == null) {
-          statement.bindNull(6);
+        statement.bindLong(5, entity.doseNumber);
+        statement.bindLong(6, entity.administeredOn);
+        if (entity.dateAdministered == null) {
+          statement.bindNull(7);
         } else {
-          statement.bindString(6, entity.lotNumber);
+          statement.bindString(7, entity.dateAdministered);
         }
-        final int _tmp = entity.adverseEvent ? 1 : 0;
-        statement.bindLong(7, _tmp);
-        if (entity.adverseEventDescription == null) {
+        if (entity.status == null) {
           statement.bindNull(8);
         } else {
-          statement.bindString(8, entity.adverseEventDescription);
+          statement.bindString(8, entity.status);
         }
-        if (entity.fhirImmunizationId == null) {
+        if (entity.lotNumber == null) {
           statement.bindNull(9);
         } else {
-          statement.bindString(9, entity.fhirImmunizationId);
+          statement.bindString(9, entity.lotNumber);
         }
-        statement.bindLong(10, entity.createdAt);
-        statement.bindLong(11, entity.updatedAt);
-        final int _tmp_1 = entity.synced ? 1 : 0;
-        statement.bindLong(12, _tmp_1);
-        if (entity.id == null) {
+        final int _tmp = entity.adverseEvent ? 1 : 0;
+        statement.bindLong(10, _tmp);
+        if (entity.adverseEventDescription == null) {
+          statement.bindNull(11);
+        } else {
+          statement.bindString(11, entity.adverseEventDescription);
+        }
+        if (entity.fhirImmunizationId == null) {
+          statement.bindNull(12);
+        } else {
+          statement.bindString(12, entity.fhirImmunizationId);
+        }
+        if (entity.fhirImmunizationCode == null) {
           statement.bindNull(13);
         } else {
-          statement.bindString(13, entity.id);
+          statement.bindString(13, entity.fhirImmunizationCode);
+        }
+        statement.bindLong(14, entity.createdAt);
+        statement.bindLong(15, entity.updatedAt);
+        final int _tmp_1 = entity.synced ? 1 : 0;
+        statement.bindLong(16, _tmp_1);
+        if (entity.id == null) {
+          statement.bindNull(17);
+        } else {
+          statement.bindString(17, entity.id);
         }
       }
     };
@@ -296,11 +328,15 @@ public final class ImmunizationDao_Impl implements ImmunizationDao {
       final int _cursorIndexOfChildId = CursorUtil.getColumnIndexOrThrow(_cursor, "childId");
       final int _cursorIndexOfVaccineCode = CursorUtil.getColumnIndexOrThrow(_cursor, "vaccineCode");
       final int _cursorIndexOfVaccineName = CursorUtil.getColumnIndexOrThrow(_cursor, "vaccineName");
+      final int _cursorIndexOfDoseNumber = CursorUtil.getColumnIndexOrThrow(_cursor, "doseNumber");
       final int _cursorIndexOfAdministeredOn = CursorUtil.getColumnIndexOrThrow(_cursor, "administeredOn");
+      final int _cursorIndexOfDateAdministered = CursorUtil.getColumnIndexOrThrow(_cursor, "dateAdministered");
+      final int _cursorIndexOfStatus = CursorUtil.getColumnIndexOrThrow(_cursor, "status");
       final int _cursorIndexOfLotNumber = CursorUtil.getColumnIndexOrThrow(_cursor, "lotNumber");
       final int _cursorIndexOfAdverseEvent = CursorUtil.getColumnIndexOrThrow(_cursor, "adverseEvent");
       final int _cursorIndexOfAdverseEventDescription = CursorUtil.getColumnIndexOrThrow(_cursor, "adverseEventDescription");
       final int _cursorIndexOfFhirImmunizationId = CursorUtil.getColumnIndexOrThrow(_cursor, "fhirImmunizationId");
+      final int _cursorIndexOfFhirImmunizationCode = CursorUtil.getColumnIndexOrThrow(_cursor, "fhirImmunizationCode");
       final int _cursorIndexOfCreatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "createdAt");
       final int _cursorIndexOfUpdatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "updatedAt");
       final int _cursorIndexOfSynced = CursorUtil.getColumnIndexOrThrow(_cursor, "synced");
@@ -328,7 +364,18 @@ public final class ImmunizationDao_Impl implements ImmunizationDao {
         } else {
           _item.vaccineName = _cursor.getString(_cursorIndexOfVaccineName);
         }
+        _item.doseNumber = _cursor.getInt(_cursorIndexOfDoseNumber);
         _item.administeredOn = _cursor.getLong(_cursorIndexOfAdministeredOn);
+        if (_cursor.isNull(_cursorIndexOfDateAdministered)) {
+          _item.dateAdministered = null;
+        } else {
+          _item.dateAdministered = _cursor.getString(_cursorIndexOfDateAdministered);
+        }
+        if (_cursor.isNull(_cursorIndexOfStatus)) {
+          _item.status = null;
+        } else {
+          _item.status = _cursor.getString(_cursorIndexOfStatus);
+        }
         if (_cursor.isNull(_cursorIndexOfLotNumber)) {
           _item.lotNumber = null;
         } else {
@@ -346,6 +393,11 @@ public final class ImmunizationDao_Impl implements ImmunizationDao {
           _item.fhirImmunizationId = null;
         } else {
           _item.fhirImmunizationId = _cursor.getString(_cursorIndexOfFhirImmunizationId);
+        }
+        if (_cursor.isNull(_cursorIndexOfFhirImmunizationCode)) {
+          _item.fhirImmunizationCode = null;
+        } else {
+          _item.fhirImmunizationCode = _cursor.getString(_cursorIndexOfFhirImmunizationCode);
         }
         _item.createdAt = _cursor.getLong(_cursorIndexOfCreatedAt);
         _item.updatedAt = _cursor.getLong(_cursorIndexOfUpdatedAt);
@@ -378,11 +430,15 @@ public final class ImmunizationDao_Impl implements ImmunizationDao {
       final int _cursorIndexOfChildId = CursorUtil.getColumnIndexOrThrow(_cursor, "childId");
       final int _cursorIndexOfVaccineCode = CursorUtil.getColumnIndexOrThrow(_cursor, "vaccineCode");
       final int _cursorIndexOfVaccineName = CursorUtil.getColumnIndexOrThrow(_cursor, "vaccineName");
+      final int _cursorIndexOfDoseNumber = CursorUtil.getColumnIndexOrThrow(_cursor, "doseNumber");
       final int _cursorIndexOfAdministeredOn = CursorUtil.getColumnIndexOrThrow(_cursor, "administeredOn");
+      final int _cursorIndexOfDateAdministered = CursorUtil.getColumnIndexOrThrow(_cursor, "dateAdministered");
+      final int _cursorIndexOfStatus = CursorUtil.getColumnIndexOrThrow(_cursor, "status");
       final int _cursorIndexOfLotNumber = CursorUtil.getColumnIndexOrThrow(_cursor, "lotNumber");
       final int _cursorIndexOfAdverseEvent = CursorUtil.getColumnIndexOrThrow(_cursor, "adverseEvent");
       final int _cursorIndexOfAdverseEventDescription = CursorUtil.getColumnIndexOrThrow(_cursor, "adverseEventDescription");
       final int _cursorIndexOfFhirImmunizationId = CursorUtil.getColumnIndexOrThrow(_cursor, "fhirImmunizationId");
+      final int _cursorIndexOfFhirImmunizationCode = CursorUtil.getColumnIndexOrThrow(_cursor, "fhirImmunizationCode");
       final int _cursorIndexOfCreatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "createdAt");
       final int _cursorIndexOfUpdatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "updatedAt");
       final int _cursorIndexOfSynced = CursorUtil.getColumnIndexOrThrow(_cursor, "synced");
@@ -409,7 +465,18 @@ public final class ImmunizationDao_Impl implements ImmunizationDao {
         } else {
           _result.vaccineName = _cursor.getString(_cursorIndexOfVaccineName);
         }
+        _result.doseNumber = _cursor.getInt(_cursorIndexOfDoseNumber);
         _result.administeredOn = _cursor.getLong(_cursorIndexOfAdministeredOn);
+        if (_cursor.isNull(_cursorIndexOfDateAdministered)) {
+          _result.dateAdministered = null;
+        } else {
+          _result.dateAdministered = _cursor.getString(_cursorIndexOfDateAdministered);
+        }
+        if (_cursor.isNull(_cursorIndexOfStatus)) {
+          _result.status = null;
+        } else {
+          _result.status = _cursor.getString(_cursorIndexOfStatus);
+        }
         if (_cursor.isNull(_cursorIndexOfLotNumber)) {
           _result.lotNumber = null;
         } else {
@@ -427,6 +494,11 @@ public final class ImmunizationDao_Impl implements ImmunizationDao {
           _result.fhirImmunizationId = null;
         } else {
           _result.fhirImmunizationId = _cursor.getString(_cursorIndexOfFhirImmunizationId);
+        }
+        if (_cursor.isNull(_cursorIndexOfFhirImmunizationCode)) {
+          _result.fhirImmunizationCode = null;
+        } else {
+          _result.fhirImmunizationCode = _cursor.getString(_cursorIndexOfFhirImmunizationCode);
         }
         _result.createdAt = _cursor.getLong(_cursorIndexOfCreatedAt);
         _result.updatedAt = _cursor.getLong(_cursorIndexOfUpdatedAt);
@@ -460,11 +532,15 @@ public final class ImmunizationDao_Impl implements ImmunizationDao {
       final int _cursorIndexOfChildId = CursorUtil.getColumnIndexOrThrow(_cursor, "childId");
       final int _cursorIndexOfVaccineCode = CursorUtil.getColumnIndexOrThrow(_cursor, "vaccineCode");
       final int _cursorIndexOfVaccineName = CursorUtil.getColumnIndexOrThrow(_cursor, "vaccineName");
+      final int _cursorIndexOfDoseNumber = CursorUtil.getColumnIndexOrThrow(_cursor, "doseNumber");
       final int _cursorIndexOfAdministeredOn = CursorUtil.getColumnIndexOrThrow(_cursor, "administeredOn");
+      final int _cursorIndexOfDateAdministered = CursorUtil.getColumnIndexOrThrow(_cursor, "dateAdministered");
+      final int _cursorIndexOfStatus = CursorUtil.getColumnIndexOrThrow(_cursor, "status");
       final int _cursorIndexOfLotNumber = CursorUtil.getColumnIndexOrThrow(_cursor, "lotNumber");
       final int _cursorIndexOfAdverseEvent = CursorUtil.getColumnIndexOrThrow(_cursor, "adverseEvent");
       final int _cursorIndexOfAdverseEventDescription = CursorUtil.getColumnIndexOrThrow(_cursor, "adverseEventDescription");
       final int _cursorIndexOfFhirImmunizationId = CursorUtil.getColumnIndexOrThrow(_cursor, "fhirImmunizationId");
+      final int _cursorIndexOfFhirImmunizationCode = CursorUtil.getColumnIndexOrThrow(_cursor, "fhirImmunizationCode");
       final int _cursorIndexOfCreatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "createdAt");
       final int _cursorIndexOfUpdatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "updatedAt");
       final int _cursorIndexOfSynced = CursorUtil.getColumnIndexOrThrow(_cursor, "synced");
@@ -492,7 +568,18 @@ public final class ImmunizationDao_Impl implements ImmunizationDao {
         } else {
           _item.vaccineName = _cursor.getString(_cursorIndexOfVaccineName);
         }
+        _item.doseNumber = _cursor.getInt(_cursorIndexOfDoseNumber);
         _item.administeredOn = _cursor.getLong(_cursorIndexOfAdministeredOn);
+        if (_cursor.isNull(_cursorIndexOfDateAdministered)) {
+          _item.dateAdministered = null;
+        } else {
+          _item.dateAdministered = _cursor.getString(_cursorIndexOfDateAdministered);
+        }
+        if (_cursor.isNull(_cursorIndexOfStatus)) {
+          _item.status = null;
+        } else {
+          _item.status = _cursor.getString(_cursorIndexOfStatus);
+        }
         if (_cursor.isNull(_cursorIndexOfLotNumber)) {
           _item.lotNumber = null;
         } else {
@@ -510,6 +597,11 @@ public final class ImmunizationDao_Impl implements ImmunizationDao {
           _item.fhirImmunizationId = null;
         } else {
           _item.fhirImmunizationId = _cursor.getString(_cursorIndexOfFhirImmunizationId);
+        }
+        if (_cursor.isNull(_cursorIndexOfFhirImmunizationCode)) {
+          _item.fhirImmunizationCode = null;
+        } else {
+          _item.fhirImmunizationCode = _cursor.getString(_cursorIndexOfFhirImmunizationCode);
         }
         _item.createdAt = _cursor.getLong(_cursorIndexOfCreatedAt);
         _item.updatedAt = _cursor.getLong(_cursorIndexOfUpdatedAt);
@@ -536,11 +628,15 @@ public final class ImmunizationDao_Impl implements ImmunizationDao {
       final int _cursorIndexOfChildId = CursorUtil.getColumnIndexOrThrow(_cursor, "childId");
       final int _cursorIndexOfVaccineCode = CursorUtil.getColumnIndexOrThrow(_cursor, "vaccineCode");
       final int _cursorIndexOfVaccineName = CursorUtil.getColumnIndexOrThrow(_cursor, "vaccineName");
+      final int _cursorIndexOfDoseNumber = CursorUtil.getColumnIndexOrThrow(_cursor, "doseNumber");
       final int _cursorIndexOfAdministeredOn = CursorUtil.getColumnIndexOrThrow(_cursor, "administeredOn");
+      final int _cursorIndexOfDateAdministered = CursorUtil.getColumnIndexOrThrow(_cursor, "dateAdministered");
+      final int _cursorIndexOfStatus = CursorUtil.getColumnIndexOrThrow(_cursor, "status");
       final int _cursorIndexOfLotNumber = CursorUtil.getColumnIndexOrThrow(_cursor, "lotNumber");
       final int _cursorIndexOfAdverseEvent = CursorUtil.getColumnIndexOrThrow(_cursor, "adverseEvent");
       final int _cursorIndexOfAdverseEventDescription = CursorUtil.getColumnIndexOrThrow(_cursor, "adverseEventDescription");
       final int _cursorIndexOfFhirImmunizationId = CursorUtil.getColumnIndexOrThrow(_cursor, "fhirImmunizationId");
+      final int _cursorIndexOfFhirImmunizationCode = CursorUtil.getColumnIndexOrThrow(_cursor, "fhirImmunizationCode");
       final int _cursorIndexOfCreatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "createdAt");
       final int _cursorIndexOfUpdatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "updatedAt");
       final int _cursorIndexOfSynced = CursorUtil.getColumnIndexOrThrow(_cursor, "synced");
@@ -568,7 +664,18 @@ public final class ImmunizationDao_Impl implements ImmunizationDao {
         } else {
           _item.vaccineName = _cursor.getString(_cursorIndexOfVaccineName);
         }
+        _item.doseNumber = _cursor.getInt(_cursorIndexOfDoseNumber);
         _item.administeredOn = _cursor.getLong(_cursorIndexOfAdministeredOn);
+        if (_cursor.isNull(_cursorIndexOfDateAdministered)) {
+          _item.dateAdministered = null;
+        } else {
+          _item.dateAdministered = _cursor.getString(_cursorIndexOfDateAdministered);
+        }
+        if (_cursor.isNull(_cursorIndexOfStatus)) {
+          _item.status = null;
+        } else {
+          _item.status = _cursor.getString(_cursorIndexOfStatus);
+        }
         if (_cursor.isNull(_cursorIndexOfLotNumber)) {
           _item.lotNumber = null;
         } else {
@@ -586,6 +693,11 @@ public final class ImmunizationDao_Impl implements ImmunizationDao {
           _item.fhirImmunizationId = null;
         } else {
           _item.fhirImmunizationId = _cursor.getString(_cursorIndexOfFhirImmunizationId);
+        }
+        if (_cursor.isNull(_cursorIndexOfFhirImmunizationCode)) {
+          _item.fhirImmunizationCode = null;
+        } else {
+          _item.fhirImmunizationCode = _cursor.getString(_cursorIndexOfFhirImmunizationCode);
         }
         _item.createdAt = _cursor.getLong(_cursorIndexOfCreatedAt);
         _item.updatedAt = _cursor.getLong(_cursorIndexOfUpdatedAt);

@@ -187,6 +187,28 @@ public class CarePlanActivity extends AppCompatActivity {
         binding.btnCreate.setOnClickListener(v -> createCarePlan());
         binding.btnViewSchedule.setOnClickListener(v -> showWHOSchedule());
         binding.btnAutoGenerate.setOnClickListener(v -> autoGenerateCarePlan());
+        binding.btnTrackDoses.setOnClickListener(v -> openImmunizationTracking());
+    }
+
+    /**
+     * Opens the Immunization Tracking activity with checkboxes for tracking doses
+     */
+    private void openImmunizationTracking() {
+        if (binding.spinnerChild.getSelectedItemPosition() == -1 || childList.isEmpty()) {
+            Toast.makeText(this, "Please select a child first", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        int childIndex = binding.spinnerChild.getSelectedItemPosition();
+        if (childIndex >= childIds.size()) {
+            Toast.makeText(this, "Invalid child selection", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        String childId = childIds.get(childIndex);
+        android.content.Intent intent = new android.content.Intent(this, ImmunizationTrackingActivity.class);
+        intent.putExtra(ImmunizationTrackingActivity.EXTRA_CHILD_ID, childId);
+        startActivity(intent);
     }
 
     /**

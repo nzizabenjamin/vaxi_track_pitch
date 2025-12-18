@@ -107,6 +107,12 @@
             android:label="Notify CHW"
             android:theme="@style/Theme.FinalProjectGroupAe"
             android:parentActivityName=".MainActivity" />
+        <activity
+            android:name=".ImmunizationTrackingActivity"
+            android:exported="false"
+            android:label="Immunization Tracking"
+            android:theme="@style/Theme.FinalProjectGroupAe"
+            android:parentActivityName=".MainActivity" />
     </application>
 
 </manifest>
