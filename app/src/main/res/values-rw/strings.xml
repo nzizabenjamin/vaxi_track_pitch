@@ -3,7 +3,7 @@
     <string name="app_name">Gahunda y\'Umutekano</string>
     <string name="back">Inyuma</string>
     <string name="nav_home">Ahabanza</string>
-    <string name="nav_child_detail">Umwana</string>
+    <string name="nav_notifications">Ubutumwa</string>
     <string name="nav_schedule">Gahunda</string>
     <string name="nav_reminders">Ibyibutsa</string>
     <string name="nav_dashboard">Ikiganiro</string>

@@ -3,7 +3,7 @@
     <string name="app_name">Planificateur de Vaccination</string>
     <string name="back">Retour</string>
     <string name="nav_home">Accueil</string>
-    <string name="nav_child_detail">Enfant</string>
+    <string name="nav_notifications">Notifications</string>
     <string name="nav_schedule">Calendrier</string>
     <string name="nav_reminders">Rappels</string>
     <string name="nav_dashboard">Tableau de bord</string>

@@ -5,9 +5,9 @@
         android:icon="@drawable/ic_nav_home"
         android:title="@string/nav_home" />
     <item
-        android:id="@+id/nav_child_detail"
-        android:icon="@drawable/ic_nav_child"
-        android:title="@string/nav_child_detail" />
+        android:id="@+id/nav_notifications"
+        android:icon="@drawable/ic_nav_notification"
+        android:title="@string/nav_notifications" />
     <item
         android:id="@+id/nav_schedule"
         android:icon="@drawable/ic_nav_schedule"

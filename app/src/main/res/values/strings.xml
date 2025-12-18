@@ -2,7 +2,7 @@
     <string name="app_name">Immunization Planner</string>
     <string name="back">Back</string>
     <string name="nav_home">Home</string>
-    <string name="nav_child_detail">Child</string>
+    <string name="nav_notifications">Notifications</string>
     <string name="nav_schedule">Schedule</string>
     <string name="nav_reminders">Reminders</string>
     <string name="nav_dashboard">Dashboard</string>
