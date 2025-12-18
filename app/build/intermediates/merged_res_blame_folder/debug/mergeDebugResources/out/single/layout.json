@@ -1,0 +1,58 @@
+[
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-mergeDebugResources-43:/layout/fragment_schedule.xml",
+        "source": "com.finalprojectgroupae.immunization.app-main-46:/layout/fragment_schedule.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-mergeDebugResources-43:/layout/activity_sign_up.xml",
+        "source": "com.finalprojectgroupae.immunization.app-main-46:/layout/activity_sign_up.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-mergeDebugResources-43:/layout/activity_settings.xml",
+        "source": "com.finalprojectgroupae.immunization.app-main-46:/layout/activity_settings.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-mergeDebugResources-43:/layout/fragment_child_detail.xml",
+        "source": "com.finalprojectgroupae.immunization.app-main-46:/layout/fragment_child_detail.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-mergeDebugResources-43:/layout/item_reminder.xml",
+        "source": "com.finalprojectgroupae.immunization.app-main-46:/layout/item_reminder.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-mergeDebugResources-43:/layout/simple_timeline_row.xml",
+        "source": "com.finalprojectgroupae.immunization.app-main-46:/layout/simple_timeline_row.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-mergeDebugResources-43:/layout/item_appointment.xml",
+        "source": "com.finalprojectgroupae.immunization.app-main-46:/layout/item_appointment.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-mergeDebugResources-43:/layout/fragment_reminders.xml",
+        "source": "com.finalprojectgroupae.immunization.app-main-46:/layout/fragment_reminders.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-mergeDebugResources-43:/layout/activity_login.xml",
+        "source": "com.finalprojectgroupae.immunization.app-main-46:/layout/activity_login.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-mergeDebugResources-43:/layout/item_dashboard_stat.xml",
+        "source": "com.finalprojectgroupae.immunization.app-main-46:/layout/item_dashboard_stat.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-mergeDebugResources-43:/layout/fragment_dashboard.xml",
+        "source": "com.finalprojectgroupae.immunization.app-main-46:/layout/fragment_dashboard.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-mergeDebugResources-43:/layout/item_child_card.xml",
+        "source": "com.finalprojectgroupae.immunization.app-main-46:/layout/item_child_card.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-mergeDebugResources-43:/layout/fragment_home.xml",
+        "source": "com.finalprojectgroupae.immunization.app-main-46:/layout/fragment_home.xml"
+    },
+    {
+        "merged": "com.finalprojectgroupae.immunization.app-mergeDebugResources-43:/layout/activity_main.xml",
+        "source": "com.finalprojectgroupae.immunization.app-main-46:/layout/activity_main.xml"
+    }
+]
