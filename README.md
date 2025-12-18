@@ -12,6 +12,7 @@ A comprehensive mobile-first system for managing child immunization schedules, t
 ## 📋 Table of Contents
 
 - [Overview](#overview)
+- [User Guide](#-user-guide)
 - [Features](#features)
 - [User Roles](#user-roles)
 - [Languages Supported](#languages-supported)
@@ -49,6 +50,273 @@ A collaborative mobile-first system that ingests and shares immunization data th
 - ✅ **Dark Mode**: Modern UI with light/dark theme support
 - ✅ **Direct Communication**: SMS, WhatsApp, and Push notification channels
 - ✅ **Comprehensive Tracking**: Complete immunization history and scheduling
+
+---
+
+## 📖 User Guide
+
+This section provides step-by-step instructions for using the Immunization Planner & Tracker application.
+
+### Getting Started
+
+#### Step 1: Launch the App
+When you open the app, you'll see the **Welcome Page** with three role options:
+- 👨‍💼 **Administrator** - System management & oversight
+- 🏥 **Community Health Worker (CHW)** - Register children & track immunizations
+- 👨‍👩‍👧 **Parent/Guardian** - View child's immunization records
+
+#### Step 2: Select Your Role
+Tap on the card that matches your role. This will take you to the login page.
+
+#### Step 3: Login
+Enter your credentials:
+- **Username**: Your assigned username (lowercase)
+- **Password**: Your password
+- Tap **Login**
+
+> 💡 **Tip**: You can change the language on the Welcome page or Login page before logging in.
+
+---
+
+### 👨‍💼 Administrator Guide
+
+As an Administrator, you have full access to manage the system.
+
+#### Home Dashboard
+After login, you'll see:
+- List of all registered children
+- Search bar to find specific children
+- Status indicators (Due, Overdue, Completed)
+
+#### Register a CHW
+1. Tap the **menu icon** (☰) in the top-right corner
+2. Select **Register CHW**
+3. Fill in the CHW details:
+   - Full Name
+   - Username (for login)
+   - Password
+   - Phone Number (select country code)
+   - Village
+   - Email (optional)
+4. Tap **Register CHW**
+5. The new CHW account is created immediately
+
+#### Send Notifications to CHWs
+1. Tap the **menu icon** (☰)
+2. Select **Notify CHW**
+3. Choose a CHW from the dropdown (or send to all)
+4. Select notification channel: SMS, Push, or WhatsApp
+5. Choose message type: Reminder, Alert, or General
+6. Select a message template or write custom message
+7. Tap **Send to Selected** or **Send to All CHWs**
+
+#### View Reports
+1. Navigate to **Dashboard** from bottom navigation
+2. View coverage statistics:
+   - Children due for vaccines
+   - Overdue count
+   - Completed immunizations
+   - Outreach sessions
+
+---
+
+### 🏥 Community Health Worker (CHW) Guide
+
+As a CHW, you manage child registrations and immunizations in your area.
+
+#### Home Screen
+- View children in your assigned area
+- Use the **search bar** to find children by name
+- Children are sorted by most recently registered
+
+#### Register a New Child
+1. Tap the **menu icon** (☰)
+2. Select **Register Child**
+3. Enter **Child Information**:
+   - Full Name
+   - Date of Birth (select from calendar - no future dates allowed)
+   - Village/Location
+4. Enter **Guardian Information**:
+   - Guardian Name
+   - Phone Number (with country code)
+   - Email (optional)
+   - Address (optional)
+5. Create **Guardian Login Account**:
+   - Username (for parent to login)
+   - Password
+6. Tap **Register Child & Create Guardian Account**
+
+> 💡 The system automatically generates the child's immunization schedule based on WHO guidelines.
+
+#### View Child Details
+1. Tap on a child from the list
+2. View:
+   - Child's profile
+   - Immunization status
+   - Next due vaccine
+   - Guardian information
+3. Tap **Track Immunization Doses** to:
+   - Check/uncheck administered vaccines
+   - View progress percentage
+   - Filter by Given/Not Given/Overdue
+
+#### Record Immunization
+1. From child detail, tap **Track Immunization Doses**
+2. Check the checkbox ☑️ for each vaccine administered
+3. The card turns green with "GIVEN" badge
+4. Tap **Save Immunization Record**
+5. Progress bar updates automatically
+
+#### Create Care Plans
+1. Navigate to **Schedule** from bottom navigation
+2. Tap **Care Plans** from menu
+3. Select a child
+4. Tap **Auto-Generate from WHO Schedule**
+5. Review the generated schedule
+6. Tap **Create Care Plan**
+
+#### Send Communication to Parents
+1. Tap menu icon (☰)
+2. Select **Send Communication**
+3. Select the child
+4. Parent info auto-fills
+5. Choose channel: SMS, WhatsApp, Push, or USSD
+6. Select notification type
+7. Write or select message
+8. Tap **Send**
+
+---
+
+### 👨‍👩‍👧 Parent/Guardian Guide
+
+As a Parent, you can view your child's immunization status and receive notifications.
+
+#### Parent Dashboard
+After login, you'll see:
+- **Welcome message** with your name
+- **My Child** card showing:
+  - Child's name
+  - Immunization status
+  - Next due vaccine
+- **Notifications** from your CHW
+- **Contact CHW** buttons
+
+#### View Child Information
+1. Tap on **My Child** card
+2. View detailed information:
+   - Child's age and village
+   - Immunization status (Fully Immunized / Due / Overdue)
+   - Next vaccine and due date
+   - Immunization schedule
+3. Tap **Track Immunization Doses** to see:
+   - All vaccines in the WHO schedule
+   - Which vaccines are given ✅
+   - Which are pending ⏳
+   - Which are overdue ⚠️
+
+#### Contact Your CHW
+From the Parent Dashboard:
+- **📞 Call** - Tap to call your CHW directly
+- **💬 WhatsApp** - Opens WhatsApp chat with CHW
+
+#### View Notifications
+1. Navigate to **Notifications** from bottom navigation
+2. View all reminders and messages from CHW/Admin
+3. Notifications show:
+   - Message content
+   - Channel (SMS, Push, WhatsApp)
+   - Date received
+
+---
+
+### ⚙️ Settings Guide
+
+All users can access Settings to customize the app.
+
+#### Change Language
+1. Tap **Settings** from menu
+2. Select **Language**
+3. Choose from:
+   - 🇺🇸 English
+   - 🇫🇷 Français (French)
+   - 🇷🇼 Ikinyarwanda
+4. App will restart with new language
+
+#### Change Theme
+1. Tap **Settings**
+2. Toggle **Dark Mode**
+3. Choose:
+   - Light Mode ☀️
+   - Dark Mode 🌙
+   - System Default 📱
+
+#### Logout
+1. Tap **Settings**
+2. Tap **Logout**
+3. You'll return to the Welcome page
+
+---
+
+### 📱 Phone Number Entry
+
+When entering phone numbers (registration, contacts):
+
+1. **Select Country** from dropdown
+   - 🇷🇼 Rwanda (+250)
+   - 🇺🇬 Uganda (+256)
+   - 🇰🇪 Kenya (+254)
+   - And 40+ more countries
+
+2. **Enter Digits** (without country code)
+   - The system shows expected digit count
+   - Counter shows digits entered vs. maximum
+   - Validation prevents incorrect entries
+
+3. **Examples**:
+   - Rwanda: Enter 9 digits (e.g., 781234567)
+   - USA: Enter 10 digits (e.g., 5551234567)
+   - Kenya: Enter 9-10 digits
+
+---
+
+### 📅 WHO Immunization Schedule
+
+The app follows World Health Organization (WHO) guidelines:
+
+| Age | Vaccines |
+|-----|----------|
+| **At Birth** | BCG, Hepatitis B, OPV-0 |
+| **6 Weeks** | Pentavalent-1, OPV-1, PCV-1, Rotavirus-1 |
+| **10 Weeks** | Pentavalent-2, OPV-2, PCV-2, Rotavirus-2 |
+| **14 Weeks** | Pentavalent-3, OPV-3, PCV-3, Rotavirus-3, IPV |
+| **9 Months** | Measles-1, Yellow Fever, Vitamin A |
+| **15-18 Months** | Measles-2, DTP Booster, Vitamin A |
+
+---
+
+### ❓ Frequently Asked Questions
+
+**Q: How do I reset my password?**
+A: On the login page, tap "Forgot Password?" and follow the instructions.
+
+**Q: Can I use the app offline?**
+A: Yes! The app works offline. Data syncs automatically when you reconnect to the internet.
+
+**Q: How do I know when my child's next vaccine is due?**
+A: Check the "Next Immunization" section on the Child Detail page or Parent Dashboard.
+
+**Q: What do the status colors mean?**
+- 🟢 **Green/Completed**: Vaccine has been administered
+- 🟡 **Yellow/Due**: Vaccine is due soon
+- 🔴 **Red/Overdue**: Vaccine is past due date
+
+**Q: How do I contact my assigned CHW?**
+A: From the Parent Dashboard, use the "Call" or "WhatsApp" buttons.
+
+**Q: Can I register my own child?**
+A: Child registration is done by CHWs. Contact your local CHW to register your child.
+
+---
 
 ## 👥 User Roles
 
@@ -160,10 +428,12 @@ Language can be changed:
    - Real-time data synchronization
 
 8. **User Authentication**
-   - Secure login/signup system
+   - Welcome page with role selection
+   - Secure login system
    - Role-based access control
    - Session management
    - Forgot password functionality
+   - Accounts created by CHW/Admin only (no public signup)
 
 9. **Settings**
    - Dark/Light mode toggle
@@ -442,18 +712,21 @@ To change the FHIR server:
 
 | Screen | Description | Access |
 |--------|-------------|--------|
-| **Login** | User authentication with role selection | All users |
-| **Sign Up** | Create new account | New users |
+| **Welcome** | Role selection page with Admin/CHW/Parent cards | All users (first screen) |
+| **Login** | User authentication (role pre-selected) | All users |
 | **Forgot Password** | Reset password | All users |
-| **Home** | Priority child roster with banner | Admin, CHW |
-| **Parent Dashboard** | Personalized parent view with child info | Parents |
+| **Home** | Priority child roster with search and banner | Admin, CHW |
+| **Parent Dashboard** | Personalized view with child info, notifications, CHW contact | Parents |
 | **Child Detail** | Individual child immunization status | All users |
+| **Immunization Tracking** | Checkbox-based vaccine tracking with progress | Admin, CHW |
 | **Schedule** | Upcoming appointments | Admin, CHW |
 | **Notifications** | Reminders from CHW/Admin | All users |
-| **Reminders** | Reminder queue management | Admin, CHW |
+| **Care Plans** | WHO-based immunization schedules | Admin, CHW |
 | **Dashboard** | Coverage statistics | Admin, CHW |
+| **Register Child** | Register new child with guardian account | Admin, CHW |
 | **Register CHW** | Create CHW accounts | Admin only |
 | **Notify CHW** | Send messages to CHWs | Admin only |
+| **Send Communication** | Send reminders to parents | CHW |
 | **Settings** | Theme & language preferences | All users |
 
 UI mockups are available in `Docs/screens/`.
@@ -585,8 +858,8 @@ This project is developed for educational purposes as part of a group project.
 
 ---
 
-**Last Updated**: December 2024  
-**Version**: 2.0  
+**Last Updated**: December 18, 2024  
+**Version**: 2.1  
 **Status**: Active Development
 
 For questions or issues, please refer to the documentation or contact the development team.
