@@ -46,7 +46,7 @@ public class FirebaseCloudSync {
     public static final String COLLECTION_CARE_PLANS = "care_plans";
 
     private static FirebaseCloudSync instance;
-    private final FirebaseFirestore firestore;
+    private FirebaseFirestore firestore;
     private final Context context;
     private boolean isEnabled = true;
 
@@ -57,8 +57,22 @@ public class FirebaseCloudSync {
 
     private FirebaseCloudSync(Context context) {
         this.context = context.getApplicationContext();
-        this.firestore = FirebaseFirestore.getInstance();
-        Log.d(TAG, "Firebase Cloud Sync initialized");
+        
+        try {
+            // Try to initialize Firebase
+            this.firestore = FirebaseFirestore.getInstance();
+            Log.d(TAG, "Firebase Cloud Sync initialized successfully");
+        } catch (IllegalStateException e) {
+            // Firebase not initialized - google-services.json missing or invalid
+            Log.w(TAG, "Firebase not configured. Cloud sync will be disabled.");
+            Log.w(TAG, "To enable: Download google-services.json from Firebase Console (see SETUP_GUIDE.md)");
+            this.isEnabled = false;
+            this.firestore = null;
+        } catch (Exception e) {
+            Log.e(TAG, "Firebase initialization error. Cloud sync disabled.", e);
+            this.isEnabled = false;
+            this.firestore = null;
+        }
     }
 
     public static synchronized FirebaseCloudSync getInstance(Context context) {
@@ -73,7 +87,14 @@ public class FirebaseCloudSync {
     }
 
     public boolean isEnabled() {
-        return isEnabled;
+        return isEnabled && firestore != null;
+    }
+
+    /**
+     * Check if Firebase is properly configured
+     */
+    public boolean isFirebaseConfigured() {
+        return firestore != null;
     }
 
     // ==================== USER SYNC ====================
@@ -82,8 +103,14 @@ public class FirebaseCloudSync {
      * Sync a user to Firebase
      */
     public void syncUser(UserEntity user, SyncCallback<Void> callback) {
-        if (!isEnabled || user == null) {
-            if (callback != null) callback.onSuccess(null);
+        if (!isEnabled || user == null || firestore == null) {
+            if (callback != null) {
+                if (firestore == null) {
+                    callback.onError(new Exception("Firebase not configured. Please set up google-services.json"));
+                } else {
+                    callback.onSuccess(null);
+                }
+            }
             return;
         }
 
@@ -112,8 +139,10 @@ public class FirebaseCloudSync {
      * Fetch all users from Firebase
      */
     public void fetchAllUsers(SyncCallback<List<UserEntity>> callback) {
-        if (!isEnabled) {
-            callback.onError(new Exception("Cloud sync disabled"));
+        if (!isEnabled || firestore == null) {
+            callback.onError(new Exception(firestore == null 
+                ? "Firebase not configured. Please set up google-services.json from Firebase Console"
+                : "Cloud sync disabled"));
             return;
         }
 
@@ -158,8 +187,14 @@ public class FirebaseCloudSync {
      * Sync a child to Firebase
      */
     public void syncChild(ChildEntity child, SyncCallback<Void> callback) {
-        if (!isEnabled || child == null) {
-            if (callback != null) callback.onSuccess(null);
+        if (!isEnabled || child == null || firestore == null) {
+            if (callback != null) {
+                if (firestore == null) {
+                    callback.onError(new Exception("Firebase not configured"));
+                } else {
+                    callback.onSuccess(null);
+                }
+            }
             return;
         }
 

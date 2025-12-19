@@ -240,18 +240,22 @@ public class ChildRepository {
                 childDao.insertChild(child);
                 Log.i(TAG, "Inserted child: " + child.name + " (ID: " + child.id + ")");
                 
-                // Sync to Firebase Cloud (primary cloud storage)
-                cloudSync.syncChild(child, new FirebaseCloudSync.SyncCallback<Void>() {
-                    @Override
-                    public void onSuccess(Void result) {
-                        Log.i(TAG, "Child synced to Firebase: " + child.name);
-                    }
+                // Sync to Firebase Cloud (primary cloud storage) - only if configured
+                if (cloudSync.isFirebaseConfigured()) {
+                    cloudSync.syncChild(child, new FirebaseCloudSync.SyncCallback<Void>() {
+                        @Override
+                        public void onSuccess(Void result) {
+                            Log.i(TAG, "Child synced to Firebase: " + child.name);
+                        }
 
-                    @Override
-                    public void onError(Exception e) {
-                        Log.w(TAG, "Firebase sync failed, will retry later: " + e.getMessage());
-                    }
-                });
+                        @Override
+                        public void onError(Exception e) {
+                            Log.w(TAG, "Firebase sync failed, will retry later: " + e.getMessage());
+                        }
+                    });
+                } else {
+                    Log.d(TAG, "Firebase not configured, skipping cloud sync");
+                }
                 
                 // Sync to FHIR server asynchronously (non-blocking)
                 syncChildToFhirWithRetry(child, 0);

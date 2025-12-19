@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "YOUR_PROJECT_NUMBER",
-    "project_id": "immunization-tracker-app",
-    "storage_bucket": "immunization-tracker-app.appspot.com"
+    "project_number": "772905498258",
+    "project_id": "immunization-tracker-c2d79",
+    "storage_bucket": "immunization-tracker-c2d79.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:YOUR_PROJECT_NUMBER:android:YOUR_APP_ID",
+        "mobilesdk_app_id": "1:772905498258:android:ac603b8238e722b5e9984b",
         "android_client_info": {
           "package_name": "com.finalprojectgroupae.immunization"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "YOUR_API_KEY"
+          "current_key": "AIzaSyDCLWPW6tJRwqnDIunoCRVHIIkHcSPm9Gk"
         }
       ],
       "services": {
@@ -27,4 +27,3 @@
   ],
   "configuration_version": "1"
 }
-
