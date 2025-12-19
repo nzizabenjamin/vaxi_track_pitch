@@ -183,4 +183,9 @@
     <color name="colorPush">#2196F3</color>
     <color name="colorWhatsApp">#25D366</color>
     <color name="colorUssd">#FF9800</color>
+    
+    <!-- Status colors for children -->
+    <color name="colorDue">#FF9800</color>
+    <color name="colorOverdue">#F44336</color>
+    <color name="colorCompleted">#4CAF50</color>
 </resources>

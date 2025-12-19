@@ -20,6 +20,11 @@ This guide will help you set up Firebase Firestore for cloud database storage, e
 4. Enable Google Analytics (optional)
 5. Click **"Create project"**
 
+**Current Project Details:**
+- **Project Name**: `immunization-tracker`
+- **Project ID**: `immunization-tracker-4440c`
+- **Project Number**: `883795815944`
+
 ### Step 2: Add Android App
 
 1. In your Firebase project, click **"Add app"** → **Android**
@@ -27,10 +32,17 @@ This guide will help you set up Firebase Firestore for cloud database storage, e
 3. Enter app nickname: `Immunization Tracker`
 4. Click **"Register app"**
 
+**Current App Details:**
+- **App ID**: `1:883795815944:android:b3f99244f661127adaabbd`
+- **Package Name**: `com.finalprojectgroupae.immunization`
+- **App Nickname**: `Immunization Tracker`
+
 ### Step 3: Download Configuration
 
 1. Download the `google-services.json` file
 2. Replace the placeholder file at: `app/google-services.json`
+
+✅ **Configuration file is already set up at `app/google-services.json`**
 
 ### Step 4: Enable Firestore
 

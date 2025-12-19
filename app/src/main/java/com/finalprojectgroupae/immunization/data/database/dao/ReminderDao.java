@@ -34,6 +34,9 @@ public interface ReminderDao {
     @Query("SELECT * FROM reminders WHERE childId = :childId ORDER BY scheduledAt ASC")
     List<ReminderEntity> getRemindersByChildId(String childId);
 
+    @Query("SELECT * FROM reminders WHERE recipientId = :recipientId ORDER BY scheduledAt DESC")
+    List<ReminderEntity> getRemindersByRecipientId(String recipientId);
+
     @Query("SELECT * FROM reminders WHERE status = :status ORDER BY scheduledAt ASC")
     List<ReminderEntity> getRemindersByStatus(String status);
 

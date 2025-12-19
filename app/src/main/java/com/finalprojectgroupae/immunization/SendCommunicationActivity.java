@@ -78,20 +78,39 @@ public class SendCommunicationActivity extends AppCompatActivity {
     private void loadChildren() {
         childNames = new ArrayList<>();
         childIds = new ArrayList<>();
+        
+        // Check if a specific childId was passed via Intent
+        String preselectedChildId = getIntent().getStringExtra("childId");
+        
         childRepository.getAllChildren(new ChildRepository.RepositoryCallback<List<ChildEntity>>() {
             @Override
             public void onSuccess(List<ChildEntity> children) {
                 runOnUiThread(() -> {
                     childList.clear();
                     childList.addAll(children);
-                    for (ChildEntity child : children) {
+                    int preselectedIndex = -1;
+                    
+                    for (int i = 0; i < children.size(); i++) {
+                        ChildEntity child = children.get(i);
                         childNames.add(child.name);
                         childIds.add(child.id);
+                        
+                        // Find index of preselected child
+                        if (preselectedChildId != null && preselectedChildId.equals(child.id)) {
+                            preselectedIndex = i;
+                        }
                     }
+                    
                     ArrayAdapter<String> adapter = new ArrayAdapter<>(SendCommunicationActivity.this,
                         android.R.layout.simple_spinner_item, childNames);
                     adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
                     binding.spinnerChild.setAdapter(adapter);
+                    
+                    // Pre-select child if provided
+                    if (preselectedIndex >= 0 && preselectedIndex < childList.size()) {
+                        binding.spinnerChild.setSelection(preselectedIndex);
+                        autoFillParentInfo(childList.get(preselectedIndex));
+                    }
                     
                     // Auto-fill parent info when child is selected
                     binding.spinnerChild.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {

@@ -279,10 +279,17 @@ public class ParentDashboardFragment extends Fragment {
     }
 
     /**
-     * Loads notifications/reminders from database
+     * Loads notifications/reminders from database - only reminders for this parent/guardian
      */
     private void loadNotifications() {
-        reminderRepository.getAllReminders(new ReminderRepository.RepositoryCallback<List<ReminderEntity>>() {
+        String username = authManager.getActiveUsername();
+        if (username == null) {
+            showEmptyNotifications();
+            return;
+        }
+        
+        // Load only reminders where recipientId matches parent's username
+        reminderRepository.getRemindersByRecipientId(username, new ReminderRepository.RepositoryCallback<List<ReminderEntity>>() {
             @Override
             public void onSuccess(List<ReminderEntity> result) {
                 if (getActivity() == null || binding == null) return;
@@ -295,18 +302,7 @@ public class ParentDashboardFragment extends Fragment {
                         binding.recyclerNotifications.setVisibility(View.VISIBLE);
                         binding.notificationsCount.setText(String.valueOf(reminders.size()));
                     } else {
-                        // Show demo reminders or empty state
-                        List<Reminder> demoReminders = DemoDataProvider.getReminderQueue();
-                        if (demoReminders != null && !demoReminders.isEmpty()) {
-                            reminderAdapter.submitList(demoReminders);
-                            binding.notificationsCount.setText(String.valueOf(demoReminders.size()));
-                            binding.emptyNotifications.setVisibility(View.GONE);
-                            binding.recyclerNotifications.setVisibility(View.VISIBLE);
-                        } else {
-                            binding.emptyNotifications.setVisibility(View.VISIBLE);
-                            binding.recyclerNotifications.setVisibility(View.GONE);
-                            binding.notificationsCount.setText("0");
-                        }
+                        showEmptyNotifications();
                     }
                 });
             }
@@ -316,16 +312,16 @@ public class ParentDashboardFragment extends Fragment {
                 if (getActivity() == null || binding == null) return;
                 
                 android.util.Log.e(TAG, "Error loading notifications", error);
-                getActivity().runOnUiThread(() -> {
-                    // Show demo reminders as fallback
-                    List<Reminder> demoReminders = DemoDataProvider.getReminderQueue();
-                    if (demoReminders != null && !demoReminders.isEmpty()) {
-                        reminderAdapter.submitList(demoReminders);
-                        binding.notificationsCount.setText(String.valueOf(demoReminders.size()));
-                    }
-                });
+                getActivity().runOnUiThread(() -> showEmptyNotifications());
             }
         });
+    }
+
+    private void showEmptyNotifications() {
+        if (binding == null) return;
+        binding.emptyNotifications.setVisibility(View.VISIBLE);
+        binding.recyclerNotifications.setVisibility(View.GONE);
+        binding.notificationsCount.setText("0");
     }
 
     /**

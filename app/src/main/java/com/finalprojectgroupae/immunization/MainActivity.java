@@ -14,6 +14,7 @@ import androidx.fragment.app.Fragment;
 
 import com.finalprojectgroupae.immunization.data.AuthManager;
 import com.finalprojectgroupae.immunization.databinding.ActivityMainBinding;
+import com.finalprojectgroupae.immunization.ui.ChildrenRecordsFragment;
 import com.finalprojectgroupae.immunization.ui.DashboardFragment;
 import com.finalprojectgroupae.immunization.ui.HomeFragment;
 import com.finalprojectgroupae.immunization.ui.ParentDashboardFragment;
@@ -73,8 +74,8 @@ public class MainActivity extends AppCompatActivity {
                     openFragment(new HomeFragment(), HomeFragment.TAG);
                 }
             } else if (id == R.id.nav_notifications) {
-                // Notifications tab - shows reminders/notifications from CHW/Admin
-                openFragment(new RemindersFragment(), RemindersFragment.TAG);
+                // Children Records tab - shows children records with search and pagination
+                openFragment(new ChildrenRecordsFragment(), ChildrenRecordsFragment.TAG);
             } else if (id == R.id.nav_schedule) {
                 openFragment(new ScheduleFragment(), ScheduleFragment.TAG);
             } else if (id == R.id.nav_reminders) {

@@ -578,7 +578,7 @@ public class FirebaseCloudSync {
             .addSnapshotListener((value, error) -> {
                 if (error != null) {
                     Log.e(TAG, "Listen failed", error);
-                    callback.onError(error);
+                    if (callback != null) callback.onError(error);
                     return;
                 }
 
@@ -589,7 +589,60 @@ public class FirebaseCloudSync {
                         if (child != null) children.add(child);
                     }
                     Log.d(TAG, "Real-time update: " + children.size() + " children");
-                    callback.onSuccess(children);
+                    if (callback != null) callback.onSuccess(children);
+                }
+            });
+    }
+
+    /**
+     * Listen for real-time updates on reminders collection
+     */
+    public void listenForReminderUpdates(String recipientId, SyncCallback<List<ReminderEntity>> callback) {
+        if (!isEnabled) return;
+
+        firestore.collection(COLLECTION_REMINDERS)
+            .whereEqualTo("recipientId", recipientId)
+            .addSnapshotListener((value, error) -> {
+                if (error != null) {
+                    Log.e(TAG, "Reminder listen failed", error);
+                    if (callback != null) callback.onError(error);
+                    return;
+                }
+
+                if (value != null) {
+                    List<ReminderEntity> reminders = new ArrayList<>();
+                    for (DocumentSnapshot doc : value.getDocuments()) {
+                        ReminderEntity reminder = documentToReminder(doc);
+                        if (reminder != null) reminders.add(reminder);
+                    }
+                    Log.d(TAG, "Real-time reminder update: " + reminders.size() + " reminders");
+                    if (callback != null) callback.onSuccess(reminders);
+                }
+            });
+    }
+
+    /**
+     * Listen for all reminders (for CHW/Admin)
+     */
+    public void listenForAllReminderUpdates(SyncCallback<List<ReminderEntity>> callback) {
+        if (!isEnabled) return;
+
+        firestore.collection(COLLECTION_REMINDERS)
+            .addSnapshotListener((value, error) -> {
+                if (error != null) {
+                    Log.e(TAG, "All reminders listen failed", error);
+                    if (callback != null) callback.onError(error);
+                    return;
+                }
+
+                if (value != null) {
+                    List<ReminderEntity> reminders = new ArrayList<>();
+                    for (DocumentSnapshot doc : value.getDocuments()) {
+                        ReminderEntity reminder = documentToReminder(doc);
+                        if (reminder != null) reminders.add(reminder);
+                    }
+                    Log.d(TAG, "Real-time all reminders update: " + reminders.size() + " reminders");
+                    if (callback != null) callback.onSuccess(reminders);
                 }
             });
     }

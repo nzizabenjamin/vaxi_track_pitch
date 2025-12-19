@@ -289,6 +289,21 @@ public class ChildRepository {
                 childDao.updateChild(child);
                 Log.i(TAG, "Updated child: " + child.name);
                 
+                // Sync to Firebase Cloud (primary cloud storage) - ensures all devices see updates
+                if (cloudSync.isFirebaseConfigured()) {
+                    cloudSync.syncChild(child, new FirebaseCloudSync.SyncCallback<Void>() {
+                        @Override
+                        public void onSuccess(Void result) {
+                            Log.i(TAG, "Child update synced to Firebase: " + child.name);
+                        }
+
+                        @Override
+                        public void onError(Exception e) {
+                            Log.w(TAG, "Firebase sync failed, will retry later: " + e.getMessage());
+                        }
+                    });
+                }
+                
                 // Sync to FHIR
                 syncChildToFhirWithRetry(child, 0);
                 

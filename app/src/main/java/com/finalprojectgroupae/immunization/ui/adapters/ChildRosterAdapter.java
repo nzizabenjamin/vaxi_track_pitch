@@ -24,6 +24,15 @@ import java.util.List;
 public class ChildRosterAdapter extends RecyclerView.Adapter<ChildRosterAdapter.ChildViewHolder> {
 
     private final List<Child> items = new ArrayList<>();
+    private OnChildClickListener clickListener;
+
+    public interface OnChildClickListener {
+        void onChildClick(Child child);
+    }
+
+    public void setOnChildClickListener(OnChildClickListener listener) {
+        this.clickListener = listener;
+    }
 
     public void submitList(List<Child> children) {
         items.clear();
@@ -46,12 +55,16 @@ public class ChildRosterAdapter extends RecyclerView.Adapter<ChildRosterAdapter.
         Child child = items.get(position);
         holder.bind(child);
         
-        // Add click listener for viewing child details
+        // Add click listener - use callback if set, otherwise default to ChildDetailActivity
         holder.itemView.setOnClickListener(v -> {
-            Context context = v.getContext();
-            // Open child detail activity for all users
-            Intent intent = ChildDetailActivity.newIntent(context, child.getId());
-            context.startActivity(intent);
+            if (clickListener != null) {
+                clickListener.onChildClick(child);
+            } else {
+                // Default behavior: Open child detail activity
+                Context context = v.getContext();
+                Intent intent = ChildDetailActivity.newIntent(context, child.getId());
+                context.startActivity(intent);
+            }
         });
     }
 
